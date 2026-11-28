@@ -19,7 +19,7 @@
 </head>
 <body>
 <h1 id="ja">ひらめき プライバシーポリシー</h1>
-<p class="date">最終更新: 2026年11月27日</p>
+<p class="date">最終更新: 2026年11月29日</p>
 <!-- nav:start --><nav><a href="#ja">日本語</a> · <a href="#en">English</a> · <a href="#ko" lang="ko">한국어</a> · <a href="#zh-Hans" lang="zh-Hans">简体中文</a> · <a href="#zh-Hant" lang="zh-Hant">繁體中文</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#es" lang="es">Español</a> · <a href="#fr" lang="fr">Français</a> · <a href="#it" lang="it">Italiano</a> · <a href="#pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="#ru" lang="ru">Русский</a> · <a href="#tr" lang="tr">Türkçe</a> · <a href="#nl" lang="nl">Nederlands</a> · <a href="#da" lang="da">Dansk</a> · <a href="#th" lang="th">ไทย</a> · <a href="#vi" lang="vi">Tiếng Việt</a> · <a href="#ms" lang="ms">Bahasa Melayu</a><br><a href="index.html">Support</a> · <a href="../">Apps</a></nav><!-- nav:end -->
 
 <p>ひらめき（以下「本アプリ」）は、半歩舎が開発・配布する iPhone 用のメモアプリです。Siri や相棒（猫・犬・フクロウ）に話したひらめきを保存し、整理します。預けたひらめきや個人情報を、開発者に送信することはありません。広告・解析のサービスも使いません。開発者のサーバーはありません。</p>
@@ -35,6 +35,9 @@
   <li>下書き: 「相棒に話す」の画面にある文字（話した言葉や、手で直した文字）と、買い物かどうか、付け足す先のメモの識別番号。端末の中のアプリの設定の場所に置き、iCloud では同期しません（端末のバックアップには含まれることがあります）。「預ける」で保存できたときか「戻した言葉を消す」を押したときに消えます。最後に残してから7日を過ぎた下書きは、次に「相棒に話す」を開いたときに戻さずに消します。</li>
   <li>意味で探すの索引: 「意味で探す」のデータを取り込んだ場合、ひらめきごとに、本文から作った数値の並び（意味を比べるためのもの）と、本文が変わったかを見分ける短い値を、端末の中に保存します。同期もバックアップもしません。</li>
 <!-- v1.5 -->
+  <li>共有で預けた文: ほかのアプリの共有ボタンから預けた文（ウェブページからなら、題名とページのアドレスも）を、ひらめきを開いて相棒がメモとして受け取るまで、端末の中のアプリの共有の場所に小さなファイルとして置きます。受け取ったあとは、そのファイルを消します。まだ受け取っていないもの（無料の30件の上限に達しているときなど）は、そこで待ちます。外部には送りません。</li>
+  <li>週に一度のふりかえりの設定: オンかどうかと、選んだ曜日・時刻。端末の中のアプリの設定の場所に置き、iCloud では同期しません。</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>保存される場所と同期</h3>
@@ -61,13 +64,19 @@
 <h3>意味で探す</h3>
 <p>「意味で探す」は、公開されている言語モデル multilingual-e5-small（MIT ライセンス）を端末用に変換したデータを使います。データは、利用者が「取り込む」を押したときだけ App Store から受け取り（約93MB）、端末の中に置きます（バックアップの対象外）。探すときも索引を作るときも処理は端末の中だけで、ひらめきの本文や検索の言葉を外部に送りません。</p>
 
+<h3>ほかのアプリから預ける</h3>
+<p>共有ボタンの「ひらめき」（共有機能）が受け取るのは、文とウェブのアドレスだけです。通信はせず、端末の中のアプリの共有の場所に小さなファイルを置くだけで、ひらめきを次に開いたときに本体が読み取ります。写真やファイルは受け取りません。</p>
+
+<h3>週に一度のふりかえり</h3>
+<p>週に一度の通知は、端末の中で予約する通知で、開発者のサーバーを通りません。通知に出るのは件数（まだのひらめきの数とピン留めの数）だけで、メモの本文は出ません。通知は最大4週間先まで予約し、アプリを開くたびに予約し直します。</p>
+
 <h3>通信について</h3>
 <p>本アプリが自動で通信するのは、次の Apple のサービスだけです。</p>
 <ul>
   <li>iCloud（CloudKit）と Apple のプッシュ通知の仕組み: 「ひらめきプラス」利用中の端末どうしの同期（変更があったことを端末に知らせるため、画面に出ない通知を使います）。</li>
   <li>App Store（StoreKit）: 「ひらめきプラス」の購入・購入の復元・購入状態の確認。お支払いの情報を本アプリが受け取ることはありません。</li>
 </ul>
-<p>これらは Apple のプライバシーポリシーに従って処理されます。本アプリへの会員登録は不要です。利用者がリンクを押したときに限り、利用規約・このページ・Apple の「ショートカット」アプリを開きます。</p>
+<p>これらは Apple のプライバシーポリシーに従って処理されます。本アプリへの会員登録は不要です。利用者がリンクを押したときに限り、利用規約・このページ・Apple の「ショートカット」アプリ・メモに書かれたウェブのアドレス（ブラウザで）を開きます。</p>
 
 <p>このほか、利用者が「意味で探す」のデータを取り込むと決めたときだけ、App Store からそのデータを受け取ります。</p>
 
@@ -87,6 +96,7 @@
   <li>書き出した TXT・JSON のファイルは本アプリの外にあるので、保存した場所で削除してください。</li>
   <li>App Store での購入履歴は Apple が管理しています。</li>
   <li>「意味で探す」のデータと索引は、設定の「意味で探すのデータを削除する」で消えます（ひらめきは残ります）。</li>
+  <li>共有で預けた文のうち、まだ受け取っていないものは、受け取ったとき、または本アプリを削除したときに消えます。</li>
 </ul>
 
 <h3>お問い合わせ</h3>
@@ -97,7 +107,7 @@
 
 <div lang="en">
 <h2 id="en">Hirameki Privacy Policy</h2>
-<p class="date">Last updated: November 27, 2026</p>
+<p class="date">Last updated: November 29, 2026</p>
 
 <p>Hirameki (“the app”) is an iPhone note app developed and distributed by 半歩舎 (Hanposha). It saves and organizes the ideas you tell Siri or your buddy (a cat, dog or owl). The ideas and personal information you save are never sent to the developer, and no advertising or analytics services are used. There is no developer server.</p>
 
@@ -112,6 +122,9 @@
   <li>Draft: the text on the “Talk to My Buddy” screen (what you said and anything you typed or edited), whether it was for the shopping list, and the identifier of the idea it was being added to. Kept in the app’s settings storage on the device and not synced through iCloud (it may be included in your device backup). It is removed when “Give” saves it or when you tap “Clear Those Words”. A draft older than 7 days since it was last kept is dropped, not restored, the next time you open “Talk to My Buddy”.</li>
   <li>Search by Meaning index: if you downloaded the Search by Meaning data, for each idea the app keeps on the device a list of numbers made from its text (used to compare meanings) and a short value that tells whether the text has changed. It is neither synced nor backed up.</li>
 <!-- v1.5 -->
+  <li>Shared items: when you give text from another app with Share, the text (and the page’s title and web address, if it came from a web page) is placed in a small file in the app’s shared storage on the device until Hirameki is opened and takes it in as a memo. After that the file is removed. Anything not taken in yet (for example, because the free limit of 30 ideas was reached) waits there. It is not sent out.</li>
+  <li>Weekly Look Back settings: whether it is on, and the day and time you chose. Kept in the app’s settings storage on the device and not synced through iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Where data is stored and synced</h3>
@@ -138,13 +151,19 @@
 <h3>Search by Meaning</h3>
 <p>Search by Meaning uses data converted for the device from the public language model multilingual-e5-small (MIT License). The data (about 93 MB) is received from the App Store only when you tap “Download”, and is kept on the device (excluded from backups). Searching and building the index both run only on the device; the text of your ideas and your search words are never sent out.</p>
 
+<h3>Share from other apps</h3>
+<p>The Share option (a share extension) accepts only text and web addresses. It makes no network requests; it only places a small file in the app’s shared storage on the device, and Hirameki reads it the next time it is opened. Photos and files are not accepted.</p>
+
+<h3>Weekly Look Back</h3>
+<p>The weekly notification is scheduled on the device and never goes through a developer server. It shows only numbers (how many ideas are open and how many are pinned), not the text of your ideas. Notifications are scheduled up to 4 weeks ahead and are refreshed whenever you open the app.</p>
+
 <h3>Network</h3>
 <p>The only services the app contacts automatically are the following Apple services.</p>
 <ul>
   <li>iCloud (CloudKit) and Apple’s push notification service: syncing between your devices while you have Hirameki Plus (a silent notification tells a device that something changed).</li>
   <li>App Store (StoreKit): buying Hirameki Plus, restoring purchases and checking purchase status. Payment information is never received by the app.</li>
 </ul>
-<p>These are processed under Apple’s privacy policy. No sign-up is required. Only when you tap a link does the app open the Terms of Use, this page, or Apple’s Shortcuts app.</p>
+<p>These are processed under Apple’s privacy policy. No sign-up is required. Only when you tap a link does the app open the Terms of Use, this page, Apple’s Shortcuts app, or a web address written in one of your ideas (in your browser).</p>
 
 <p>In addition, only when you choose to download the Search by Meaning data does the app receive that data from the App Store.</p>
 
@@ -164,6 +183,7 @@
   <li>TXT and JSON files you exported are outside the app; delete them where you saved them.</li>
   <li>Your App Store purchase history is managed by Apple.</li>
   <li>The Search by Meaning data and index are removed with “Delete Search by Meaning Data” in settings (your ideas stay).</li>
+  <li>Items given with Share that Hirameki has not taken in yet are removed when it takes them in, or when you delete the app.</li>
 </ul>
 
 <h3>Contact</h3>
@@ -177,7 +197,7 @@
 <!-- langs:start -->
 <div lang="ko">
 <h2 id="ko">Hirameki 개인정보 처리방침</h2>
-<p class="date">최종 업데이트: 2026년 11월 27일</p>
+<p class="date">최종 업데이트: 2026년 11월 29일</p>
 
 <p>Hirameki(이하 “앱”)는 半歩舎(Hanposha)가 개발·배포하는 iPhone용 메모 앱입니다. Siri나 친구(고양이, 강아지 또는 부엉이)에게 말한 아이디어를 저장하고 정리합니다. 저장한 아이디어와 개인정보는 개발자에게 전송되지 않으며, 광고나 분석 서비스는 사용하지 않습니다. 개발자의 서버는 없습니다.</p>
 
@@ -192,6 +212,9 @@
   <li>초안: “친구에게 말하기” 화면의 글(말한 내용과 직접 입력하거나 고친 글), 쇼핑 목록용인지 여부, 덧붙일 대상 아이디어의 식별 번호. 기기 안의 앱 설정 저장 공간에 두며 iCloud로는 동기화하지 않습니다(기기 백업에는 포함될 수 있습니다). “맡기기”로 저장되었을 때 또는 “되살린 말 지우기”를 탭했을 때 지워집니다. 마지막으로 남긴 때부터 7일이 지난 초안은 다음에 “친구에게 말하기”를 열 때 되살리지 않고 삭제합니다.</li>
   <li>의미로 검색 색인: 의미로 검색 데이터를 받은 경우, 아이디어마다 본문으로 만든 숫자 목록(의미를 비교하는 데 사용)과 본문이 바뀌었는지 판별하는 짧은 값을 기기 안에 저장합니다. 동기화도 백업도 하지 않습니다.</li>
 <!-- v1.5 -->
+  <li>공유로 맡긴 글: 다른 앱에서 공유로 글(웹 페이지에서 가져온 경우 페이지의 제목과 웹 주소 포함)을 맡기면, Hirameki를 열어 메모로 받을 때까지 기기 안의 앱 공유 위치에 작은 파일로 보관됩니다. 받은 뒤에는 그 파일을 삭제합니다. 아직 받지 못한 것(예: 무료 30개 한도에 도달한 경우)은 그곳에서 기다립니다. 외부로 전송되지 않습니다.</li>
+  <li>주 1회 돌아보기 설정: 켜져 있는지 여부와 선택한 요일 및 시각. 기기 안의 앱 설정 저장 공간에 두며 iCloud로는 동기화하지 않습니다.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>데이터의 저장 및 동기화 위치</h3>
@@ -218,13 +241,19 @@
 <h3>의미로 검색</h3>
 <p>의미로 검색은 공개된 언어 모델 multilingual-e5-small(MIT 라이선스)을 기기용으로 변환한 데이터를 사용합니다. 데이터(약 93 MB)는 사용자가 “받기”를 탭했을 때만 App Store에서 받으며, 기기 안에 보관됩니다(백업 대상에서 제외). 검색과 색인 생성 모두 기기 안에서만 처리되며, 아이디어 본문과 검색어는 외부로 보내지 않습니다.</p>
 
+<h3>다른 앱에서 공유</h3>
+<p>공유(공유 확장 기능)는 글과 웹 주소만 받습니다. 네트워크에 접속하지 않으며, 기기 안의 앱 공유 위치에 작은 파일을 둘 뿐이고, Hirameki를 다음에 열 때 앱 본체가 그 파일을 읽습니다. 사진과 파일은 받지 않습니다.</p>
+
+<h3>주 1회 돌아보기</h3>
+<p>매주 오는 알림은 기기 안에서 예약되며 개발자의 서버를 거치지 않습니다. 알림에는 숫자(아직인 아이디어 수와 고정한 아이디어 수)만 표시되고 아이디어의 내용은 표시되지 않습니다. 알림은 최대 4주 앞까지 예약되며 앱을 열 때마다 갱신됩니다.</p>
+
 <h3>네트워크</h3>
 <p>앱이 자동으로 접속하는 서비스는 다음 Apple 서비스뿐입니다.</p>
 <ul>
   <li>iCloud(CloudKit) 및 Apple 푸시 알림 서비스: Hirameki Plus 이용 중 기기 간 동기화(무음 알림으로 기기에 변경 사항이 있음을 알립니다).</li>
   <li>App Store(StoreKit): Hirameki Plus 구입, 구입 항목 복원 및 구입 상태 확인. 앱은 결제 정보를 받지 않습니다.</li>
 </ul>
-<p>이 서비스들은 Apple의 개인정보 처리방침에 따라 처리됩니다. 회원 가입은 필요하지 않습니다. 링크를 탭했을 때에만 앱이 이용 약관, 이 페이지 또는 Apple의 단축어 앱을 엽니다.</p>
+<p>이 서비스들은 Apple의 개인정보 처리방침에 따라 처리됩니다. 회원 가입은 필요하지 않습니다. 링크를 탭했을 때에만 앱이 이용 약관, 이 페이지, Apple의 단축어 앱 또는 아이디어에 적힌 웹 주소(브라우저에서)를 엽니다.</p>
 
 <p>이 밖에 사용자가 의미로 검색 데이터를 받기로 선택한 경우에만 App Store에서 해당 데이터를 받습니다.</p>
 
@@ -244,6 +273,7 @@
   <li>내보낸 TXT 및 JSON 파일은 앱 외부에 있으므로, 저장한 위치에서 삭제하세요.</li>
   <li>App Store 구입 내역은 Apple이 관리합니다.</li>
   <li>의미로 검색 데이터와 색인은 설정의 “의미로 검색 데이터 삭제”로 지워집니다(아이디어는 남습니다).</li>
+  <li>공유로 맡겼지만 Hirameki가 아직 받지 않은 글은 받을 때 또는 앱을 삭제할 때 삭제됩니다.</li>
 </ul>
 
 <h3>문의</h3>
@@ -255,7 +285,7 @@
 
 <div lang="zh-Hans">
 <h2 id="zh-Hans">Hirameki隐私政策</h2>
-<p class="date">最后更新：2026年11月27日</p>
+<p class="date">最后更新：2026年11月29日</p>
 
 <p>Hirameki（以下简称“本App”）是由半歩舎（Hanposha）开发和发布的iPhone备忘录App。它会保存并整理你告诉Siri或伙伴（猫、狗或猫头鹰）的灵感。你保存的灵感和个人信息绝不会发送给开发者，也不使用任何广告或分析服务。开发者没有服务器。</p>
 
@@ -270,6 +300,9 @@
   <li>草稿：“和伙伴说话”界面上的文字（您说的话，以及您输入或修改的文字）、是否用于购物清单，以及要追加到的灵感的标识符。保存在设备上应用的设置存储中，不通过 iCloud 同步（可能包含在设备备份中）。通过“交给你”保存成功时，或轻点“清除恢复的文字”时即删除。自最后一次保留起超过 7 天的草稿，会在下次打开“和伙伴说话”时直接删除，不会找回。</li>
   <li>按语义搜索的索引：如果您下载了按语义搜索的数据，应用会为每条灵感在设备上保存一组由正文生成的数值（用于比较语义），以及一个用于判断正文是否已更改的简短值。既不同步，也不备份。</li>
 <!-- v1.5 -->
+  <li>通过共享交付的文字：当您在其他应用中通过“共享”交付文字时，该文字（如果来自网页，还包括页面的标题和网址）会作为一个小文件保存在设备上应用的共享位置，直到打开 Hirameki 并将其收为备忘录。之后该文件即被删除。尚未收下的内容（例如已达到免费版 30 条灵感的上限时）会在那里等候。不会发送到外部。</li>
+  <li>每周回顾的设置：是否开启，以及您选择的星期和时间。保存在设备上应用的设置存储中，不通过 iCloud 同步。</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>数据的存储与同步位置</h3>
@@ -296,13 +329,19 @@
 <h3>按语义搜索</h3>
 <p>按语义搜索使用由公开语言模型 multilingual-e5-small（MIT 许可证）为设备转换而成的数据。这些数据（约 93 MB）仅在您轻点“下载”时从 App Store 接收，并保存在设备上（不包含在备份中）。搜索和建立索引都只在设备上进行，灵感的正文和搜索词绝不会发送到外部。</p>
 
+<h3>从其他应用共享</h3>
+<p>“共享”功能（共享扩展）只接收文字和网址。它不会联网，只是在设备上应用的共享位置放一个小文件，下次打开 Hirameki 时由应用本体读取。不接收照片和文件。</p>
+
+<h3>每周回顾</h3>
+<p>每周的通知是在设备上安排的，不经过开发者的服务器。通知只显示数字（未完成的灵感有几条、置顶的有几条），不显示灵感的正文。通知最多提前 4 周安排，并在每次打开应用时刷新。</p>
+
 <h3>网络</h3>
 <p>本App自动连接的服务仅限以下Apple服务。</p>
 <ul>
   <li>iCloud（CloudKit）和Apple推送通知服务：在你拥有Hirameki Plus期间，在你的设备之间同步（通过静默通知告知设备有内容发生了变化）。</li>
   <li>App Store（StoreKit）：购买Hirameki Plus、恢复购买及检查购买状态。本App绝不会接收付款信息。</li>
 </ul>
-<p>以上服务均依据Apple的隐私政策处理。无需注册。仅当你轻点链接时，本App才会打开使用条款、本页面或Apple的“快捷指令”App。</p>
+<p>以上服务均依据Apple的隐私政策处理。无需注册。仅当你轻点链接时，本App才会打开使用条款、本页面、Apple的“快捷指令”App，或灵感中写的网址（在浏览器中）。</p>
 
 <p>此外，仅在您选择下载按语义搜索的数据时，应用才会从 App Store 接收这些数据。</p>
 
@@ -322,6 +361,7 @@
   <li>你导出的TXT和JSON文件位于本App之外，请在你保存它们的位置删除。</li>
   <li>你的App Store购买记录由Apple管理。</li>
   <li>在设置中使用“删除按语义搜索的数据”，即可删除按语义搜索的数据和索引（灵感会保留）。</li>
+  <li>通过“共享”交付但 Hirameki 尚未收下的文字，会在收下时或你删除本App时被移除。</li>
 </ul>
 
 <h3>联系方式</h3>
@@ -333,7 +373,7 @@
 
 <div lang="zh-Hant">
 <h2 id="zh-Hant">Hirameki 隱私權政策</h2>
-<p class="date">最後更新：2026 年 11 月 27 日</p>
+<p class="date">最後更新：2026 年 11 月 29 日</p>
 
 <p>Hirameki（以下稱「本 App」）是由半歩舎（Hanposha）開發與發行的 iPhone 備忘錄 App。它會儲存並整理你告訴 Siri 或夥伴（貓、狗或貓頭鷹）的靈感。你儲存的靈感與個人資料絕不會傳送給開發者，也不使用任何廣告或分析服務。開發者沒有伺服器。</p>
 
@@ -348,6 +388,9 @@
   <li>草稿：「和夥伴說話」畫面上的文字（您說的話，以及您輸入或修改的文字）、是否用於購物清單，以及要追加到的靈感的識別碼。儲存在裝置上 App 的設定儲存空間中，不透過 iCloud 同步（可能包含在裝置備份中）。透過「交給夥伴」儲存成功時，或輕點「清除找回的文字」時即刪除。自最後一次保留起超過 7 天的草稿，會在下次開啟「和夥伴說話」時直接刪除，不會找回。</li>
   <li>以語意搜尋的索引：如果您下載了以語意搜尋的資料，App 會為每則靈感在裝置上儲存一組由內文產生的數值（用於比較語意），以及一個用於判斷內文是否已變更的簡短值。既不同步，也不備份。</li>
 <!-- v1.5 -->
+  <li>透過分享交付的文字：當您在其他 App 以「分享」交付文字時，該文字（若來自網頁，還包括頁面的標題與網址）會以小檔案的形式放在裝置上 App 的共享位置，直到開啟 Hirameki 並將其收為備忘錄為止。之後該檔案即刪除。尚未收下的內容（例如已達免費方案 30 則靈感的上限時）會在那裡等候。不會傳送到外部。</li>
+  <li>每週回顧的設定：是否開啟，以及您選擇的星期與時間。儲存在裝置上 App 的設定儲存空間中，不透過 iCloud 同步。</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>資料的儲存與同步位置</h3>
@@ -374,13 +417,19 @@
 <h3>以語意搜尋</h3>
 <p>以語意搜尋使用由公開語言模型 multilingual-e5-small（MIT 授權）為裝置轉換而成的資料。這些資料（約 93 MB）僅在您輕點「下載」時從 App Store 接收，並儲存在裝置上（不包含在備份中）。搜尋和建立索引都只在裝置上進行，靈感的內文和搜尋詞絕不會傳送到外部。</p>
 
+<h3>從其他 App 分享</h3>
+<p>「分享」功能（分享擴充功能）只接收文字與網址。它不會連線到網路，只會在裝置上 App 的共享位置放一個小檔案，下次開啟 Hirameki 時由 App 本體讀取。不接收照片或檔案。</p>
+
+<h3>每週回顧</h3>
+<p>每週的通知是在裝置上排定的，不經過開發者的伺服器。通知只顯示數字（未完成的靈感有幾則、置頂的有幾則），不顯示靈感的內文。通知最多提前 4 週排定，並在每次開啟 App 時更新。</p>
+
 <h3>網路</h3>
 <p>本 App 自動連線的服務僅限以下 Apple 服務。</p>
 <ul>
   <li>iCloud（CloudKit）與 Apple 推播通知服務：在你擁有 Hirameki Plus 期間，於你的裝置之間同步（以靜默通知告知裝置有內容變更）。</li>
   <li>App Store（StoreKit）：購買 Hirameki Plus、回復購買項目及確認購買狀態。本 App 絕不會接收付款資訊。</li>
 </ul>
-<p>這些服務均依 Apple 的隱私權政策處理。不需要註冊。只有在你點一下連結時，本 App 才會開啟使用條款、本頁面或 Apple 的「捷徑」App。</p>
+<p>這些服務均依 Apple 的隱私權政策處理。不需要註冊。只有在你點一下連結時，本 App 才會開啟使用條款、本頁面、Apple 的「捷徑」App，或靈感中寫的網址（在瀏覽器中）。</p>
 
 <p>此外，僅在您選擇下載以語意搜尋的資料時，App 才會從 App Store 接收這些資料。</p>
 
@@ -400,6 +449,7 @@
   <li>你匯出的 TXT 與 JSON 檔案位於本 App 之外，請在你儲存它們的位置刪除。</li>
   <li>你的 App Store 購買紀錄由 Apple 管理。</li>
   <li>在設定中使用「刪除以語意搜尋的資料」，即可刪除以語意搜尋的資料和索引（靈感會保留）。</li>
+  <li>以「分享」交付但 Hirameki 尚未收下的文字，會在收下時或你刪除本 App 時移除。</li>
 </ul>
 
 <h3>聯絡方式</h3>
@@ -411,7 +461,7 @@
 
 <div lang="de">
 <h2 id="de">Hirameki – Datenschutzerklärung</h2>
-<p class="date">Zuletzt aktualisiert: 27. November 2026</p>
+<p class="date">Zuletzt aktualisiert: 29. November 2026</p>
 
 <p>Hirameki („die App“) ist eine Notiz-App für das iPhone, die von 半歩舎 (Hanposha) entwickelt und vertrieben wird. Sie speichert und ordnet die Ideen, die du Siri oder deinem Begleiter (einer Katze, einem Hund oder einer Eule) erzählst. Die Ideen und persönlichen Daten, die du speicherst, werden niemals an den Entwickler gesendet, und es werden keine Werbe- oder Analysedienste genutzt. Es gibt keinen Server des Entwicklers.</p>
 
@@ -426,6 +476,9 @@
   <li>Entwurf: der Text auf dem Bildschirm „Mit dem Begleiter sprechen“ (das Gesagte und alles, was Sie getippt oder bearbeitet haben), ob er für die Einkaufsliste war, und die Kennung der Idee, zu der er hinzugefügt werden sollte. Im Einstellungsspeicher der App auf dem Gerät abgelegt und nicht über iCloud synchronisiert (er kann in Ihrem Geräte-Backup enthalten sein). Er wird entfernt, wenn „Anvertrauen“ ihn speichert oder wenn Sie auf „Diese Worte löschen“ tippen. Ein Entwurf, dessen letztes Speichern mehr als 7 Tage zurückliegt, wird beim nächsten Öffnen von „Mit dem Begleiter sprechen“ verworfen statt wiederhergestellt.</li>
   <li>Index für „Nach Bedeutung suchen“: Wenn Sie die Daten für „Nach Bedeutung suchen“ geladen haben, speichert die App für jede Idee auf dem Gerät eine aus ihrem Text erzeugte Zahlenreihe (zum Vergleichen von Bedeutungen) und einen kurzen Wert, an dem sich erkennen lässt, ob sich der Text geändert hat. Er wird weder synchronisiert noch gesichert.</li>
 <!-- v1.5 -->
+  <li>Geteilte Inhalte: Wenn Sie Text aus einer anderen App über „Teilen“ übergeben, wird der Text (und bei einer Webseite deren Titel und Webadresse) als kleine Datei im gemeinsamen Speicher der App auf dem Gerät abgelegt, bis Hirameki geöffnet wird und ihn als Notiz übernimmt. Danach wird die Datei entfernt. Was noch nicht übernommen wurde (etwa weil das kostenlose Limit von 30 Ideen erreicht ist), wartet dort. Es wird nicht nach außen gesendet.</li>
+  <li>Einstellungen zum Wöchentlichen Rückblick: ob er aktiviert ist sowie der gewählte Wochentag und die gewählte Uhrzeit. Im Einstellungsspeicher der App auf dem Gerät abgelegt und nicht über iCloud synchronisiert.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Wo Daten gespeichert und synchronisiert werden</h3>
@@ -452,13 +505,19 @@
 <h3>Nach Bedeutung suchen</h3>
 <p>„Nach Bedeutung suchen“ verwendet Daten, die aus dem öffentlich verfügbaren Sprachmodell multilingual-e5-small (MIT-Lizenz) für das Gerät umgewandelt wurden. Die Daten (etwa 93 MB) werden nur dann aus dem App Store empfangen, wenn Sie auf „Laden“ tippen, und auf dem Gerät gespeichert (von Backups ausgenommen). Suche und Indexaufbau laufen ausschließlich auf dem Gerät; der Text Ihrer Ideen und Ihre Suchbegriffe werden nie nach außen gesendet.</p>
 
+<h3>Teilen aus anderen Apps</h3>
+<p>Die Option „Teilen“ (eine Teilen-Erweiterung) nimmt nur Text und Webadressen an. Sie stellt keine Netzwerkverbindung her; sie legt nur eine kleine Datei im gemeinsamen Speicher der App auf dem Gerät ab, und Hirameki liest sie beim nächsten Öffnen. Fotos und Dateien werden nicht angenommen.</p>
+
+<h3>Wöchentlicher Rückblick</h3>
+<p>Die wöchentliche Mitteilung wird auf dem Gerät geplant und läuft nie über einen Server des Entwicklers. Sie zeigt nur Zahlen (wie viele Ideen offen und wie viele angeheftet sind), nicht den Text Ihrer Ideen. Mitteilungen werden bis zu 4 Wochen im Voraus geplant und jedes Mal aufgefrischt, wenn Sie die App öffnen.</p>
+
 <h3>Netzwerk</h3>
 <p>Die einzigen Dienste, die die App automatisch kontaktiert, sind die folgenden Dienste von Apple.</p>
 <ul>
   <li>iCloud (CloudKit) und Apples Push-Benachrichtigungsdienst: Synchronisierung zwischen deinen Geräten, solange du Hirameki Plus hast (eine stille Benachrichtigung teilt einem Gerät mit, dass sich etwas geändert hat).</li>
   <li>App Store (StoreKit): Kauf von Hirameki Plus, Wiederherstellen von Käufen und Prüfen des Kaufstatus. Zahlungsinformationen erhält die App niemals.</li>
 </ul>
-<p>Die Verarbeitung erfolgt gemäß der Datenschutzrichtlinie von Apple. Eine Registrierung ist nicht erforderlich. Nur wenn du auf einen Link tippst, öffnet die App die Nutzungsbedingungen, diese Seite oder Apples App „Kurzbefehle“.</p>
+<p>Die Verarbeitung erfolgt gemäß der Datenschutzrichtlinie von Apple. Eine Registrierung ist nicht erforderlich. Nur wenn du auf einen Link tippst, öffnet die App die Nutzungsbedingungen, diese Seite, Apples App „Kurzbefehle“ oder eine Webadresse, die in einer deiner Ideen steht (im Browser).</p>
 
 <p>Außerdem empfängt die App diese Daten nur dann aus dem App Store, wenn Sie sich entscheiden, die Daten für „Nach Bedeutung suchen“ zu laden.</p>
 
@@ -478,6 +537,7 @@
   <li>Exportierte TXT- und JSON-Dateien befinden sich außerhalb der App; lösche sie dort, wo du sie gespeichert hast.</li>
   <li>Dein Kaufverlauf im App Store wird von Apple verwaltet.</li>
   <li>Die Daten und der Index für „Nach Bedeutung suchen“ werden mit der Option »Daten für „Nach Bedeutung suchen“ löschen« in den Einstellungen entfernt (Ihre Ideen bleiben erhalten).</li>
+  <li>Mit „Teilen“ übergebene Inhalte, die Hirameki noch nicht übernommen hat, werden entfernt, sobald es sie übernimmt oder wenn du die App löschst.</li>
 </ul>
 
 <h3>Kontakt</h3>
@@ -489,7 +549,7 @@
 
 <div lang="es">
 <h2 id="es">Política de privacidad de Hirameki</h2>
-<p class="date">Última actualización: 27 de noviembre de 2026</p>
+<p class="date">Última actualización: 29 de noviembre de 2026</p>
 
 <p>Hirameki (“la app”) es una app de notas para iPhone desarrollada y distribuida por 半歩舎 (Hanposha). Guarda y organiza las ideas que le cuentas a Siri o a tu compañero (un gato, un perro o un búho). Las ideas y la información personal que guardas nunca se envían al desarrollador, y no se usa ningún servicio de publicidad ni de análisis. No existe ningún servidor del desarrollador.</p>
 
@@ -504,6 +564,9 @@
   <li>Borrador: el texto de la pantalla «Hablar con mi compañero» (lo que dijo y lo que haya escrito o editado), si era para la lista de la compra y el identificador de la idea a la que se iba a añadir. Se guarda en el almacenamiento de ajustes de la app en el dispositivo y no se sincroniza mediante iCloud (puede incluirse en la copia de seguridad del dispositivo). Se elimina cuando «Dar» lo guarda o cuando toca «Borrar esas palabras». Un borrador de más de 7 días desde la última vez que se guardó se descarta, sin recuperarse, la próxima vez que abra «Hablar con mi compañero».</li>
   <li>Índice de «Buscar por significado»: si descargó los datos de «Buscar por significado», para cada idea la app guarda en el dispositivo una lista de números creada a partir de su texto (para comparar significados) y un valor corto que indica si el texto ha cambiado. No se sincroniza ni se incluye en las copias de seguridad.</li>
 <!-- v1.5 -->
+  <li>Elementos compartidos: cuando da texto desde otra app con Compartir, el texto (y el título y la dirección web de la página, si venía de una página web) se coloca en un archivo pequeño en el almacenamiento compartido de la app en el dispositivo hasta que se abre Hirameki y lo recibe como nota. Después, el archivo se elimina. Lo que aún no se ha recibido (por ejemplo, porque se alcanzó el límite gratuito de 30 ideas) espera allí. No se envía fuera.</li>
+  <li>Ajustes del repaso semanal: si está activado, y el día y la hora que eligió. Se guardan en el almacenamiento de ajustes de la app en el dispositivo y no se sincronizan mediante iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Dónde se guardan y sincronizan los datos</h3>
@@ -530,13 +593,19 @@
 <h3>Buscar por significado</h3>
 <p>«Buscar por significado» usa datos convertidos para el dispositivo a partir del modelo de lenguaje público multilingual-e5-small (licencia MIT). Los datos (unos 93 MB) se reciben desde el App Store solo cuando toca «Descargar», y se guardan en el dispositivo (excluidos de las copias de seguridad). Tanto la búsqueda como la creación del índice se realizan solo en el dispositivo; el texto de sus ideas y sus palabras de búsqueda nunca se envían fuera.</p>
 
+<h3>Compartir desde otras apps</h3>
+<p>La opción Compartir (una extensión de compartir) solo acepta texto y direcciones web. No hace ninguna petición de red; solo coloca un archivo pequeño en el almacenamiento compartido de la app en el dispositivo, y Hirameki lo lee la próxima vez que se abre. No se aceptan fotos ni archivos.</p>
+
+<h3>Repaso semanal</h3>
+<p>La notificación semanal se programa en el dispositivo y nunca pasa por un servidor del desarrollador. Muestra solo números (cuántas ideas están pendientes y cuántas fijadas), no el texto de sus ideas. Las notificaciones se programan hasta con 4 semanas de antelación y se actualizan cada vez que abre la app.</p>
+
 <h3>Red</h3>
 <p>Los únicos servicios con los que la app se conecta automáticamente son los siguientes servicios de Apple.</p>
 <ul>
   <li>iCloud (CloudKit) y el servicio de notificaciones push de Apple: sincronización entre tus dispositivos mientras tienes Hirameki Plus (una notificación silenciosa avisa a un dispositivo de que algo cambió).</li>
   <li>App Store (StoreKit): compra de Hirameki Plus, restauración de compras y comprobación del estado de las compras. La app nunca recibe información de pago.</li>
 </ul>
-<p>Estos datos se tratan conforme a la política de privacidad de Apple. No es necesario registrarse. La app solo abre los Términos de uso, esta página o la app Atajos de Apple cuando tocas un enlace.</p>
+<p>Estos datos se tratan conforme a la política de privacidad de Apple. No es necesario registrarse. La app solo abre los Términos de uso, esta página, la app Atajos de Apple o una dirección web escrita en una de tus ideas (en tu navegador) cuando tocas un enlace.</p>
 
 <p>Además, solo cuando decide descargar los datos de «Buscar por significado», la app recibe esos datos desde el App Store.</p>
 
@@ -556,6 +625,7 @@
   <li>Los archivos TXT y JSON que exportaste están fuera de la app; elimínalos donde los guardaste.</li>
   <li>Tu historial de compras del App Store lo gestiona Apple.</li>
   <li>Los datos y el índice de «Buscar por significado» se eliminan con la opción “Eliminar datos de «Buscar por significado»” en los ajustes (sus ideas se conservan).</li>
+  <li>Los elementos dados con Compartir que Hirameki aún no ha recibido se eliminan cuando los recibe o cuando eliminas la app.</li>
 </ul>
 
 <h3>Contacto</h3>
@@ -567,7 +637,7 @@
 
 <div lang="fr">
 <h2 id="fr">Politique de confidentialité de Hirameki</h2>
-<p class="date">Dernière mise à jour : 27 novembre 2026</p>
+<p class="date">Dernière mise à jour : 29 novembre 2026</p>
 
 <p>Hirameki (« l’app ») est une app de notes pour iPhone développée et distribuée par 半歩舎 (Hanposha). Elle enregistre et organise les idées que tu confies à Siri ou à ton compagnon (un chat, un chien ou un hibou). Les idées et les informations personnelles que tu enregistres ne sont jamais envoyées au développeur, et aucun service de publicité ni d’analyse n’est utilisé. Il n’y a aucun serveur du développeur.</p>
 
@@ -582,6 +652,9 @@
   <li>Brouillon : le texte de l’écran « Parler à mon compagnon » (ce que vous avez dit et ce que vous avez saisi ou modifié), s’il était destiné ou non à la liste de courses, et l’identifiant de l’idée à laquelle il devait être ajouté. Conservé dans l’espace des réglages de l’app sur l’appareil et non synchronisé via iCloud (il peut être inclus dans la sauvegarde de votre appareil). Il est effacé lorsque « Confier » l’enregistre ou lorsque vous touchez « Effacer ces mots ». Un brouillon dont le dernier enregistrement date de plus de 7 jours est supprimé, sans être restauré, la prochaine fois que vous ouvrez « Parler à mon compagnon ».</li>
   <li>Index de Chercher par sens : si vous avez téléchargé les données de Chercher par sens, l’app conserve sur l’appareil, pour chaque idée, une liste de nombres calculée à partir de son texte (servant à comparer les sens) et une courte valeur indiquant si le texte a changé. Il n’est ni synchronisé ni sauvegardé.</li>
 <!-- v1.5 -->
+  <li>Éléments partagés : lorsque vous confiez du texte depuis une autre app avec Partager, le texte (ainsi que le titre et l’adresse web de la page, s’il provient d’une page web) est placé dans un petit fichier dans l’espace de stockage partagé de l’app sur l’appareil, jusqu’à ce que Hirameki soit ouvert et l’enregistre comme note. Ensuite, le fichier est supprimé. Ce qui n’a pas encore été pris en compte (par exemple parce que la limite gratuite de 30 idées est atteinte) y attend. Rien n’est envoyé à l’extérieur.</li>
+  <li>Réglages du Bilan hebdomadaire : s’il est activé, ainsi que le jour et l’heure choisis. Conservés dans l’espace des réglages de l’app sur l’appareil et non synchronisés via iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Où les données sont stockées et synchronisées</h3>
@@ -608,13 +681,19 @@
 <h3>Chercher par sens</h3>
 <p>Chercher par sens utilise des données converties pour l’appareil à partir du modèle de langage public multilingual-e5-small (licence MIT). Ces données (environ 93 Mo) sont reçues depuis l’App Store uniquement lorsque vous touchez « Télécharger », et sont conservées sur l’appareil (exclues des sauvegardes). La recherche comme la création de l’index se font uniquement sur l’appareil ; le texte de vos idées et vos mots de recherche ne sont jamais envoyés à l’extérieur.</p>
 
+<h3>Partager depuis d’autres apps</h3>
+<p>L’option Partager (une extension de partage) n’accepte que du texte et des adresses web. Elle n’effectue aucune requête réseau ; elle place seulement un petit fichier dans l’espace de stockage partagé de l’app sur l’appareil, et Hirameki le lit à sa prochaine ouverture. Les photos et les fichiers ne sont pas acceptés.</p>
+
+<h3>Bilan hebdomadaire</h3>
+<p>La notification hebdomadaire est programmée sur l’appareil et ne passe jamais par un serveur du développeur. Elle n’affiche que des nombres (combien d’idées sont en attente et combien sont épinglées), pas le texte de vos idées. Les notifications sont programmées jusqu’à 4 semaines à l’avance et actualisées à chaque ouverture de l’app.</p>
+
 <h3>Réseau</h3>
 <p>Les seuls services que l’app contacte automatiquement sont les services Apple suivants.</p>
 <ul>
   <li>iCloud (CloudKit) et le service de notifications push d’Apple : synchronisation entre tes appareils tant que tu as Hirameki Plus (une notification silencieuse indique à un appareil que quelque chose a changé).</li>
   <li>App Store (StoreKit) : achat de Hirameki Plus, restauration des achats et vérification de l’état des achats. L’app ne reçoit jamais d’informations de paiement.</li>
 </ul>
-<p>Ces traitements sont effectués conformément à la politique de confidentialité d’Apple. Aucune inscription n’est nécessaire. L’app n’ouvre les Conditions d’utilisation, cette page ou l’app Raccourcis d’Apple que lorsque tu touches un lien.</p>
+<p>Ces traitements sont effectués conformément à la politique de confidentialité d’Apple. Aucune inscription n’est nécessaire. L’app n’ouvre les Conditions d’utilisation, cette page, l’app Raccourcis d’Apple ou une adresse web écrite dans l’une de tes idées (dans ton navigateur) que lorsque tu touches un lien.</p>
 
 <p>Par ailleurs, l’app reçoit les données de Chercher par sens depuis l’App Store uniquement lorsque vous choisissez de les télécharger.</p>
 
@@ -634,6 +713,7 @@
   <li>Les fichiers TXT et JSON que tu as exportés se trouvent en dehors de l’app ; supprime-les là où tu les as enregistrés.</li>
   <li>Ton historique d’achats sur l’App Store est géré par Apple.</li>
   <li>Les données et l’index de Chercher par sens sont supprimés avec Supprimer les données de « Chercher par sens » dans les réglages (vos idées sont conservées).</li>
+  <li>Les éléments confiés avec Partager que Hirameki n’a pas encore pris en compte sont supprimés lorsqu’il les prend en compte, ou lorsque vous supprimez l’app.</li>
 </ul>
 
 <h3>Contact</h3>
@@ -645,7 +725,7 @@
 
 <div lang="it">
 <h2 id="it">Informativa sulla privacy di Hirameki</h2>
-<p class="date">Ultimo aggiornamento: 27 novembre 2026</p>
+<p class="date">Ultimo aggiornamento: 29 novembre 2026</p>
 
 <p>Hirameki («l’app») è un’app per iPhone per prendere note, sviluppata e distribuita da 半歩舎 (Hanposha). Salva e organizza le idee che racconti a Siri o al tuo amico (un gatto, un cane o un gufo). Le idee e i dati personali che salvi non vengono mai inviati allo sviluppatore, e non vengono utilizzati servizi pubblicitari o di analisi. Lo sviluppatore non dispone di alcun server.</p>
 
@@ -660,6 +740,9 @@
   <li>Bozza: il testo nella schermata “Parla al mio amico” (ciò che hai detto e ciò che hai digitato o modificato), se era per la lista della spesa e l’identificativo dell’idea a cui doveva essere aggiunto. Conservata nello spazio delle impostazioni dell’app sul dispositivo e non sincronizzata tramite iCloud (può essere inclusa nel backup del dispositivo). Viene cancellata quando “Affida” la salva o quando tocchi “Cancella queste parole”. Una bozza salvata per l’ultima volta più di 7 giorni prima viene eliminata, senza essere ripristinata, la prossima volta che apri “Parla al mio amico”.</li>
   <li>Indice di Cerca per significato: se hai scaricato i dati di Cerca per significato, per ogni idea l’app conserva sul dispositivo una sequenza di numeri ricavata dal testo (usata per confrontare i significati) e un breve valore che indica se il testo è cambiato. Non viene né sincronizzato né incluso nei backup.</li>
 <!-- v1.5 -->
+  <li>Elementi condivisi: quando affidi del testo da un’altra app con Condividi, il testo (e il titolo e l’indirizzo web della pagina, se proviene da una pagina web) viene messo in un piccolo file nello spazio condiviso dell’app sul dispositivo finché Hirameki non viene aperto e lo prende come nota. Dopodiché il file viene rimosso. Ciò che non è ancora stato preso (per esempio perché si è raggiunto il limite gratuito di 30 idee) resta lì in attesa. Non viene inviato all’esterno.</li>
+  <li>Impostazioni del Ripasso settimanale: se è attivo, e il giorno e l’ora che hai scelto. Conservate nello spazio delle impostazioni dell’app sul dispositivo e non sincronizzate tramite iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Dove i dati vengono archiviati e sincronizzati</h3>
@@ -686,13 +769,19 @@
 <h3>Cerca per significato</h3>
 <p>Cerca per significato usa dati convertiti per il dispositivo a partire dal modello linguistico pubblico multilingual-e5-small (licenza MIT). I dati (circa 93 MB) vengono ricevuti dall’App Store solo quando tocchi “Scarica” e sono conservati sul dispositivo (esclusi dai backup). Sia la ricerca sia la creazione dell’indice avvengono solo sul dispositivo; il testo delle tue idee e le parole che cerchi non vengono mai inviati all’esterno.</p>
 
+<h3>Condivisione da altre app</h3>
+<p>L’opzione Condividi (un’estensione di condivisione) accetta solo testo e indirizzi web. Non effettua richieste di rete; si limita a mettere un piccolo file nello spazio condiviso dell’app sul dispositivo, e Hirameki lo legge alla successiva apertura. Foto e file non sono accettati.</p>
+
+<h3>Ripasso settimanale</h3>
+<p>La notifica settimanale è programmata sul dispositivo e non passa mai da un server dello sviluppatore. Mostra solo numeri (quante idee sono ancora da fare e quante fissate), non il testo delle tue idee. Le notifiche sono programmate fino a 4 settimane in anticipo e aggiornate ogni volta che apri l’app.</p>
+
 <h3>Rete</h3>
 <p>Gli unici servizi che l’app contatta automaticamente sono i seguenti servizi Apple.</p>
 <ul>
   <li>iCloud (CloudKit) e il servizio di notifiche push di Apple: la sincronizzazione tra i tuoi dispositivi mentre hai Hirameki Plus (una notifica silenziosa avvisa un dispositivo che qualcosa è cambiato).</li>
   <li>App Store (StoreKit): l’acquisto di Hirameki Plus, il ripristino degli acquisti e la verifica dello stato degli acquisti. L’app non riceve mai i dati di pagamento.</li>
 </ul>
-<p>Questi trattamenti avvengono in base all’informativa sulla privacy di Apple. Non è richiesta alcuna registrazione. Solo quando tocchi un link, l’app apre le Condizioni d’uso, questa pagina o l’app Comandi Rapidi di Apple.</p>
+<p>Questi trattamenti avvengono in base all’informativa sulla privacy di Apple. Non è richiesta alcuna registrazione. Solo quando tocchi un link, l’app apre le Condizioni d’uso, questa pagina, l’app Comandi Rapidi di Apple o un indirizzo web scritto in una delle tue idee (nel browser).</p>
 
 <p>Inoltre, l’app riceve i dati di Cerca per significato dall’App Store solo quando scegli di scaricarli.</p>
 
@@ -712,6 +801,7 @@
   <li>I file TXT e JSON che hai esportato si trovano al di fuori dell’app; eliminali nel punto in cui li hai salvati.</li>
   <li>La cronologia dei tuoi acquisti sull’App Store è gestita da Apple.</li>
   <li>I dati e l’indice di Cerca per significato vengono eliminati con Elimina i dati di «Cerca per significato» nelle impostazioni (le tue idee restano).</li>
+  <li>Gli elementi affidati con Condividi che Hirameki non ha ancora preso vengono rimossi quando li prende, oppure quando elimini l’app.</li>
 </ul>
 
 <h3>Contatti</h3>
@@ -723,7 +813,7 @@
 
 <div lang="pt-BR">
 <h2 id="pt-BR">Política de Privacidade do Hirameki</h2>
-<p class="date">Última atualização: 27 de novembro de 2026</p>
+<p class="date">Última atualização: 29 de novembro de 2026</p>
 
 <p>O Hirameki (“o app”) é um app de notas para iPhone desenvolvido e distribuído por 半歩舎 (Hanposha). Ele salva e organiza as ideias que você conta à Siri ou ao seu companheiro (um gato, um cachorro ou uma coruja). As ideias e as informações pessoais que você salva nunca são enviadas ao desenvolvedor, e nenhum serviço de publicidade ou de análise é utilizado. Não há servidor do desenvolvedor.</p>
 
@@ -738,6 +828,9 @@
   <li>Rascunho: o texto da tela “Falar com meu companheiro” (o que você disse e o que digitou ou editou), se era para a lista de compras e o identificador da ideia à qual seria acrescentado. Fica guardado no armazenamento de ajustes do app no dispositivo e não é sincronizado pelo iCloud (pode ser incluído no backup do dispositivo). É apagado quando “Entregar” o salva ou quando você toca em “Apagar essas palavras”. Um rascunho guardado pela última vez há mais de 7 dias é descartado, sem ser restaurado, na próxima vez que você abrir “Falar com meu companheiro”.</li>
   <li>Índice de Buscar por significado: se você baixou os dados de Buscar por significado, para cada ideia o app guarda no dispositivo uma lista de números gerada a partir do texto (usada para comparar significados) e um valor curto que indica se o texto mudou. Ele não é sincronizado nem incluído em backups.</li>
 <!-- v1.5 -->
+  <li>Itens compartilhados: quando você entrega um texto de outro app com Compartilhar, o texto (e o título e o endereço da página, se veio de uma página da web) é colocado em um pequeno arquivo no armazenamento compartilhado do app no dispositivo até que o Hirameki seja aberto e o guarde como nota. Depois disso, o arquivo é removido. O que ainda não foi guardado (por exemplo, porque o limite gratuito de 30 ideias foi atingido) espera ali. Nada é enviado para fora.</li>
+  <li>Ajustes da Revisão semanal: se está ligada, e o dia e o horário que você escolheu. Ficam guardados no armazenamento de ajustes do app no dispositivo e não são sincronizados pelo iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Onde os dados são armazenados e sincronizados</h3>
@@ -764,13 +857,19 @@
 <h3>Buscar por significado</h3>
 <p>O Buscar por significado usa dados convertidos para o dispositivo a partir do modelo de linguagem público multilingual-e5-small (Licença MIT). Os dados (cerca de 93 MB) são recebidos da App Store somente quando você toca em “Baixar”, e ficam guardados no dispositivo (fora dos backups). Tanto a busca quanto a criação do índice acontecem só no dispositivo; o texto das suas ideias e as palavras que você busca nunca são enviados para fora.</p>
 
+<h3>Compartilhar a partir de outros apps</h3>
+<p>A opção Compartilhar (uma extensão de compartilhamento) aceita apenas texto e endereços da web. Ela não faz nenhuma requisição de rede; só coloca um pequeno arquivo no armazenamento compartilhado do app no dispositivo, e o Hirameki o lê na próxima vez que for aberto. Fotos e arquivos não são aceitos.</p>
+
+<h3>Revisão semanal</h3>
+<p>A notificação semanal é agendada no dispositivo e nunca passa por um servidor do desenvolvedor. Ela mostra apenas números (quantas ideias estão pendentes e quantas estão fixadas), não o texto das suas ideias. As notificações são agendadas com até 4 semanas de antecedência e atualizadas sempre que você abre o app.</p>
+
 <h3>Rede</h3>
 <p>Os únicos serviços que o app contata automaticamente são os seguintes serviços da Apple.</p>
 <ul>
   <li>iCloud (CloudKit) e o serviço de notificações push da Apple: sincronização entre seus aparelhos enquanto você tem o Hirameki Plus (uma notificação silenciosa avisa um aparelho de que algo mudou).</li>
   <li>App Store (StoreKit): compra do Hirameki Plus, restauração de compras e verificação do estado das compras. O app nunca recebe as informações de pagamento.</li>
 </ul>
-<p>Esse processamento segue a política de privacidade da Apple. Nenhum cadastro é necessário. Somente quando você toca em um link, o app abre os Termos de uso, esta página ou o app Atalhos da Apple.</p>
+<p>Esse processamento segue a política de privacidade da Apple. Nenhum cadastro é necessário. Somente quando você toca em um link, o app abre os Termos de uso, esta página, o app Atalhos da Apple ou um endereço da web escrito em uma das suas ideias (no navegador).</p>
 
 <p>Além disso, o app só recebe os dados de Buscar por significado da App Store quando você decide baixá-los.</p>
 
@@ -790,6 +889,7 @@
   <li>Os arquivos TXT e JSON que você exportou ficam fora do app; apague-os no local onde você os salvou.</li>
   <li>Seu histórico de compras na App Store é gerenciado pela Apple.</li>
   <li>Os dados e o índice de Buscar por significado são removidos com Apagar dados de “Buscar por significado” nos ajustes (suas ideias continuam).</li>
+  <li>Os itens entregues com Compartilhar que o Hirameki ainda não guardou são removidos quando ele os guarda ou quando você apaga o app.</li>
 </ul>
 
 <h3>Contato</h3>
@@ -801,7 +901,7 @@
 
 <div lang="ru">
 <h2 id="ru">Политика конфиденциальности Hirameki</h2>
-<p class="date">Последнее обновление: 27 ноября 2026 г.</p>
+<p class="date">Последнее обновление: 29 ноября 2026 г.</p>
 
 <p>Hirameki («приложение») — приложение для заметок на iPhone, которое разрабатывает и распространяет 半歩舎 (Hanposha). Оно сохраняет и упорядочивает идеи, которые ты рассказываешь Siri или своему другу (коту, собаке или сове). Идеи и личные данные, которые ты сохраняешь, никогда не отправляются разработчику, а рекламные и аналитические сервисы не используются. Сервера разработчика нет.</p>
 
@@ -816,6 +916,9 @@
   <li>Черновик: текст на экране «Поговорить с другом» (сказанное вами и всё, что вы ввели или исправили), был ли он для списка покупок, и идентификатор идеи, к которой его добавляли. Хранится в хранилище настроек приложения на устройстве и не синхронизируется через iCloud (может попасть в резервную копию устройства). Удаляется, когда «Передать» сохраняет его или когда вы касаетесь «Стереть эти слова». Черновик, сохранённый в последний раз более 7 дней назад, при следующем открытии «Поговорить с другом» не восстанавливается, а удаляется.</li>
   <li>Индекс «Поиска по смыслу»: если вы загрузили данные «Поиска по смыслу», приложение хранит на устройстве для каждой идеи ряд чисел, полученный из её текста (для сравнения смыслов), и короткое значение, показывающее, изменился ли текст. Индекс не синхронизируется и не входит в резервные копии.</li>
 <!-- v1.5 -->
+  <li>Переданное через «Поделиться»: когда вы передаёте текст из другого приложения через «Поделиться», текст (а также название и веб-адрес страницы, если он взят со страницы сайта) помещается в небольшой файл в общем хранилище приложения на устройстве, пока Hirameki не будет открыт и не примет его как заметку. После этого файл удаляется. То, что ещё не принято (например, из-за достигнутого бесплатного лимита в 30 идей), ждёт там. Наружу ничего не отправляется.</li>
+  <li>Настройки «Еженедельных итогов»: включены ли они, а также выбранные вами день и время. Хранятся в хранилище настроек приложения на устройстве и не синхронизируются через iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Где хранятся и как синхронизируются данные</h3>
@@ -842,13 +945,19 @@
 <h3>Поиск по смыслу</h3>
 <p>«Поиск по смыслу» использует данные, преобразованные для устройства из общедоступной языковой модели multilingual-e5-small (лицензия MIT). Данные (около 93 МБ) загружаются из App Store только тогда, когда вы касаетесь «Загрузить», и хранятся на устройстве (не включаются в резервные копии). И поиск, и построение индекса выполняются только на устройстве; текст ваших идей и поисковые слова никуда не отправляются.</p>
 
+<h3>«Поделиться» из других приложений</h3>
+<p>Функция «Поделиться» (расширение для общего доступа) принимает только текст и веб-адреса. Она не выполняет сетевых запросов: лишь помещает небольшой файл в общее хранилище приложения на устройстве, а Hirameki читает его при следующем открытии. Фото и файлы не принимаются.</p>
+
+<h3>Еженедельные итоги</h3>
+<p>Еженедельное уведомление планируется на устройстве и никогда не проходит через сервер разработчика. В нём показываются только числа (сколько идей не завершено и сколько закреплено), а не текст ваших идей. Уведомления планируются не более чем на 4 недели вперёд и обновляются при каждом открытии приложения.</p>
+
 <h3>Сеть</h3>
 <p>Приложение автоматически обращается только к следующим сервисам Apple.</p>
 <ul>
   <li>iCloud (CloudKit) и служба push-уведомлений Apple: синхронизация между твоими устройствами, пока у тебя есть Hirameki Plus (беззвучное уведомление сообщает устройству, что что-то изменилось).</li>
   <li>App Store (StoreKit): покупка Hirameki Plus, восстановление покупок и проверка состояния покупок. Платёжные данные приложение никогда не получает.</li>
 </ul>
-<p>Эта обработка ведётся в соответствии с политикой конфиденциальности Apple. Регистрация не требуется. Только когда ты нажимаешь на ссылку, приложение открывает Условия использования, эту страницу или приложение Apple «Команды».</p>
+<p>Эта обработка ведётся в соответствии с политикой конфиденциальности Apple. Регистрация не требуется. Только когда ты нажимаешь на ссылку, приложение открывает Условия использования, эту страницу, приложение Apple «Команды» или веб-адрес, записанный в одной из твоих идей (в браузере).</p>
 
 <p>Кроме того, приложение получает данные «Поиска по смыслу» из App Store только тогда, когда вы сами решите их загрузить.</p>
 
@@ -868,6 +977,7 @@
   <li>Экспортированные файлы TXT и JSON находятся вне приложения; удали их там, где ты их сохранил(а).</li>
   <li>Историей твоих покупок в App Store управляет Apple.</li>
   <li>Данные и индекс «Поиска по смыслу» удаляются кнопкой Удалить данные «Поиска по смыслу» в настройках (идеи сохраняются).</li>
+  <li>Переданное через «Поделиться», что Hirameki ещё не принял, удаляется, когда он его принимает, или когда вы удаляете приложение.</li>
 </ul>
 
 <h3>Связь</h3>
@@ -879,7 +989,7 @@
 
 <div lang="tr">
 <h2 id="tr">Hirameki Gizlilik Politikası</h2>
-<p class="date">Son güncelleme: 27 Kasım 2026</p>
+<p class="date">Son güncelleme: 29 Kasım 2026</p>
 
 <p>Hirameki (“uygulama”), 半歩舎 (Hanposha) tarafından geliştirilen ve dağıtılan bir iPhone not uygulamasıdır. Siri’ye veya dostuna (bir kedi, köpek veya baykuş) anlattığın fikirleri kaydeder ve düzenler. Kaydettiğin fikirler ve kişisel bilgiler asla geliştiriciye gönderilmez ve hiçbir reklam veya analiz hizmeti kullanılmaz. Geliştiriciye ait bir sunucu yoktur.</p>
 
@@ -894,6 +1004,9 @@
   <li>Taslak: “Dostumla Konuş” ekranındaki metin (söyledikleriniz ve yazdığınız ya da düzelttiğiniz her şey), alışveriş listesi için olup olmadığı ve eklenmekte olduğu fikrin kimliği. Aygıttaki uygulama ayarları alanında tutulur ve iCloud üzerinden eşitlenmez (aygıt yedeğinize dahil edilebilir). “Emanet Et” ile kaydedildiğinde veya “Bu Sözleri Sil” düğmesine dokunduğunuzda silinir. Son kaydedilmesinin üzerinden 7 günden fazla geçen bir taslak, “Dostumla Konuş” ekranını bir sonraki açışınızda geri getirilmeden silinir.</li>
   <li>Anlama göre ara dizini: Anlama göre ara verilerini indirdiyseniz uygulama her fikir için, metninden oluşturulan bir sayı listesini (anlamları karşılaştırmak için kullanılır) ve metnin değişip değişmediğini gösteren kısa bir değeri aygıtta saklar. Bu dizin eşitlenmez ve yedeklenmez.</li>
 <!-- v1.5 -->
+  <li>Paylaşılan öğeler: başka bir uygulamadan Paylaş ile metin emanet ettiğinizde, metin (bir web sayfasından geldiyse sayfanın başlığı ve web adresiyle birlikte) Hirameki açılıp bunu not olarak alana kadar uygulamanın aygıttaki paylaşılan depolama alanında küçük bir dosyaya konur. Ardından dosya kaldırılır. Henüz alınmayanlar (örneğin ücretsiz 30 fikir sınırına ulaşıldığı için) orada bekler. Dışarı gönderilmez.</li>
+  <li>Haftalık değerlendirme ayarları: açık olup olmadığı ile seçtiğiniz gün ve saat. Aygıttaki uygulama ayarları alanında tutulur ve iCloud üzerinden eşitlenmez.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Verilerin saklandığı ve eşzamanlandığı yer</h3>
@@ -920,13 +1033,19 @@
 <h3>Anlama göre ara</h3>
 <p>Anlama göre ara, multilingual-e5-small adlı herkese açık dil modelinden (MIT Lisansı) aygıt için dönüştürülmüş verileri kullanır. Veriler (yaklaşık 93 MB) yalnızca “İndir” düğmesine dokunduğunuzda App Store’dan alınır ve aygıtta saklanır (yedeklemelere dahil edilmez). Hem arama hem de dizin oluşturma yalnızca aygıtta yapılır; fikirlerinizin metni ve arama kelimeleriniz hiçbir zaman dışarı gönderilmez.</p>
 
+<h3>Diğer uygulamalardan paylaşma</h3>
+<p>Paylaş seçeneği (bir paylaşım uzantısı) yalnızca metin ve web adreslerini kabul eder. Hiçbir ağ isteği yapmaz; yalnızca uygulamanın aygıttaki paylaşılan depolama alanına küçük bir dosya koyar ve Hirameki bunu bir sonraki açılışında okur. Fotoğraflar ve dosyalar kabul edilmez.</p>
+
+<h3>Haftalık değerlendirme</h3>
+<p>Haftalık bildirim aygıtta planlanır ve hiçbir zaman geliştiricinin sunucusundan geçmez. Yalnızca sayıları (kaç fikrin bekleyen, kaçının sabitlenmiş olduğu) gösterir, fikirlerinizin metnini göstermez. Bildirimler en fazla 4 hafta öncesinden planlanır ve uygulamayı her açışınızda yenilenir.</p>
+
 <h3>Ağ</h3>
 <p>Uygulamanın otomatik olarak bağlandığı hizmetler yalnızca aşağıdaki Apple hizmetleridir.</p>
 <ul>
   <li>iCloud (CloudKit) ve Apple’ın anında iletme bildirimi hizmeti: Hirameki Plus’ın olduğu sürece cihazların arasında eşzamanlama (sessiz bir bildirim, bir cihaza bir şeyin değiştiğini haber verir).</li>
   <li>App Store (StoreKit): Hirameki Plus’ı satın alma, satın almaları geri yükleme ve satın alma durumunu kontrol etme. Ödeme bilgileri uygulamaya asla ulaşmaz.</li>
 </ul>
-<p>Bunlar Apple’ın gizlilik politikası kapsamında işlenir. Kayıt olman gerekmez. Uygulama Kullanım Koşulları’nı, bu sayfayı veya Apple’ın Kestirmeler uygulamasını yalnızca bir bağlantıya dokunduğunda açar.</p>
+<p>Bunlar Apple’ın gizlilik politikası kapsamında işlenir. Kayıt olman gerekmez. Uygulama Kullanım Koşulları’nı, bu sayfayı, Apple’ın Kestirmeler uygulamasını veya fikirlerinden birinde yazılı bir web adresini (tarayıcında) yalnızca bir bağlantıya dokunduğunda açar.</p>
 
 <p>Ayrıca uygulama, Anlama göre ara verilerini yalnızca siz indirmeyi seçtiğinizde App Store’dan alır.</p>
 
@@ -946,6 +1065,7 @@
   <li>Dışa aktardığın TXT ve JSON dosyaları uygulamanın dışındadır; onları kaydettiğin yerden sil.</li>
   <li>App Store satın alma geçmişin Apple tarafından yönetilir.</li>
   <li>Anlama göre ara verileri ve dizini, ayarlardaki “Anlama göre ara” verilerini sil ile silinir (fikirleriniz kalır).</li>
+  <li>Paylaş ile emanet edilip Hirameki’nin henüz almadığı öğeler, Hirameki onları aldığında veya uygulamayı sildiğinizde kaldırılır.</li>
 </ul>
 
 <h3>İletişim</h3>
@@ -957,7 +1077,7 @@
 
 <div lang="nl">
 <h2 id="nl">Privacybeleid van Hirameki</h2>
-<p class="date">Laatst bijgewerkt: 27 november 2026</p>
+<p class="date">Laatst bijgewerkt: 29 november 2026</p>
 
 <p>Hirameki (‘de app’) is een notitie-app voor de iPhone, ontwikkeld en verspreid door 半歩舎 (Hanposha). De app bewaart en ordent de ideeën die je aan Siri of je maatje (een kat, hond of uil) vertelt. De ideeën en persoonlijke gegevens die je bewaart, worden nooit naar de ontwikkelaar gestuurd, en er worden geen advertentie- of analysediensten gebruikt. Er is geen server van de ontwikkelaar.</p>
 
@@ -972,6 +1092,9 @@
   <li>Concept: de tekst op het scherm “Praat met mijn maatje” (wat je hebt gezegd en alles wat je hebt getypt of aangepast), of deze voor de boodschappenlijst was, en de identificatiecode van het idee waaraan deze werd toegevoegd. Bewaard in de opslag voor app-instellingen op het apparaat en niet gesynchroniseerd via iCloud (het kan wel in de reservekopie van je apparaat worden opgenomen). Het wordt verwijderd wanneer “Geef” het opslaat of wanneer je op “Die woorden wissen” tikt. Een concept dat langer dan 7 dagen geleden voor het laatst is bewaard, wordt de volgende keer dat je “Praat met mijn maatje” opent weggegooid in plaats van teruggezet.</li>
   <li>Index voor Zoek op betekenis: als je de gegevens voor Zoek op betekenis hebt gedownload, bewaart de app voor elk idee op het apparaat een reeks getallen die uit de tekst is gemaakt (om betekenissen te vergelijken) en een korte waarde waarmee wordt herkend of de tekst is gewijzigd. Deze worden niet gesynchroniseerd en er wordt geen reservekopie van gemaakt.</li>
 <!-- v1.5 -->
+  <li>Gedeelde items: wanneer je met Delen tekst uit een andere app geeft, wordt de tekst (en de titel en het webadres van de pagina, als die van een webpagina kwam) in een klein bestand in de gedeelde opslag van de app op het apparaat gezet totdat Hirameki wordt geopend en de tekst als notitie opneemt. Daarna wordt het bestand verwijderd. Wat nog niet is opgenomen (bijvoorbeeld omdat de gratis limiet van 30 ideeën is bereikt), wacht daar. Het wordt niet verstuurd.</li>
+  <li>Instellingen voor Wekelijkse terugblik: of deze aan staat, en de dag en tijd die je hebt gekozen. Bewaard in de opslag voor app-instellingen op het apparaat en niet gesynchroniseerd via iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Waar gegevens worden bewaard en gesynchroniseerd</h3>
@@ -998,13 +1121,19 @@
 <h3>Zoek op betekenis</h3>
 <p>Zoek op betekenis gebruikt gegevens die voor het apparaat zijn omgezet uit het openbare taalmodel multilingual-e5-small (MIT-licentie). De gegevens (ongeveer 93 MB) worden alleen uit de App Store ontvangen wanneer je op “Download” tikt, en worden op het apparaat bewaard (uitgesloten van reservekopieën). Zowel het zoeken als het opbouwen van de index gebeurt alleen op het apparaat; de tekst van je ideeën en je zoekwoorden worden nooit verstuurd.</p>
 
+<h3>Delen vanuit andere apps</h3>
+<p>De deeloptie (een deelextensie) accepteert alleen tekst en webadressen. Er worden geen netwerkverzoeken gedaan; er wordt alleen een klein bestand in de gedeelde opslag van de app op het apparaat gezet, en Hirameki leest het de volgende keer dat de app wordt geopend. Foto’s en bestanden worden niet geaccepteerd.</p>
+
+<h3>Wekelijkse terugblik</h3>
+<p>De wekelijkse melding wordt op het apparaat ingepland en gaat nooit via een server van de ontwikkelaar. Er staan alleen aantallen in (hoeveel ideeën open staan en hoeveel er vastgezet zijn), niet de tekst van je ideeën. Meldingen worden tot 4 weken vooruit ingepland en vernieuwd telkens als je de app opent.</p>
+
 <h3>Netwerk</h3>
 <p>De enige diensten waarmee de app automatisch verbinding maakt, zijn de volgende diensten van Apple.</p>
 <ul>
   <li>iCloud (CloudKit) en de pushberichtendienst van Apple: synchronisatie tussen je apparaten zolang je Hirameki Plus hebt (een stille melding laat een apparaat weten dat er iets is gewijzigd).</li>
   <li>App Store (StoreKit): Hirameki Plus kopen, aankopen herstellen en de aankoopstatus controleren. De app ontvangt nooit betalingsgegevens.</li>
 </ul>
-<p>Deze worden verwerkt volgens het privacybeleid van Apple. Je hoeft je niet te registreren. Alleen als je op een link tikt, opent de app de gebruiksvoorwaarden, deze pagina of de Opdrachten-app van Apple.</p>
+<p>Deze worden verwerkt volgens het privacybeleid van Apple. Je hoeft je niet te registreren. Alleen als je op een link tikt, opent de app de gebruiksvoorwaarden, deze pagina, de Opdrachten-app van Apple of een webadres dat in een van je ideeën staat (in je browser).</p>
 
 <p>Daarnaast ontvangt de app de gegevens voor Zoek op betekenis alleen uit de App Store wanneer je ervoor kiest deze te downloaden.</p>
 
@@ -1024,6 +1153,7 @@
   <li>TXT- en JSON-bestanden die je hebt geëxporteerd, staan buiten de app; verwijder ze op de plek waar je ze hebt bewaard.</li>
   <li>Je aankoopgeschiedenis in de App Store wordt beheerd door Apple.</li>
   <li>De gegevens en de index voor Zoek op betekenis worden verwijderd met Gegevens voor ‘Zoek op betekenis’ verwijderen in de instellingen (je ideeën blijven bewaard).</li>
+  <li>Items die met Delen zijn gegeven en die Hirameki nog niet heeft opgenomen, worden verwijderd zodra de app ze opneemt, of wanneer je de app verwijdert.</li>
 </ul>
 
 <h3>Contact</h3>
@@ -1035,7 +1165,7 @@
 
 <div lang="da">
 <h2 id="da">Privatlivspolitik for Hirameki</h2>
-<p class="date">Senest opdateret: 27. november 2026</p>
+<p class="date">Senest opdateret: 29. november 2026</p>
 
 <p>Hirameki (»appen«) er en note-app til iPhone, der er udviklet og distribueres af 半歩舎 (Hanposha). Den gemmer og organiserer de idéer, du fortæller Siri eller din ven (en kat, hund eller ugle). De idéer og personlige oplysninger, du gemmer, sendes aldrig til udvikleren, og der bruges ingen annonce- eller analysetjenester. Udvikleren har ingen server.</p>
 
@@ -1050,6 +1180,9 @@
   <li>Kladde: teksten på skærmen »Tal med min ven« (det, du sagde, og alt, hvad du har skrevet eller rettet), om den var til indkøbslisten, og id'et for den idé, den skulle føjes til. Gemmes i appens lager til indstillinger på enheden og synkroniseres ikke via iCloud (den kan blive medtaget i sikkerhedskopien af din enhed). Den fjernes, når »Giv« gemmer den, eller når du trykker på »Slet de ord«. En kladde, der er mere end 7 dage gammel regnet fra, da den sidst blev gemt, kasseres i stedet for at blive gendannet, næste gang du åbner »Tal med min ven«.</li>
   <li>Indeks til Søg efter betydning: hvis du har hentet dataene til Søg efter betydning, gemmer appen for hver idé på enheden en række tal, der er dannet ud fra teksten (bruges til at sammenligne betydninger), og en kort værdi, der viser, om teksten er ændret. Det hverken synkroniseres eller sikkerhedskopieres.</li>
 <!-- v1.5 -->
+  <li>Delte elementer: Når du giver tekst fra en anden app med Del, lægges teksten (og sidens titel og webadresse, hvis den kom fra en webside) i en lille fil i appens delte lager på enheden, indtil Hirameki åbnes og tager imod den som en note. Derefter fjernes filen. Alt, der endnu ikke er taget imod (for eksempel fordi den gratis grænse på 30 idéer er nået), venter dér. Det sendes ikke ud.</li>
+  <li>Indstillinger for Ugentligt tilbageblik: om det er slået til, og den dag og det tidspunkt, du har valgt. Gemmes i appens lager til indstillinger på enheden og synkroniseres ikke via iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Hvor data gemmes og synkroniseres</h3>
@@ -1076,13 +1209,19 @@
 <h3>Søg efter betydning</h3>
 <p>Søg efter betydning bruger data, der er konverteret til enheden fra den offentligt tilgængelige sprogmodel multilingual-e5-small (MIT-licens). Dataene (ca. 93 MB) modtages kun fra App Store, når du trykker på »Hent«, og gemmes på enheden (udelukket fra sikkerhedskopier). Både søgning og opbygning af indekset foregår kun på enheden; teksten i dine idéer og dine søgeord sendes aldrig ud.</p>
 
+<h3>Del fra andre apps</h3>
+<p>Delingsmuligheden (en delingsudvidelse) modtager kun tekst og webadresser. Den laver ingen netværksforespørgsler; den lægger kun en lille fil i appens delte lager på enheden, og Hirameki læser den, næste gang den åbnes. Fotos og filer modtages ikke.</p>
+
+<h3>Ugentligt tilbageblik</h3>
+<p>Den ugentlige notifikation planlægges på enheden og går aldrig gennem en server hos udvikleren. Den viser kun tal (hvor mange idéer der er åbne, og hvor mange der er fastgjort), ikke teksten i dine idéer. Notifikationer planlægges op til 4 uger frem og opdateres, hver gang du åbner appen.</p>
+
 <h3>Netværk</h3>
 <p>De eneste tjenester, som appen automatisk kontakter, er følgende tjenester fra Apple.</p>
 <ul>
   <li>iCloud (CloudKit) og Apples tjeneste til pushnotifikationer: synkronisering mellem dine enheder, mens du har Hirameki Plus (en lydløs notifikation fortæller en enhed, at noget er ændret).</li>
   <li>App Store (StoreKit): køb af Hirameki Plus, gendannelse af køb og kontrol af købsstatus. Appen modtager aldrig betalingsoplysninger.</li>
 </ul>
-<p>De behandles i henhold til Apples privatlivspolitik. Der kræves ingen tilmelding. Appen åbner kun Brugsvilkår, denne side eller Apples app Genveje, når du trykker på et link.</p>
+<p>De behandles i henhold til Apples privatlivspolitik. Der kræves ingen tilmelding. Appen åbner kun Brugsvilkår, denne side, Apples app Genveje eller en webadresse, der står i en af dine idéer (i din browser), når du trykker på et link.</p>
 
 <p>Derudover modtager appen kun dataene til Søg efter betydning fra App Store, når du vælger at hente dem.</p>
 
@@ -1102,6 +1241,7 @@
   <li>TXT- og JSON-filer, du har eksporteret, ligger uden for appen; slet dem dér, hvor du gemte dem.</li>
   <li>Din købshistorik i App Store administreres af Apple.</li>
   <li>Dataene og indekset til Søg efter betydning fjernes med Slet data til “Søg efter betydning” i indstillingerne (dine idéer bliver).</li>
+  <li>Elementer, der er givet med Del, og som Hirameki endnu ikke har taget imod, fjernes, når den tager imod dem, eller når du sletter appen.</li>
 </ul>
 
 <h3>Kontakt</h3>
@@ -1113,7 +1253,7 @@
 
 <div lang="th">
 <h2 id="th">นโยบายความเป็นส่วนตัวของ Hirameki</h2>
-<p class="date">อัปเดตล่าสุด: 27 พฤศจิกายน 2569</p>
+<p class="date">อัปเดตล่าสุด: 29 พฤศจิกายน 2569</p>
 
 <p>Hirameki (“แอป”) เป็นแอปโน้ตสำหรับ iPhone ที่พัฒนาและเผยแพร่โดย 半歩舎 (Hanposha) แอปนี้บันทึกและจัดระเบียบไอเดียที่คุณบอก Siri หรือคู่หูของคุณ (แมว สุนัข หรือนกฮูก) ไอเดียและข้อมูลส่วนบุคคลที่คุณบันทึกไว้จะไม่ถูกส่งไปยังผู้พัฒนาเลย และไม่มีการใช้บริการโฆษณาหรือบริการวิเคราะห์ใดๆ ไม่มีเซิร์ฟเวอร์ของผู้พัฒนา</p>
 
@@ -1128,6 +1268,9 @@
   <li>แบบร่าง: ข้อความบนหน้าจอ “คุยกับคู่หู” (ทั้งคำที่คุณพูดและข้อความที่คุณพิมพ์หรือแก้ไข) ข้อมูลว่าเป็นรายการซื้อของหรือไม่ และรหัสระบุของไอเดียที่จะเพิ่มข้อความลงไป เก็บไว้ในพื้นที่จัดเก็บการตั้งค่าของแอปในอุปกรณ์ และไม่ซิงค์ผ่าน iCloud (อาจรวมอยู่ในข้อมูลสำรองของอุปกรณ์) จะถูกลบเมื่อ “ส่งให้” บันทึกข้อความแล้ว หรือเมื่อคุณแตะ “ลบคำที่นำกลับมา” แบบร่างที่เก่ากว่า 7 วันนับจากที่บันทึกไว้ครั้งล่าสุดจะถูกทิ้งโดยไม่นำกลับมาเมื่อคุณเปิด “คุยกับคู่หู” ครั้งถัดไป</li>
   <li>ดัชนีของการค้นหาตามความหมาย: หากคุณดาวน์โหลดข้อมูลการค้นหาตามความหมาย แอปจะเก็บชุดตัวเลขที่สร้างจากข้อความของแต่ละไอเดีย (ใช้เปรียบเทียบความหมาย) และค่าสั้นๆ ที่ใช้ดูว่าข้อความเปลี่ยนไปหรือไม่ ไว้ในอุปกรณ์ ข้อมูลนี้ไม่ซิงค์และไม่สำรองข้อมูล</li>
 <!-- v1.5 -->
+  <li>รายการที่ส่งผ่านการแชร์: เมื่อคุณส่งข้อความจากแอปอื่นด้วยการแชร์ ข้อความนั้น (รวมถึงชื่อและที่อยู่เว็บของหน้า หากมาจากหน้าเว็บ) จะถูกวางไว้ในไฟล์ขนาดเล็กในพื้นที่จัดเก็บที่ใช้ร่วมกันของแอปบนอุปกรณ์ จนกว่าจะเปิด Hirameki และรับไปเป็นโน้ต หลังจากนั้นไฟล์จะถูกลบ สิ่งที่ยังไม่ได้รับไป (เช่น เพราะถึงขีดจำกัดฟรี 30 ไอเดียแล้ว) จะรออยู่ที่นั่น ข้อมูลนี้ไม่ถูกส่งออกไป</li>
+  <li>การตั้งค่าทบทวนสัปดาห์ละครั้ง: เปิดอยู่หรือไม่ และวันกับเวลาที่คุณเลือก เก็บไว้ในพื้นที่จัดเก็บการตั้งค่าของแอปในอุปกรณ์ และไม่ซิงค์ผ่าน iCloud</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>ที่จัดเก็บและการซิงค์ข้อมูล</h3>
@@ -1154,13 +1297,19 @@
 <h3>ค้นหาตามความหมาย</h3>
 <p>การค้นหาตามความหมายใช้ข้อมูลที่แปลงมาสำหรับอุปกรณ์จากโมเดลภาษาสาธารณะ multilingual-e5-small (สัญญาอนุญาต MIT) ข้อมูลนี้ (ประมาณ 93 MB) จะรับจาก App Store เฉพาะเมื่อคุณแตะ “ดาวน์โหลด” และเก็บไว้ในอุปกรณ์ (ไม่รวมอยู่ในการสำรองข้อมูล) ทั้งการค้นหาและการสร้างดัชนีทำงานในอุปกรณ์เท่านั้น ข้อความในไอเดียของคุณและคำค้นหาจะไม่ถูกส่งออกไปภายนอกเลย</p>
 
+<h3>แชร์จากแอปอื่น</h3>
+<p>ตัวเลือกแชร์ (ส่วนขยายการแชร์) รับเฉพาะข้อความและที่อยู่เว็บ ไม่มีการส่งคำขอผ่านเครือข่าย เพียงวางไฟล์ขนาดเล็กไว้ในพื้นที่จัดเก็บที่ใช้ร่วมกันของแอปบนอุปกรณ์ และ Hirameki จะอ่านไฟล์นั้นเมื่อเปิดครั้งถัดไป ไม่รับรูปภาพและไฟล์</p>
+
+<h3>ทบทวนสัปดาห์ละครั้ง</h3>
+<p>การแจ้งเตือนรายสัปดาห์ถูกกำหนดเวลาไว้ในอุปกรณ์ และไม่ผ่านเซิร์ฟเวอร์ของนักพัฒนาเลย การแจ้งเตือนแสดงเฉพาะตัวเลข (จำนวนไอเดียที่ยังไม่ได้ทำและจำนวนที่ปักหมุดไว้) ไม่แสดงข้อความของไอเดีย การแจ้งเตือนถูกกำหนดเวลาล่วงหน้าได้สูงสุด 4 สัปดาห์ และรีเฟรชทุกครั้งที่คุณเปิดแอป</p>
+
 <h3>เครือข่าย</h3>
 <p>บริการที่แอปติดต่อโดยอัตโนมัติมีเพียงบริการของ Apple ต่อไปนี้เท่านั้น</p>
 <ul>
   <li>iCloud (CloudKit) และบริการการแจ้งเตือนแบบพุชของ Apple: การซิงค์ระหว่างอุปกรณ์ของคุณขณะที่คุณมี Hirameki Plus (การแจ้งเตือนแบบเงียบจะบอกอุปกรณ์ว่ามีบางอย่างเปลี่ยนแปลง)</li>
   <li>App Store (StoreKit): การซื้อ Hirameki Plus การกู้คืนการซื้อ และการตรวจสอบสถานะการซื้อ แอปจะไม่ได้รับข้อมูลการชำระเงินเลย</li>
 </ul>
-<p>บริการเหล่านี้ประมวลผลภายใต้นโยบายความเป็นส่วนตัวของ Apple ไม่ต้องลงทะเบียน แอปจะเปิดข้อกำหนดการใช้งาน หน้านี้ หรือแอปคำสั่งลัดของ Apple เฉพาะเมื่อคุณแตะลิงก์เท่านั้น</p>
+<p>บริการเหล่านี้ประมวลผลภายใต้นโยบายความเป็นส่วนตัวของ Apple ไม่ต้องลงทะเบียน แอปจะเปิดข้อกำหนดการใช้งาน หน้านี้ แอปคำสั่งลัดของ Apple หรือที่อยู่เว็บที่เขียนไว้ในไอเดียของคุณ (ในเบราว์เซอร์) เฉพาะเมื่อคุณแตะลิงก์เท่านั้น</p>
 
 <p>นอกจากนี้ แอปจะรับข้อมูลการค้นหาตามความหมายจาก App Store เฉพาะเมื่อคุณเลือกดาวน์โหลดข้อมูลนั้นเท่านั้น</p>
 
@@ -1180,6 +1329,7 @@
   <li>ไฟล์ TXT และ JSON ที่คุณส่งออกไว้อยู่นอกแอป โปรดลบไฟล์เหล่านั้นในที่ที่คุณบันทึกไว้</li>
   <li>ประวัติการซื้อใน App Store ของคุณจัดการโดย Apple</li>
   <li>ข้อมูลและดัชนีของการค้นหาตามความหมายจะถูกลบด้วย ลบข้อมูล “ค้นหาตามความหมาย” ในการตั้งค่า (ไอเดียของคุณยังอยู่)</li>
+  <li>รายการที่ส่งผ่านการแชร์และ Hirameki ยังไม่ได้รับไป จะถูกลบเมื่อ Hirameki รับไป หรือเมื่อคุณลบแอป</li>
 </ul>
 
 <h3>ติดต่อ</h3>
@@ -1191,7 +1341,7 @@
 
 <div lang="vi">
 <h2 id="vi">Chính sách quyền riêng tư của Hirameki</h2>
-<p class="date">Cập nhật lần cuối: ngày 27 tháng 11 năm 2026</p>
+<p class="date">Cập nhật lần cuối: ngày 29 tháng 11 năm 2026</p>
 
 <p>Hirameki (“ứng dụng”) là ứng dụng ghi chú cho iPhone do 半歩舎 (Hanposha) phát triển và phân phối. Ứng dụng lưu và sắp xếp những ý tưởng bạn nói với Siri hoặc với bạn đồng hành của bạn (mèo, chó hoặc cú mèo). Ý tưởng và thông tin cá nhân bạn lưu không bao giờ được gửi đến nhà phát triển, và ứng dụng không dùng dịch vụ quảng cáo hay phân tích nào. Không có máy chủ của nhà phát triển.</p>
 
@@ -1206,6 +1356,9 @@
   <li>Bản nháp: nội dung trên màn hình “Nói với bạn đồng hành” (lời bạn đã nói và mọi thứ bạn đã gõ hoặc sửa), việc nội dung đó có dành cho danh sách mua sắm hay không, và mã định danh của ý tưởng sẽ được thêm nội dung vào. Được giữ trong vùng lưu cài đặt của ứng dụng trên thiết bị và không đồng bộ qua iCloud (có thể nằm trong bản sao lưu thiết bị của bạn). Bản nháp bị xóa khi “Gửi” lưu nội dung hoặc khi bạn chạm vào “Xóa những lời này”. Bản nháp quá 7 ngày kể từ lần lưu gần nhất sẽ bị bỏ, không được khôi phục, vào lần tới bạn mở “Nói với bạn đồng hành”.</li>
   <li>Chỉ mục Tìm theo nghĩa: nếu bạn đã tải xuống dữ liệu Tìm theo nghĩa, với mỗi ý tưởng, ứng dụng lưu trên thiết bị một dãy số được tạo từ nội dung (dùng để so sánh nghĩa) và một giá trị ngắn cho biết nội dung đã thay đổi hay chưa. Dữ liệu này không được đồng bộ và cũng không được sao lưu.</li>
 <!-- v1.5 -->
+  <li>Nội dung được chia sẻ: khi bạn gửi văn bản từ ứng dụng khác bằng Chia sẻ, văn bản đó (cùng tiêu đề và địa chỉ web của trang, nếu đến từ một trang web) được đặt trong một tệp nhỏ ở vùng lưu trữ dùng chung của ứng dụng trên thiết bị cho đến khi Hirameki được mở và nhận nội dung đó thành ghi chú. Sau đó tệp bị xóa. Những gì chưa được nhận (ví dụ vì đã đạt giới hạn miễn phí 30 ý tưởng) sẽ chờ ở đó. Nội dung này không được gửi ra ngoài.</li>
+  <li>Cài đặt Nhìn lại hằng tuần: đang bật hay tắt, cùng thứ và giờ bạn đã chọn. Được giữ trong vùng lưu cài đặt của ứng dụng trên thiết bị và không đồng bộ qua iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Nơi lưu trữ và đồng bộ dữ liệu</h3>
@@ -1232,13 +1385,19 @@
 <h3>Tìm theo nghĩa</h3>
 <p>Tìm theo nghĩa sử dụng dữ liệu được chuyển đổi cho thiết bị từ mô hình ngôn ngữ công khai multilingual-e5-small (Giấy phép MIT). Dữ liệu (khoảng 93 MB) chỉ được nhận từ App Store khi bạn chạm vào “Tải xuống”, và được giữ trên thiết bị (không nằm trong bản sao lưu). Cả việc tìm kiếm lẫn việc tạo chỉ mục đều chỉ chạy trên thiết bị; nội dung ý tưởng và từ khóa tìm kiếm của bạn không bao giờ được gửi ra ngoài.</p>
 
+<h3>Chia sẻ từ ứng dụng khác</h3>
+<p>Tùy chọn Chia sẻ (tiện ích mở rộng chia sẻ) chỉ nhận văn bản và địa chỉ web. Nó không gửi yêu cầu qua mạng nào; chỉ đặt một tệp nhỏ vào vùng lưu trữ dùng chung của ứng dụng trên thiết bị, và Hirameki đọc tệp đó vào lần mở tiếp theo. Ảnh và tệp không được nhận.</p>
+
+<h3>Nhìn lại hằng tuần</h3>
+<p>Thông báo hằng tuần được lên lịch ngay trên thiết bị và không bao giờ đi qua máy chủ của nhà phát triển. Thông báo chỉ hiện các con số (có bao nhiêu ý tưởng chưa xong, bao nhiêu ý tưởng đã ghim), không hiện nội dung ý tưởng của bạn. Thông báo được lên lịch trước tối đa 4 tuần và được làm mới mỗi khi bạn mở ứng dụng.</p>
+
 <h3>Mạng</h3>
 <p>Các dịch vụ duy nhất mà ứng dụng tự động kết nối là các dịch vụ sau đây của Apple.</p>
 <ul>
   <li>iCloud (CloudKit) và dịch vụ thông báo đẩy của Apple: đồng bộ giữa các thiết bị của bạn khi bạn có Hirameki Plus (một thông báo im lặng cho thiết bị biết có gì đó đã thay đổi).</li>
   <li>App Store (StoreKit): mua Hirameki Plus, khôi phục giao dịch mua và kiểm tra trạng thái mua. Ứng dụng không bao giờ nhận thông tin thanh toán.</li>
 </ul>
-<p>Các dịch vụ này được xử lý theo chính sách quyền riêng tư của Apple. Không cần đăng ký. Ứng dụng chỉ mở Điều khoản sử dụng, trang này hoặc ứng dụng Phím tắt của Apple khi bạn chạm vào một liên kết.</p>
+<p>Các dịch vụ này được xử lý theo chính sách quyền riêng tư của Apple. Không cần đăng ký. Ứng dụng chỉ mở Điều khoản sử dụng, trang này, ứng dụng Phím tắt của Apple hoặc một địa chỉ web viết trong một ý tưởng của bạn (trong trình duyệt) khi bạn chạm vào một liên kết.</p>
 
 <p>Ngoài ra, ứng dụng chỉ nhận dữ liệu Tìm theo nghĩa từ App Store khi bạn chọn tải xuống dữ liệu đó.</p>
 
@@ -1258,6 +1417,7 @@
   <li>Các tệp TXT và JSON bạn đã xuất nằm bên ngoài ứng dụng; hãy xóa chúng tại nơi bạn đã lưu.</li>
   <li>Lịch sử mua hàng trên App Store của bạn do Apple quản lý.</li>
   <li>Dữ liệu và chỉ mục Tìm theo nghĩa sẽ bị xóa bằng Xóa dữ liệu “Tìm theo nghĩa” trong phần cài đặt (ý tưởng của bạn vẫn được giữ).</li>
+  <li>Nội dung gửi bằng Chia sẻ mà Hirameki chưa nhận sẽ bị xóa khi Hirameki nhận chúng, hoặc khi bạn xóa ứng dụng.</li>
 </ul>
 
 <h3>Liên hệ</h3>
@@ -1269,7 +1429,7 @@
 
 <div lang="ms">
 <h2 id="ms">Dasar Privasi Hirameki</h2>
-<p class="date">Kemas kini terakhir: 27 November 2026</p>
+<p class="date">Kemas kini terakhir: 29 November 2026</p>
 
 <p>Hirameki (“app”) ialah app nota untuk iPhone yang dibangunkan dan diedarkan oleh 半歩舎 (Hanposha). App ini menyimpan dan menyusun idea yang anda beritahu kepada Siri atau teman anda (kucing, anjing atau burung hantu). Idea dan maklumat peribadi yang anda simpan tidak sekali-kali dihantar kepada pembangun, dan tiada perkhidmatan pengiklanan atau analitis digunakan. Tiada pelayan pembangun.</p>
 
@@ -1284,6 +1444,9 @@
   <li>Draf: teks pada skrin “Cakap dengan Teman” (apa yang anda katakan dan apa-apa yang anda taip atau sunting), sama ada ia untuk senarai beli-belah, dan pengecam idea yang akan ditambah teks itu. Disimpan dalam storan tetapan apl pada peranti dan tidak disegerakkan melalui iCloud (ia mungkin termasuk dalam sandaran peranti anda). Ia dibuang apabila “Serah” menyimpannya atau apabila anda mengetik “Padam Kata-kata Itu”. Draf yang lebih lama daripada 7 hari sejak kali terakhir disimpan akan digugurkan, bukan dipulihkan, apabila anda membuka “Cakap dengan Teman” pada kali seterusnya.</li>
   <li>Indeks Cari mengikut maksud: jika anda telah memuat turun data Cari mengikut maksud, untuk setiap idea apl menyimpan pada peranti satu senarai nombor yang dihasilkan daripada teksnya (digunakan untuk membandingkan maksud) dan satu nilai pendek yang menunjukkan sama ada teks telah berubah. Ia tidak disegerakkan dan tidak disandarkan.</li>
 <!-- v1.5 -->
+  <li>Item dikongsi: apabila anda memberikan teks daripada app lain dengan Kongsi, teks itu (serta tajuk dan alamat web halaman, jika ia datang daripada halaman web) diletakkan dalam satu fail kecil dalam storan kongsi app pada peranti sehingga Hirameki dibuka dan menerimanya sebagai nota. Selepas itu fail dibuang. Apa-apa yang belum diterima (contohnya kerana had percuma 30 idea telah dicapai) menunggu di situ. Ia tidak dihantar keluar.</li>
+  <li>Tetapan Imbas kembali mingguan: sama ada ia dihidupkan, serta hari dan masa yang anda pilih. Disimpan dalam storan tetapan app pada peranti dan tidak disegerakkan melalui iCloud.</li>
+<!-- v1.6 -->
 </ul>
 
 <h3>Tempat data disimpan dan disegerakkan</h3>
@@ -1310,13 +1473,19 @@
 <h3>Cari mengikut maksud</h3>
 <p>Cari mengikut maksud menggunakan data yang ditukar untuk peranti daripada model bahasa awam multilingual-e5-small (Lesen MIT). Data tersebut (kira-kira 93 MB) diterima daripada App Store hanya apabila anda mengetik “Muat Turun”, dan disimpan pada peranti (dikecualikan daripada sandaran). Carian dan pembinaan indeks kedua-duanya berjalan hanya pada peranti; teks idea anda dan perkataan carian anda tidak pernah dihantar keluar.</p>
 
+<h3>Kongsi daripada app lain</h3>
+<p>Pilihan Kongsi (sambungan kongsi) hanya menerima teks dan alamat web. Ia tidak membuat sebarang permintaan rangkaian; ia hanya meletakkan satu fail kecil dalam storan kongsi app pada peranti, dan Hirameki membacanya apabila dibuka pada kali seterusnya. Foto dan fail tidak diterima.</p>
+
+<h3>Imbas kembali mingguan</h3>
+<p>Pemberitahuan mingguan dijadualkan pada peranti dan tidak pernah melalui pelayan pembangun. Ia hanya memaparkan nombor (berapa banyak idea yang belum selesai, berapa banyak yang dipin), bukan teks idea anda. Pemberitahuan dijadualkan sehingga 4 minggu lebih awal dan dimuat semula setiap kali anda membuka app.</p>
+
 <h3>Rangkaian</h3>
 <p>Satu-satunya perkhidmatan yang dihubungi oleh app secara automatik ialah perkhidmatan Apple berikut.</p>
 <ul>
   <li>iCloud (CloudKit) dan perkhidmatan pemberitahuan tolak Apple: penyegerakan antara peranti anda semasa anda mempunyai Hirameki Plus (pemberitahuan senyap memberitahu peranti bahawa sesuatu telah berubah).</li>
   <li>App Store (StoreKit): membeli Hirameki Plus, memulihkan pembelian dan menyemak status pembelian. Maklumat pembayaran tidak sekali-kali diterima oleh app.</li>
 </ul>
-<p>Perkhidmatan ini diproses di bawah dasar privasi Apple. Pendaftaran tidak diperlukan. App hanya membuka Terma Penggunaan, halaman ini atau app Pintasan Apple apabila anda mengetik pautan.</p>
+<p>Perkhidmatan ini diproses di bawah dasar privasi Apple. Pendaftaran tidak diperlukan. App hanya membuka Terma Penggunaan, halaman ini, app Pintasan Apple atau alamat web yang ditulis dalam salah satu idea anda (dalam pelayar anda) apabila anda mengetik pautan.</p>
 
 <p>Selain itu, apl hanya menerima data Cari mengikut maksud daripada App Store apabila anda memilih untuk memuat turun data tersebut.</p>
 
@@ -1336,6 +1505,7 @@
   <li>Fail TXT dan JSON yang anda eksport berada di luar app; padamkannya di tempat anda menyimpannya.</li>
   <li>Sejarah pembelian App Store anda diurus oleh Apple.</li>
   <li>Data dan indeks Cari mengikut maksud dibuang dengan Padam Data “Cari mengikut maksud” dalam tetapan (idea anda kekal).</li>
+  <li>Item yang diberikan dengan Kongsi dan belum diterima oleh Hirameki dibuang apabila Hirameki menerimanya, atau apabila anda memadam app.</li>
 </ul>
 
 <h3>Hubungi</h3>
