@@ -44,6 +44,14 @@
   <li><strong>空フォルダ</strong>: 中身の無いフォルダ</li>
 </ul>
 
+<h3>フォルダの中を 1 つにまとめる</h3>
+<p>『書類』と『書類のコピー』のように分かれてしまったフォルダを、1 つに集めます（左下の緑のボタン「フォルダの中を 1 つにまとめる…」から）。まとめたいフォルダを 2 つ以上入れて「くらべる」を押すと、集め先に同じものがあるファイルはゴミ箱へ、集め先に無いものは集め先へ移す提案が出ます。同じ名前で中身が違うものは、両方残すか、どちらを残すかを選べます。</p>
+<ul>
+  <li>別のディスクのフォルダどうしは、集め先へコピーして中身を確かめた分だけ、元をゴミ箱へ入れます</li>
+  <li>同じ NAS の共有（Finder の「サーバへ接続」で SMB でつないだもの）の中のフォルダどうしもまとめられます（1.2 から）。下の「ネットワーク上のディスク（NAS）では」もご覧ください</li>
+  <li>この Mac と NAS をまたぐ組、別々の共有どうし、iCloud Drive の中のフォルダは、まだまとめられません（入れた時点で理由が出ます）</li>
+</ul>
+
 <h3>必要な環境</h3>
 <p>macOS 14（Sonoma）以降。</p>
 
@@ -61,16 +69,19 @@
 <h3>よくある質問</h3>
 
 <p><strong>本当に消えてしまいませんか</strong><br>
-このアプリは削除をしません。「ゴミ箱へ」はゴミ箱に入れるだけで、ゴミ箱を空にするまでは元に戻せます。移動は同じディスクの中だけで行い、記録が残るので元に戻せます。</p>
+このアプリは、あなたのファイルを直接は削除しません。「ゴミ箱へ」はゴミ箱に入れるだけで、ゴミ箱を空にするまでは、条件が合えば元に戻せます。移動は同じディスクの中で行い（別のディスクへまとめるときは、コピーして中身を確かめてから元をゴミ箱へ入れます）、記録が残るので、条件が合えば元に戻せます。元の場所に別のものができたときなど、戻せないものは戻さずにお知らせします。</p>
 
 <p><strong>間違えて実行してしまった</strong><br>
-ウインドウ右上の「履歴」を開き、戻したい回の「元に戻す」を押してください。1 回で複数の機能を実行したときは、機能ごとに分けて戻すこともできます。ゴミ箱を空にした後は戻せません。</p>
+ウインドウ右上の「履歴」を開き、戻したい回の「元に戻す」を押してください。1 回で複数の機能を実行したときは、機能ごとに分けて戻すこともできます。ゴミ箱に入れたものは、ゴミ箱を空にした後は戻せません。</p>
 
 <p><strong>実行したのに空き容量が増えない</strong><br>
 ゴミ箱に入れただけでは容量は空きません。確認して問題がなければ、Dock のゴミ箱を右クリックして「ゴミ箱を空にする」を選んでください。外付けディスクの分も同じ操作で空になります。</p>
 
 <p><strong>ネットワーク上のディスク（NAS）ではどうなりますか</strong><br>
-ネットワーク上にはゴミ箱が無いため、調べた場所の直下に「_スッキリポン ゴミ箱」というフォルダを作り、その中へ移します。元に戻すこともできます。不要と確認できたら、このフォルダをご自分で削除してください。</p>
+ネットワーク上の場所では Mac のゴミ箱を使えないため、ゴミ箱の代わりに「_スッキリポン ゴミ箱」というフォルダを作り、その中へ移します。作る場所は、ふだんは調べた場所の直下、「フォルダの中を 1 つにまとめる」では入れたフォルダの共通の親です（その回の日時のフォルダに入ります。許可がまだ無ければ、開くパネルで聞きます）。条件が合えば元に戻せます。不要と確認できたら、このフォルダをご自分で削除してください（削除したものは、アプリから元に戻せなくなります）。NAS によっては、NAS のごみ箱（@Recycle など）に入ることがあるので、そちらも空にしてください。</p>
+
+<p><strong>NAS のフォルダどうしをまとめるときの注意</strong><br>
+同じかどうかは中身全体を読んで確かめるので、量によっては時間がかかります（分かるときは、読む量の最大とおよその時間を先に出します）。くらべ始めてから終わるまで、そのフォルダを変えないでください（ほかの Mac・NAS の同期やバックアップも含みます）。くらべたあとに変わったと分かったものは、動かさずに飛ばします。作ったり書き換えたりしてすぐのファイルは、NAS がしばらく移させないことがあります。移していないと確かめられたものは元の場所のまま残してお知らせし、ほかを続けます。動いたかどうか確かめられないときは、そこで止めてお知らせします。共有の設定によっては、まとめられないことがあります。</p>
 
 <p><strong>重複で、どちらを残すかを変えたい</strong><br>
 ② の画面で、残したいファイルの行を右クリックして「こちらを残す」を選んでください。「同じパス内のファイルを残す」を選ぶと、同じフォルダにある候補をすべてのグループでまとめて残す側にできます。「残す方の決め方…」で、パスの長さや日付などの基準も変えられます。</p>
@@ -79,7 +90,7 @@
 DLL ファイルのように、アプリごとに同じものを持つのが普通のファイルは、消すと動かなくなることがあるため、最初はチェックを外しています。中身を確かめてから、必要に応じてチェックしてください。</p>
 
 <p><strong>バックアップやカーナビ用のフォルダを触ってほしくない</strong><br>
-設定の「守るフォルダ」に追加してください。名前にその文字を含むフォルダの中は、丸ごと提案の対象から外れます。はじめは「カーナビ」が入っています。</p>
+ウインドウ右上の「触らない場所…」（設定では「触らない場所（守るフォルダ）」）に追加してください。名前にその文字を含むフォルダの中は、丸ごと提案の対象から外れます。はじめは「カーナビ」が入っています。</p>
 
 <p><strong>「ハイレゾ表記（中身は CD 相当）」とは</strong><br>
 24bit/192kHz などの表記なのに、実際に測ると CD と同じくらいの高さまでしか音が入っていないファイルです。数字が大きいほど音がよいとは限りません。根拠のボタンから、測った結果のグラフを見られます。比べる相手がいない場合は「ハイレゾ表記（未確認）」となり、最初はチェックを外しています。</p>
@@ -94,7 +105,7 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
 あなたが選んだフォルダやディスクの中だけです。App Sandbox に対応していて、それ以外の場所にはアクセスできません。</p>
 
 <p><strong>データはどこかに送信されますか</strong><br>
-送信しません。このアプリは一切の通信を行いません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+送信しません。このアプリは、開発者や外部のサーバーへ、ファイルの中身や使い方を送りません（アプリが自分で外部へつなぐこともありません）。NAS を使うときは、macOS がつないだ共有を通じてデータがやり取りされます。App 内課金の購入は Apple の仕組みで行われます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
 
 <h2 id="en">Sukkiripon! Support</h2>
 
@@ -106,7 +117,7 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
 </div>
 
 <h3>What is Sukkiripon!?</h3>
-<p>A Mac app that helps you decide what to clean up when your disk is full. Choose a folder or disk and press Scan; the app examines its contents and proposes what to keep, what to move to the Trash, and what to move elsewhere. The app's interface is in Japanese.</p>
+<p>A Mac app that helps you decide what to clean up when your disk is full. Choose a folder or disk and press Scan (調べる); the app examines its contents and proposes what to keep, what to move to the Trash, and what to move elsewhere. The app's interface is in Japanese.</p>
 <p>Three steps: 1. Scan → 2. Review (just uncheck anything you want to keep) → 3. Run.</p>
 
 <h3>What it finds</h3>
@@ -117,6 +128,14 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
   <li><strong>Sorting</strong>: moves scattered items into Work &amp; Documents / Music / Photos &amp; Video / Backups / Apps</li>
   <li><strong>ISO &amp; installer gathering</strong>: collects scattered installers into one place</li>
   <li><strong>Empty folders</strong></li>
+</ul>
+
+<h3>Merge folders into one</h3>
+<p>Combines folders that have drifted apart, such as “Documents” and “Documents copy”, into one (use the green button at the bottom left, “フォルダの中を 1 つにまとめる…”). Add two or more folders and press Compare (くらべる): files whose identical contents already exist in the destination folder are proposed for the Trash, and files that don't are proposed to move into it. For files with the same name but different contents, you can keep both or choose which one to keep.</p>
+<ul>
+  <li>Folders on different disks: files are copied to the destination, and only the originals whose copies were verified are moved to the Trash</li>
+  <li>Folders inside the same NAS share (an SMB share connected with Finder's “Connect to Server”) can also be merged (from version 1.2). See “What happens on a network disk (NAS)?” below</li>
+  <li>Not yet supported: combining a folder on this Mac with one on a NAS, folders on different shares, and folders inside iCloud Drive (the reason is shown as soon as you add them)</li>
 </ul>
 
 <h3>Requirements</h3>
@@ -130,31 +149,34 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
   <tr><td>Undo and history</td><td>Yes</td><td>(not needed — it never runs)</td></tr>
   <tr><td>Run (move to Trash / move)</td><td>Free up to 5 GB in total; beyond that, with the one-time purchase</td><td>No</td></tr>
 </table>
-<p>The App Store edition is a free download. Scanning, reviewing proposals, CSV export, undo and history are always free. Running (moving to the Trash or moving files) is free up to 5 GB in total (anything you undo is credited back). To go beyond that, buy the one-time unlock in the app. You will never be charged automatically. To restore a purchase, choose Sukkiripon! &gt; Restore Purchases.</p>
+<p>The App Store edition is a free download. Scanning, reviewing proposals, CSV export, undo and history are always free. Running (moving to the Trash or moving files) is free up to 5 GB in total (anything you undo is credited back). To go beyond that, buy the one-time unlock in the app. You will never be charged automatically. To restore a purchase, choose Sukkiripon! &gt; Restore Purchases (スッキリポン！ &gt; 購入を復元).</p>
 <p>The free edition lets you see what the app would find on your disk first. It never touches your files.</p>
 
 <h3>FAQ</h3>
 
 <p><strong>Will my files be deleted?</strong><br>
-The app never deletes anything. “Trash” means moving items to the Trash, and they can be restored until you empty it. Moves happen only within the same disk and are recorded, so they can be undone.</p>
+The app never deletes your files directly. “Trash” means moving items to the Trash, and, if conditions allow, they can be restored until you empty it. Moves happen within the same disk (when merging onto another disk, files are copied and verified before the originals go to the Trash) and are recorded, so they can be undone if conditions allow. Anything that can't be restored safely, for example because something new now occupies the original location, is left in place and reported.</p>
 
 <p><strong>I ran something by mistake</strong><br>
-Open History (the clock button at the top right of the window) and press Undo on that run. If one run covered several features, you can undo them feature by feature. Once the Trash has been emptied, items cannot be restored.</p>
+Open History (履歴, the clock button at the top right of the window) and press Undo (元に戻す…) on that run. If one run covered several features, you can undo them feature by feature. Items moved to the Trash cannot be restored once the Trash has been emptied.</p>
 
 <p><strong>Free space didn't increase after running</strong><br>
 Moving items to the Trash does not free space. When you are sure, right-click the Trash in the Dock and choose Empty Trash; this also empties the Trash on external disks.</p>
 
 <p><strong>What happens on a network disk (NAS)?</strong><br>
-Network shares have no Trash, so the app creates a folder named “_スッキリポン ゴミ箱” at the top of the scanned location and moves items there. This can be undone. When you no longer need them, delete that folder yourself.</p>
+The Mac's Trash can't be used on network shares, so instead the app creates a folder named “_スッキリポン ゴミ箱” and moves items there. Normally it is created at the top of the scanned location; when merging folders, it is created in the common parent of the folders you added (items go into a folder named after the date and time of that run; if the app doesn't yet have permission for that location, it asks with an open panel). If conditions allow, this can be undone. When you no longer need them, delete that folder yourself (items you delete from it can no longer be restored by the app). Some NAS devices move deleted items into their own recycle bin (such as @Recycle); empty that too.</p>
+
+<p><strong>Things to know when merging folders on a NAS</strong><br>
+To tell whether files are identical, the app reads their entire contents, so this can take time depending on the amount (when available, it first shows the maximum amount to read and a rough time estimate). Please don't change those folders from the start of the comparison until the merge finishes (including from other Macs, NAS sync, or backups). Items found to have changed since the comparison are skipped. A NAS may refuse to move a file for a while right after it was created or modified. Files confirmed not to have moved are left in place and reported, and the rest continues; if the app can't confirm whether a file moved, it stops there and tells you. Depending on the share's settings, merging may not be possible.</p>
 
 <p><strong>I want to change which duplicate is kept</strong><br>
-In the Review screen, right-click the file you want to keep and choose “Keep this one”. “Keep files in the same path” makes candidates in that folder the kept copy across every group at once. You can also change the rules (path length, dates, and so on) from “How to choose the kept copy…”.</p>
+In the Review screen, right-click the file you want to keep and choose “Keep this one” (こちらを残す). “Keep files in the same path” (同じパス内のファイルを残す) makes candidates in that folder the kept copy across every group at once. You can also change the rules (path length, dates, and so on) from “How to choose the kept copy…” (残す方の決め方…).</p>
 
 <p><strong>Some duplicates start unchecked</strong><br>
 Files such as DLLs are normally kept in several copies, one per application, and removing them can break software. They start unchecked; check them only after confirming.</p>
 
 <p><strong>I don't want backups or car-navigation folders touched</strong><br>
-Add them under Protected folders in Settings. Anything inside a folder whose name contains that text is excluded from all proposals. “カーナビ” (car navigation) is included by default.</p>
+Add them with “触らない場所…” (places not to touch) at the top right of the window, or under “触らない場所（守るフォルダ）” in Settings. Anything inside a folder whose name contains that text is excluded from all proposals. “カーナビ” (car navigation) is included by default.</p>
 
 <p><strong>What does “Hi-Res label (actually CD-level)” mean?</strong><br>
 The file is labeled 24-bit/192 kHz or similar, but measurement shows its content reaches no higher than a CD does. Bigger numbers do not always mean better sound. The evidence button shows the measured graph. When there is nothing to compare against, the file is marked “Hi-Res label (unverified)” and starts unchecked.</p>
@@ -169,7 +191,7 @@ The app remembers the previous results and re-examines only files that changed.<
 Only the folders and disks you choose. The app runs in the App Sandbox and cannot reach anything else.</p>
 
 <p><strong>Is any data sent anywhere?</strong><br>
-No. The app performs no network communication at all. See the <a href="privacy.html#en">Privacy Policy</a>.</p>
+No. The app does not send your files or usage information to the developer or any outside server, and it never opens network connections of its own. When you use a NAS, data travels through the share that macOS has connected. In-app purchases are handled by Apple. See the <a href="privacy.html#en">Privacy Policy</a>.</p>
 
 <footer>© 2026 半歩舎</footer>
 </body>
