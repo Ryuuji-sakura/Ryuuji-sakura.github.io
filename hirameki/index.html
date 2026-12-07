@@ -96,13 +96,26 @@ iOS 18 以降で、コントロールセンターを長押し →「コントロ
 
 <!-- v1.6 -->
 <p><strong>ほかのアプリから、ひらめきに預けるには？</strong><br>
-Safari などの共有ボタンを押し、「ひらめき」を選び、文を確かめて「預ける」を押します。ひらめきを次に開いたときに、相棒がメモとして受け取ります（買い物の頼みに読める文は、買い物リストに入ります）。ウェブページからは、題名とページのアドレスが最初から入ります。受け取るのは文とウェブのアドレスだけで、写真やファイルは受け取りません。3,000字を超える文は、最初の3,000字だけを預けます。無料の状態で、すでに30件ある場合は、空くまで待ちます。共有の一覧に「ひらめき」が出ないときは、アプリの列の右端の「その他」を押して、「ひらめき」をオンにしてください。</p>
+Safari などの共有ボタンを押し、「ひらめき」を選び、文を確かめて「預ける」を押します。ひらめきを次に開いたときに、相棒がメモとして受け取ります（買い物の頼みに読める文は、写真がなければ買い物リストに入ります）。ウェブページからは、題名とページのアドレスが最初から入ります。写真アプリなどからは、写真も4枚まで預けられます（ほかのファイルは受け取りません）。3,000字を超える文は、最初の3,000字だけを預けます。無料の状態で、すでに30件ある場合は、空くまで待ちます。共有の一覧に「ひらめき」が出ないときは、アプリの列の右端の「その他」を押して、「ひらめき」をオンにしてください。</p>
 
 <p><strong>週に一度のふりかえりを使うには？</strong><br>
 設定画面の「週に一度のふりかえり」で、「週に一度、まだのひらめきを知らせる」をオンにします。初めてのときに、通知の許可を求めます。そのあと、曜日と時刻を選びます（最初は日曜の19時）。その時刻に相棒が通知を出し、通知をタップすると「今週のふりかえり」が開きます。ピン留めのひらめきと、1週間以上前のまだのひらめきを見返して、そのまま「やった」を付けられます。通知に出るのは件数（まだのひらめきの数とピン留めの数）だけで、メモの本文は出ません。見返すものがない週は、その週の通知を出しません。通知は端末ごとに設定し、最大4週間先まで予約して、ひらめきを開くたびに予約し直します。ときどきアプリを開いてください。</p>
 
 <p><strong>メモの中のウェブのアドレスを開けますか？</strong><br>
 はい。メモに書かれたウェブのアドレス（http・https）は、カードの下に並びます（最初の3件と、残りは「すべてのアドレス」の中）。タップするとブラウザで開きます。先に読み込んだり調べたりはせず、タップしたときだけ開きます。</p>
+
+<!-- v1.9 -->
+<p><strong>ひらめきに写真を添えるには？</strong><br>
+編集画面の「写真を添える」で写真を選ぶか、「撮る」でカメラで撮ります。「撮る」では、「書類として撮る」（レシートや紙をまっすぐ切り取り、何ページか続けて撮れます）か「そのまま撮る」を選べます（端末によっては、どちらか一方だけが出ます）。1つのひらめきに4枚まで添えられ、カードの下の小さな写真を押すと大きく見られます。大きく見る画面のごみ箱のボタンで、ひらめきから外せます。写真を選ぶときは、選んだ写真だけを使うので、写真ライブラリへのアクセス許可は要りません。カメラは、初めて撮るときに許可を求めます（断ったときは、iOS の「設定」→ ひらめき → カメラ で変えられます。スクリーンタイムなどでカメラが制限されているときは、ひらめきからは変えられません）。撮った写真は写真ライブラリには保存しません。写真は小さくして（長い辺が最大1600ピクセル）保存し、撮った場所などの情報は残しません。文字の向きが分かったときは、横や逆さに撮った写真もまっすぐに直します。ひらめきプラスの iCloud 同期を使っていれば、写真もほかの端末に届きます。書き出した JSON には写真は入りません。</p>
+
+<p><strong>撮った写真の文字を、そのままメモにできますか？</strong><br>
+はい。最初の画面の「撮って預ける」で撮ると、写真の文字を端末の中で読み取り、「読み取った文字」の画面に出します。読み違いを直して「預ける」を押すと新しいひらめきになり、写真も一緒に添えられます。文字を読み取るために外へ送ることはありません。預けた文字は、ほかのひらめきと同じく本文として保存され、ひらめきプラスの iCloud 同期を使っていれば同期されます。小さい字やかすれた字は読み違えることがあるので、預ける前に確かめてください。日付が書かれていても、カレンダーには自動で入れません。無料の状態では、30件の中に数えます。</p>
+
+<p><strong>写真に写った文字でも探せますか？</strong><br>
+はい。添えた写真の文字を端末の中で読み取り、一覧の検索で見つけます。探した言葉の一部が、本文ではなく写真の文字で見つかったカードには「写真の文字に一致」と出ます。3〜12文字の言葉なら、写真の文字に読み違いがあっても見つかることがあり（3文字の言葉は1文字の置き換わりだけ、4〜8文字は1文字、9〜12文字は2文字まで）、そのときは「写真の文字にほぼ一致」と出ます。対応する端末では、写真を大きく見る画面で写真の文字を選んでコピーできます。検索のために読み取った文字は端末の中だけに置き、iCloud 同期やバックアップには入りません（端末ごとに読み取ります）。オランダ語・デンマーク語・トルコ語・マレー語の文字は、読み取れないことがあります。</p>
+
+<p><strong>「近いひらめき」とは？</strong><br>
+「意味で探す」のデータを取り込んでいると、ひらめきを開いた画面に、言葉が違っても意味が近いと判断したひらめきを最大3件並べます。条件に合うものが無いとき、ひらめきがまだ少ないとき、編集している間は出ません（買い物リストにも出ません）。探すのは端末の中だけで、そのための通信はしません。</p>
 
 <div lang="en">
 <h2 id="en">Hirameki Support</h2>
@@ -182,13 +195,26 @@ Tap the scissors on the card, tap where you want to cut to place the cursor, and
 
 <!-- v1.6 -->
 <p><strong>How do I give ideas to Hirameki from other apps?</strong><br>
-In Safari or another app, tap Share, choose “Hirameki”, check the text and tap “Give”. Your buddy takes it in as a memo the next time you open Hirameki (it goes to the shopping list if it reads as a shopping request). From a web page, the title and web address are filled in for you. Only text and web addresses are accepted, not photos or files, and text over 3,000 characters is cut to the first 3,000. On the free plan, if you already have 30 ideas, it waits until there is room. If Hirameki is not in the share list, tap “More” at the end of the row of apps and turn on “Hirameki”.</p>
+In Safari or another app, tap Share, choose “Hirameki”, check the text and tap “Give”. Your buddy takes it in as a memo the next time you open Hirameki (it goes to the shopping list if it reads as a shopping request and no photos come with it). From a web page, the title and web address are filled in for you. From Photos and other apps you can also give up to 4 photos (other files are not accepted), and text over 3,000 characters is cut to the first 3,000. On the free plan, if you already have 30 ideas, it waits until there is room. If Hirameki is not in the share list, tap “More” at the end of the row of apps and turn on “Hirameki”.</p>
 
 <p><strong>How do I get a weekly look back?</strong><br>
 In Settings, turn on “Weekly Look Back” (“Remind me of open ideas once a week”). The first time, the app asks for notification permission. Then choose the day and the time (Sunday at 19:00 at first). At that time your buddy sends a notification; tap it to open “This Week’s Look Back”, where you can go over pinned ideas and open ideas from a week or more ago and mark them done. The notification shows only numbers (how many ideas are open, how many are pinned), not the text of your ideas. If there is nothing to look back on, that week’s reminder is skipped. The reminders are set on each device separately and are scheduled up to 4 weeks ahead, then refreshed whenever you open Hirameki, so open the app now and then.</p>
 
 <p><strong>Can I open the web addresses written in my ideas?</strong><br>
 Yes. Web addresses (http and https) written in an idea are listed under its card (the first 3, and the rest under “Show All”). Tap one to open it in your browser. Nothing is fetched or checked beforehand; an address opens only when you tap it.</p>
+
+<!-- v1.9 -->
+<p><strong>How do I attach photos to an idea?</strong><br>
+In the idea editor, tap “Attach Photos” to choose photos, or “Take Photo” to use the camera. “Take Photo” offers “Scan as Document” (crops receipts and paper neatly; you can scan several pages in a row) or “Take a Regular Photo” (some devices offer only one of them). You can attach up to 4 photos to an idea; tap a small photo under the card to see it larger, and use the trash button there to remove it from the idea. When you choose photos, only the ones you pick are used, so no photo library permission is needed. The camera asks for permission the first time you take a photo (if you declined, change it in the iOS Settings app → Hirameki → Camera; if the camera is restricted, for example by Screen Time, it cannot be changed from Hirameki). Photos you take are not saved to your photo library. Photos are kept small (long side up to 1600 pixels), without the place they were taken or other extra details. When the direction of the text in a photo can be read, a photo taken sideways or upside down is turned upright. With Hirameki Plus iCloud sync, photos also reach your other devices. Exported JSON files do not include photos.</p>
+
+<p><strong>Can I turn the text in a photo straight into a memo?</strong><br>
+Yes. On the main screen, tap “Snap It for My Buddy” and take a photo. The text in it is read on your device and shown on the “Text from Photos” screen. Fix any misreadings and tap “Give”: it becomes a new idea with the photo attached. Nothing is sent out to read the text. The text you give is saved as the idea’s text like any other idea, and synced if you use Hirameki Plus iCloud sync. Small or faint characters can be misread, so check the text before you give it. Dates in it are never added to your calendar automatically. On the free plan, it counts toward the 30 ideas.</p>
+
+<p><strong>Can I search the words in my photos?</strong><br>
+Yes. The text in attached photos is read on your device and found by the search in the list. A card where some of the words you searched for are found in the text of a photo, rather than in the idea itself, shows “Matches text in a photo”. For words of 3 to 12 characters, a card can also be found when the photo’s text was slightly misread (1 character for words of 3 to 8 characters, where a 3-character word allows only a different character; 2 for words of 9 to 12); it then shows “Nearly matches text in a photo”. On supported devices, you can select and copy the text when you view a photo full screen. The text read from photos for search stays on the device and is not included in iCloud sync or backups (each device reads its own photos). Text in Dutch, Danish, Turkish and Malay may not be read.</p>
+
+<p><strong>What are “Related Ideas”?</strong><br>
+If you have downloaded the Search by Meaning data, opening an idea shows up to 3 ideas judged close in meaning, even when the words differ. Nothing is shown when no idea is close enough, while you have only a few ideas, or while you are editing (and not for the shopping list). This runs on the device, with no network use for it.</p>
 
 <p>See the <a href="privacy.html#en">Privacy Policy</a> for how your data is handled.</p>
 
@@ -267,13 +293,26 @@ Hirameki Plus를 이용 중이라면 같은 Apple 계정으로 로그인했을 �
 
 <!-- v1.6 -->
 <p><strong>다른 앱에서 Hirameki로 아이디어를 맡기려면?</strong><br>
-Safari 등 다른 앱에서 공유를 탭하고 “Hirameki”를 선택한 뒤, 글을 확인하고 “맡기기”를 탭하세요. 다음에 Hirameki를 열면 친구가 메모로 받아 줘요(장보기 부탁처럼 읽히는 글은 장보기 목록에 들어가요). 웹 페이지에서는 제목과 웹 주소가 미리 채워져요. 글과 웹 주소만 받을 수 있고 사진이나 파일은 받지 않으며, 3,000자를 넘는 글은 처음 3,000자까지만 받아요. 무료 상태에서 이미 아이디어가 30개라면 자리가 날 때까지 기다려요. 공유 목록에 Hirameki가 없다면 앱 줄 끝의 “더 보기”를 탭하고 “Hirameki”를 켜세요.</p>
+Safari 등 다른 앱에서 공유를 탭하고 “Hirameki”를 선택한 뒤, 글을 확인하고 “맡기기”를 탭하세요. 다음에 Hirameki를 열면 친구가 메모로 받아 줘요(장보기 부탁처럼 읽히고 사진이 함께 오지 않은 글은 장보기 목록에 들어가요). 웹 페이지에서는 제목과 웹 주소가 미리 채워져요. 사진 앱 등에서는 사진도 4장까지 맡길 수 있고(그 밖의 파일은 받지 않아요), 3,000자를 넘는 글은 처음 3,000자까지만 받아요. 무료 상태에서 이미 아이디어가 30개라면 자리가 날 때까지 기다려요. 공유 목록에 Hirameki가 없다면 앱 줄 끝의 “더 보기”를 탭하고 “Hirameki”를 켜세요.</p>
 
 <p><strong>주 1회 돌아보기를 받으려면?</strong><br>
 설정에서 “주 1회 돌아보기”(“일주일에 한 번 아직인 아이디어 알리기”)를 켜세요. 처음에는 알림 허용을 요청해요. 그런 다음 요일과 시각을 고르세요(처음에는 일요일 19시). 그 시각에 친구가 알림을 보내고, 알림을 탭하면 “이번 주 돌아보기”가 열려요. 여기서 고정한 아이디어와 일주일 넘게 아직인 아이디어를 돌아보고 완료로 표시할 수 있어요. 알림에는 숫자(아직인 아이디어 몇 개, 고정한 아이디어 몇 개)만 표시되고 아이디어 내용은 표시되지 않아요. 돌아볼 것이 없으면 그 주의 알림은 건너뛰어요. 알림은 기기마다 따로 설정되고 최대 4주 앞까지 예약되며 Hirameki를 열 때마다 갱신되므로, 가끔 앱을 열어 주세요.</p>
 
 <p><strong>아이디어에 적힌 웹 주소를 열 수 있나요?</strong><br>
 네. 아이디어에 적힌 웹 주소(http와 https)는 카드 아래에 나열돼요(처음 3개, 나머지는 “모두 보기” 안에). 탭하면 브라우저에서 열려요. 미리 불러오거나 확인하지 않고, 탭했을 때만 열려요.</p>
+
+<!-- v1.9 -->
+<p><strong>아이디어에 사진을 첨부하려면?</strong><br>
+아이디어 편집 화면에서 “사진 첨부”를 탭해 사진을 고르거나, “촬영”을 탭해 카메라를 사용하세요. “촬영”에서는 “문서로 스캔”(영수증이나 종이를 깔끔하게 잘라 내고, 여러 장을 이어서 스캔할 수 있어요)과 “일반 사진 촬영” 중에서 고를 수 있어요(기기에 따라 한쪽만 나오기도 해요). 아이디어 하나에 사진을 4장까지 첨부할 수 있어요. 카드 아래의 작은 사진을 탭하면 크게 볼 수 있고, 그 화면의 휴지통 버튼으로 아이디어에서 사진을 뺄 수 있어요. 사진을 고를 때는 고른 사진만 사용하므로 사진 보관함 접근 권한이 필요 없어요. 카메라는 처음 촬영할 때 권한을 요청해요(허용하지 않았다면 iOS 설정 앱 → Hirameki → 카메라에서 바꿔 주세요. 스크린 타임 등으로 카메라가 제한되어 있으면 Hirameki에서는 바꿀 수 없어요). 찍은 사진은 사진 보관함에 저장되지 않아요. 사진은 작게 줄여서(긴 변 최대 1600픽셀) 촬영 장소 등의 부가 정보 없이 보관해요. 사진 속 글자의 방향을 읽을 수 있으면, 옆으로 눕거나 거꾸로 찍힌 사진을 똑바로 세워요. Hirameki Plus의 iCloud 동기화를 사용하면 사진도 다른 기기에 전달돼요. 내보낸 JSON 파일에는 사진이 포함되지 않아요.</p>
+
+<p><strong>사진 속 글자를 바로 메모로 만들 수 있나요?</strong><br>
+네. 첫 화면에서 “찍어서 맡기기”를 탭하고 사진을 찍으세요. 사진 속 글자를 기기 안에서 읽어 “읽은 글자” 화면에 보여 줘요. 잘못 읽은 곳을 고치고 “맡기기”를 탭하면, 사진이 첨부된 새 아이디어가 돼요. 글자를 읽기 위해 외부로 보내는 것은 없어요. 맡긴 글은 다른 아이디어와 마찬가지로 아이디어의 본문으로 저장되고, Hirameki Plus의 iCloud 동기화를 사용하면 동기화돼요. 작거나 흐린 글자는 잘못 읽을 수 있으니 맡기기 전에 글을 확인해 주세요. 글 속의 날짜가 캘린더에 자동으로 추가되지는 않아요. 무료 플랜에서는 30개에 포함돼요.</p>
+
+<p><strong>사진 속 글자로 검색할 수 있나요?</strong><br>
+네. 첨부한 사진 속 글자를 기기 안에서 읽어 두므로, 목록의 검색으로 찾을 수 있어요. 검색한 단어 중 일부가 아이디어 본문이 아니라 사진 속 글자에서 발견된 카드에는 “사진 속 글자와 일치”가 표시돼요. 3~12자 단어는 사진 속 글자가 조금 잘못 읽혔을 때도 찾을 수 있어요(3~8자 단어는 1자까지, 단 3자 단어는 한 글자가 다른 글자로 읽힌 경우만, 9~12자 단어는 2자까지). 이때는 “사진 속 글자와 거의 일치”가 표시돼요. 지원하는 기기에서는 사진을 전체 화면으로 볼 때 글자를 선택해 복사할 수 있어요. 검색을 위해 사진에서 읽은 글자는 기기 안에만 있고, iCloud 동기화나 백업에는 포함되지 않아요(기기마다 각자 사진을 읽어요). 네덜란드어, 덴마크어, 튀르키예어, 말레이어 글자는 읽지 못할 수 있어요.</p>
+
+<p><strong>“관련 아이디어”는 무엇인가요?</strong><br>
+의미로 검색 데이터를 받았다면, 아이디어를 열었을 때 단어가 달라도 의미가 가깝다고 판단된 아이디어를 3개까지 보여 줘요. 충분히 가까운 아이디어가 없을 때, 아이디어가 아직 적을 때, 편집 중일 때는 표시되지 않아요(장보기 목록에서도 표시되지 않아요). 이 기능은 기기 안에서 동작하며, 이를 위해 네트워크를 사용하지 않아요.</p>
 
 <p>데이터를 다루는 방법은 <a href="privacy.html#ko">개인정보 처리방침</a>을 확인해 주세요.</p>
 </div>
@@ -350,13 +389,26 @@ iOS 18及更新版本：按住控制中心，轻点“添加控制”，然后�
 
 <!-- v1.6 -->
 <p><strong>如何从其他App把灵感交给Hirameki？</strong><br>
-在Safari或其他App中轻点“共享”，选择“Hirameki”，确认文字后轻点“交给你”。下次打开Hirameki时，伙伴会把它作为备忘录收下（如果读起来像购物请求，则会加入购物清单）。来自网页时，标题和网址会自动填好。只接收文字和网址，不接收照片或文件，超过3,000个字符的文字只保留前3,000个。免费版如果已有30条灵感，会等到有空位再收下。如果共享列表中没有Hirameki，请轻点App行末尾的“更多”，然后打开“Hirameki”。</p>
+在Safari或其他App中轻点“共享”，选择“Hirameki”，确认文字后轻点“交给你”。下次打开Hirameki时，伙伴会把它作为备忘录收下（如果读起来像购物请求且没有附带照片，则会加入购物清单）。来自网页时，标题和网址会自动填好。从“照片”等App还可以交付最多4张照片（不接收其他文件），超过3,000个字符的文字只保留前3,000个。免费版如果已有30条灵感，会等到有空位再收下。如果共享列表中没有Hirameki，请轻点App行末尾的“更多”，然后打开“Hirameki”。</p>
 
 <p><strong>如何使用每周回顾？</strong><br>
 在设置中打开“每周回顾”（“每周提醒一次未完成的灵感”）。第一次打开时，App会请求通知权限。然后选择星期和时间（最初为周日19:00）。到了那个时间，伙伴会发出通知；轻点通知即可打开“本周回顾”，在这里回顾置顶的灵感和一周或更早之前的未完成灵感，并把它们标记为完成。通知只显示数字（有多少条灵感未完成、多少条已置顶），不会显示灵感的内容。如果没有可回顾的内容，当周的提醒会跳过。提醒在每台设备上分别设置，最多提前4周安排，并在每次打开Hirameki时刷新，所以请偶尔打开一下App。</p>
 
 <p><strong>可以打开灵感中写的网址吗？</strong><br>
 可以。灵感中写的网址（http和https）会列在其卡片下方（前3个，其余在“显示全部”中）。轻点即可在浏览器中打开。不会预先加载或检查，只有轻点时才会打开。</p>
+
+<!-- v1.9 -->
+<p><strong>如何给灵感添加照片？</strong><br>
+在灵感的编辑界面，轻点“添加照片”选择照片，或轻点“拍照”使用相机。“拍照”中可以选择“作为文稿扫描”（将收据和纸张整齐地裁切出来，还可以连续扫描多页）或“拍摄普通照片”（部分设备只提供其中一种）。每条灵感最多可添加4张照片；轻点卡片下方的小照片即可放大查看，并可用那里的废纸篓按钮将照片从灵感中移除。选择照片时只会使用你选中的照片，因此不需要照片图库的访问权限。第一次拍照时，App会请求相机权限（如果当时拒绝了，请前往iOS的“设置”App →“Hirameki”→“相机”更改；如果相机受到“屏幕使用时间”等限制，则无法在Hirameki中更改）。拍摄的照片不会存储到照片图库。照片会缩小保存（长边最多1600像素），不含拍摄地点等附加信息。如果能读出照片中文字的方向，横着或倒着拍的照片会被转正。使用Hirameki Plus的iCloud同步时，照片也会同步到你的其他设备。导出的JSON文件不包含照片。</p>
+
+<p><strong>可以把照片中的文字直接变成备忘录吗？</strong><br>
+可以。在App首页轻点“拍照交给伙伴”并拍照。照片中的文字会在你的设备上识别，并显示在“识别出的文字”界面中。修正识别错误的地方后轻点“交给你”，就会成为一条附有该照片的新灵感。识别文字时不会向外发送任何内容。交付的文字会像其他灵感一样作为灵感正文保存；如果使用Hirameki Plus的iCloud同步，也会同步。较小或模糊的字可能会识别错误，因此请在交付前检查文字。其中的日期绝不会自动添加到日历。免费版中，这也计入30条灵感。</p>
+
+<p><strong>可以搜索照片中的文字吗？</strong><br>
+可以。附加照片中的文字会在你的设备上识别，并可通过列表中的搜索找到。如果搜索的部分词语不是在灵感本身、而是在照片的文字中找到的，卡片上会显示“与照片中的文字匹配”。对于3至12个字符的词语，即使照片中的文字略有识别错误，也能找到该卡片（3至8个字符的词语允许1个字符的差异，其中3个字符的词语仅限某个字符被识别成别的字符；9至12个字符的词语允许2个），此时会显示“与照片中的文字大致匹配”。在支持的设备上，全屏查看照片时可以选择并拷贝其中的文字。为搜索而从照片中识别出的文字只保存在设备上，不包含在iCloud同步和备份中（每台设备各自识别自己的照片）。荷兰语、丹麦语、土耳其语和马来语的文字可能无法识别。</p>
+
+<p><strong>什么是“相关灵感”？</strong><br>
+如果你已下载按语义搜索的数据，打开一条灵感时，会显示最多3条被判断为意思相近的灵感，即使用词不同。如果没有足够相近的灵感、灵感还很少，或正在编辑时，则不会显示（购物清单也不会显示）。这在设备上运行，不会为此使用网络。</p>
 
 <p>关于数据的处理方式，请参阅<a href="privacy.html#zh-Hans">隐私政策</a>。</p>
 </div>
@@ -433,13 +485,26 @@ iOS 18 或以上版本：按住控制中心，點一下「加入控制項目」�
 
 <!-- v1.6 -->
 <p><strong>要怎麼從其他 App 把靈感交給 Hirameki？</strong><br>
-在 Safari 或其他 App 中點「分享」，選擇「Hirameki」，確認文字後點「交給夥伴」。下次開啟 Hirameki 時，夥伴會把它收為備忘錄（如果讀起來像購物請求，則會加入購物清單）。來自網頁時，標題與網址會自動填好。只接收文字和網址，不接收照片或檔案，超過 3,000 個字元的文字只保留前 3,000 個。免費方案如果已有 30 則靈感，會等到有空位再收下。如果分享列表中沒有 Hirameki，請點一下 App 列末端的「更多」，再開啟「Hirameki」。</p>
+在 Safari 或其他 App 中點「分享」，選擇「Hirameki」，確認文字後點「交給夥伴」。下次開啟 Hirameki 時，夥伴會把它收為備忘錄（如果讀起來像購物請求且沒有附帶照片，則會加入購物清單）。來自網頁時，標題與網址會自動填好。從「照片」等 App 還可以交付最多 4 張照片（不接收其他檔案），超過 3,000 個字元的文字只保留前 3,000 個。免費方案如果已有 30 則靈感，會等到有空位再收下。如果分享列表中沒有 Hirameki，請點一下 App 列末端的「更多」，再開啟「Hirameki」。</p>
 
 <p><strong>要怎麼使用每週回顧？</strong><br>
 在設定中開啟「每週回顧」（「每週提醒一次未完成的靈感」）。第一次開啟時，App 會要求通知權限。接著選擇星期和時間（一開始為週日 19:00）。到了那個時間，夥伴會發出通知；點一下通知即可開啟「本週回顧」，在這裡回顧置頂的靈感，以及一週或更早之前的未完成靈感，並把它們標記為完成。通知只顯示數字（有幾則靈感未完成、幾則已置頂），不會顯示靈感的內容。如果沒有可回顧的內容，當週的提醒會略過。提醒是在每台裝置上分別設定，最多提前 4 週排定，並在每次開啟 Hirameki 時更新，所以請偶爾開啟一下 App。</p>
 
 <p><strong>可以開啟靈感中寫的網址嗎？</strong><br>
 可以。靈感中寫的網址（http 與 https）會列在其卡片下方（前 3 個，其餘在「顯示全部」中）。點一下即可在瀏覽器中開啟。不會事先載入或檢查，只有在你點一下時才會開啟。</p>
+
+<!-- v1.9 -->
+<p><strong>要怎麼為靈感加入照片？</strong><br>
+在靈感的編輯畫面中，點「加入照片」選擇照片，或點「拍照」使用相機。「拍照」中可以選擇「以文件掃描」（把收據或紙張整齊地裁切下來，還能連續掃描多頁）或「拍攝一般照片」（部分裝置只提供其中一種）。每則靈感最多可加入 4 張照片；點一下卡片下方的小照片即可放大檢視，並可用那裡的垃圾桶按鈕將照片從靈感中移除。選擇照片時只會使用你選取的照片，因此不需要照片圖庫的取用權限。第一次拍照時，App 會要求相機權限（如果當時拒絕了，請到 iOS 的「設定」App →「Hirameki」→「相機」更改；如果相機受到「螢幕使用時間」等限制，則無法從 Hirameki 更改）。拍攝的照片不會儲存到照片圖庫。照片會縮小保存（長邊最多 1600 像素），不含拍攝地點等附加資訊。如果能讀出照片中文字的方向，橫拍或倒拍的照片會被轉正。使用 Hirameki Plus 的 iCloud 同步時，照片也會同步到你的其他裝置。匯出的 JSON 檔案不包含照片。</p>
+
+<p><strong>可以把照片中的文字直接變成備忘錄嗎？</strong><br>
+可以。在 App 首頁點「拍照交給夥伴」並拍照。照片中的文字會在你的裝置上辨識，並顯示在「辨識出的文字」畫面中。修正辨識錯誤的地方後點「交給夥伴」，就會成為一則附有該照片的新靈感。辨識文字時不會向外傳送任何內容。交付的文字會像其他靈感一樣儲存為靈感的內文；如果使用 Hirameki Plus 的 iCloud 同步，也會同步。較小或模糊的字可能會辨識錯誤，因此請在交付前確認文字。其中的日期絕不會自動加入行事曆。免費方案中，這也會計入 30 則靈感。</p>
+
+<p><strong>可以搜尋照片中的文字嗎？</strong><br>
+可以。附加照片中的文字會在你的裝置上辨識，並可透過列表中的搜尋找到。如果搜尋的部分詞語不是在靈感本身，而是在照片的文字中找到的，卡片上會顯示「與照片中的文字相符」。對於 3 至 12 個字元的詞語，即使照片中的文字略有辨識錯誤，也能找到該卡片（3 至 8 個字元的詞語允許 1 個字元的差異，其中 3 個字元的詞語僅限某個字元被辨識成別的字元；9 至 12 個字元的詞語允許 2 個），此時會顯示「與照片中的文字大致相符」。在支援的裝置上，全螢幕檢視照片時可以選取並拷貝其中的文字。為搜尋而從照片中辨識出的文字只保存在裝置上，不包含在 iCloud 同步與備份中（每台裝置各自辨識自己的照片）。荷蘭文、丹麥文、土耳其文與馬來文的文字可能無法辨識。</p>
+
+<p><strong>什麼是「相關靈感」？</strong><br>
+如果你已下載以語意搜尋的資料，開啟一則靈感時，會顯示最多 3 則被判斷為意思相近的靈感，即使用詞不同。如果沒有夠相近的靈感、靈感還很少，或正在編輯時，則不會顯示（購物清單也不會顯示）。這會在裝置上執行，不會為此使用網路。</p>
 
 <p>關於資料的處理方式，請參閱<a href="privacy.html#zh-Hant">隱私權政策</a>。</p>
 </div>
@@ -516,13 +581,26 @@ Tippen Sie auf der Karte auf die Schere, tippen Sie an die Stelle, an der Sie sc
 
 <!-- v1.6 -->
 <p><strong>Wie gebe ich Hirameki Ideen aus anderen Apps?</strong><br>
-Tippe in Safari oder einer anderen App auf „Teilen“, wähle „Hirameki“, prüfe den Text und tippe auf „Anvertrauen“. Dein Begleiter nimmt ihn beim nächsten Öffnen von Hirameki als Notiz auf (liest er sich wie eine Einkaufsbitte, landet er in der Einkaufsliste). Bei einer Webseite werden Titel und Webadresse schon für dich eingetragen. Es werden nur Text und Webadressen angenommen, keine Fotos oder Dateien, und Text über 3.000 Zeichen wird auf die ersten 3.000 gekürzt. Hast du in der kostenlosen Version schon 30 Ideen, wartet der Text, bis wieder Platz ist. Wenn Hirameki nicht in der Teilen-Liste steht, tippe am Ende der App-Reihe auf „Mehr“ und aktiviere „Hirameki“.</p>
+Tippe in Safari oder einer anderen App auf „Teilen“, wähle „Hirameki“, prüfe den Text und tippe auf „Anvertrauen“. Dein Begleiter nimmt ihn beim nächsten Öffnen von Hirameki als Notiz auf (liest er sich wie eine Einkaufsbitte und kommen keine Fotos mit, landet er in der Einkaufsliste). Bei einer Webseite werden Titel und Webadresse schon für dich eingetragen. Aus Fotos und anderen Apps kannst du auch bis zu 4 Fotos anvertrauen (andere Dateien werden nicht angenommen), und Text über 3.000 Zeichen wird auf die ersten 3.000 gekürzt. Hast du in der kostenlosen Version schon 30 Ideen, wartet der Text, bis wieder Platz ist. Wenn Hirameki nicht in der Teilen-Liste steht, tippe am Ende der App-Reihe auf „Mehr“ und aktiviere „Hirameki“.</p>
 
 <p><strong>Wie bekomme ich einen wöchentlichen Rückblick?</strong><br>
 Aktiviere in den Einstellungen „Wöchentlicher Rückblick“ („Einmal pro Woche an offene Ideen erinnern“). Beim ersten Mal fragt die App nach der Erlaubnis für Mitteilungen. Wähle dann Wochentag und Uhrzeit (zunächst sonntags um 19:00 Uhr). Zu dieser Zeit schickt dein Begleiter eine Mitteilung; tippe darauf, um den „Wochenrückblick“ zu öffnen. Dort kannst du angeheftete Ideen und offene Ideen, die mindestens eine Woche alt sind, durchgehen und als erledigt markieren. Die Mitteilung zeigt nur Zahlen (wie viele Ideen offen und wie viele angeheftet sind), nicht den Text deiner Ideen. Gibt es nichts zurückzublicken, entfällt die Erinnerung dieser Woche. Die Erinnerungen werden auf jedem Gerät einzeln eingerichtet und bis zu 4 Wochen im Voraus geplant, dann bei jedem Öffnen von Hirameki aufgefrischt – öffne die App also ab und zu.</p>
 
 <p><strong>Kann ich Webadressen öffnen, die in meinen Ideen stehen?</strong><br>
 Ja. Webadressen (http und https), die in einer Idee stehen, werden unter ihrer Karte aufgelistet (die ersten 3, der Rest unter „Alle anzeigen“). Tippe auf eine, um sie im Browser zu öffnen. Nichts wird vorher abgerufen oder geprüft; eine Adresse öffnet sich nur, wenn du darauf tippst.</p>
+
+<!-- v1.9 -->
+<p><strong>Wie hänge ich Fotos an eine Idee an?</strong><br>
+Tippe beim Bearbeiten einer Idee auf „Fotos anhängen“, um Fotos auszuwählen, oder auf „Foto aufnehmen“, um die Kamera zu verwenden. „Foto aufnehmen“ bietet „Als Dokument scannen“ (schneidet Belege und Papier sauber zu; du kannst mehrere Seiten nacheinander scannen) oder „Normales Foto aufnehmen“ (manche Geräte bieten nur eine der beiden Möglichkeiten). Du kannst bis zu 4 Fotos an eine Idee anhängen. Tippe auf ein kleines Foto unter der Karte, um es größer zu sehen, und entferne es dort mit der Papierkorb-Taste aus der Idee. Beim Auswählen werden nur die Fotos verwendet, die du auswählst, daher ist keine Erlaubnis für den Zugriff auf die Fotomediathek nötig. Die Kamera fragt beim ersten Aufnehmen nach der Erlaubnis (wenn du abgelehnt hast, ändere das in der iOS-App „Einstellungen“ → Hirameki → Kamera; ist die Kamera eingeschränkt, etwa durch die Bildschirmzeit, lässt sich das nicht über Hirameki ändern). Aufgenommene Fotos werden nicht in deiner Fotomediathek gespeichert. Fotos werden klein gespeichert (lange Seite bis zu 1600 Pixel), ohne den Aufnahmeort oder andere Zusatzangaben. Wenn sich die Richtung des Texts in einem Foto erkennen lässt, wird ein seitlich oder kopfüber aufgenommenes Foto aufgerichtet. Mit der iCloud-Synchronisierung von Hirameki Plus gelangen Fotos auch auf deine anderen Geräte. Exportierte JSON-Dateien enthalten keine Fotos.</p>
+
+<p><strong>Kann ich den Text in einem Foto direkt zu einer Notiz machen?</strong><br>
+Ja. Tippe auf dem Startbildschirm der App auf „Fotografieren und anvertrauen“ und nimm ein Foto auf. Der Text darin wird auf deinem Gerät gelesen und im Bildschirm „Erkannter Text“ angezeigt. Korrigiere falsch gelesene Stellen und tippe auf „Anvertrauen“: Daraus wird eine neue Idee mit dem angehängten Foto. Zum Lesen des Texts wird nichts nach außen gesendet. Der anvertraute Text wird wie bei jeder anderen Idee als Text der Idee gespeichert und synchronisiert, wenn du die iCloud-Synchronisierung von Hirameki Plus nutzt. Kleine oder blasse Zeichen können falsch gelesen werden, prüfe den Text also, bevor du ihn anvertraust. Darin enthaltene Datumsangaben werden nie automatisch zu deinem Kalender hinzugefügt. In der kostenlosen Version zählt die Idee zu den 30 Ideen.</p>
+
+<p><strong>Kann ich nach Wörtern in meinen Fotos suchen?</strong><br>
+Ja. Der Text in angehängten Fotos wird auf deinem Gerät gelesen und von der Suche in der Liste gefunden. Eine Karte, bei der einige der gesuchten Wörter nicht in der Idee selbst, sondern im Text eines Fotos vorkommen, zeigt „Treffer im Text eines Fotos“. Bei Wörtern mit 3 bis 12 Zeichen kann eine Karte auch gefunden werden, wenn der Text des Fotos leicht falsch gelesen wurde (1 Zeichen bei Wörtern mit 3 bis 8 Zeichen, wobei bei einem Wort mit 3 Zeichen nur ein abweichendes Zeichen zulässig ist; 2 bei Wörtern mit 9 bis 12 Zeichen); sie zeigt dann „Fast ein Treffer im Text eines Fotos“. Auf unterstützten Geräten kannst du den Text auswählen und kopieren, wenn du ein Foto im Vollbild ansiehst. Der für die Suche aus Fotos gelesene Text bleibt auf dem Gerät und ist weder in der iCloud-Synchronisierung noch in Backups enthalten (jedes Gerät liest seine eigenen Fotos). Text auf Niederländisch, Dänisch, Türkisch und Malaiisch wird möglicherweise nicht gelesen.</p>
+
+<p><strong>Was sind „Verwandte Ideen“?</strong><br>
+Wenn du die Daten für „Nach Bedeutung suchen“ geladen hast, werden beim Öffnen einer Idee bis zu 3 Ideen angezeigt, die als bedeutungsähnlich eingeschätzt werden, auch wenn die Wörter andere sind. Es wird nichts angezeigt, wenn keine Idee ähnlich genug ist, solange du nur wenige Ideen hast oder während du bearbeitest (und nicht bei der Einkaufsliste). Dies läuft auf dem Gerät, ohne dafür das Netzwerk zu nutzen.</p>
 
 <p>Wie mit deinen Daten umgegangen wird, erfährst du in der <a href="privacy.html#de">Datenschutzerklärung</a>.</p>
 </div>
@@ -599,13 +677,26 @@ Toque las tijeras de la tarjeta, toque donde quiera cortar para colocar el curso
 
 <!-- v1.6 -->
 <p><strong>¿Cómo le doy ideas a Hirameki desde otras apps?</strong><br>
-En Safari u otra app, toca Compartir, elige “Hirameki”, revisa el texto y toca “Dar”. Tu compañero lo recibe como nota la próxima vez que abras Hirameki (si parece un pedido de compras, va a la lista de compras). Desde una página web, el título y la dirección web ya vienen rellenados. Solo se aceptan texto y direcciones web, no fotos ni archivos, y el texto de más de 3000 caracteres se corta a los primeros 3000. Con el plan gratis, si ya tienes 30 ideas, queda en espera hasta que haya espacio. Si Hirameki no aparece en la lista de compartir, toca “Más” al final de la fila de apps y activa “Hirameki”.</p>
+En Safari u otra app, toca Compartir, elige “Hirameki”, revisa el texto y toca “Dar”. Tu compañero lo recibe como nota la próxima vez que abras Hirameki (si parece un pedido de compras y no viene con fotos, va a la lista de compras). Desde una página web, el título y la dirección web ya vienen rellenados. Desde Fotos y otras apps también puedes dar hasta 4 fotos (no se aceptan otros archivos), y el texto de más de 3000 caracteres se corta a los primeros 3000. Con el plan gratis, si ya tienes 30 ideas, queda en espera hasta que haya espacio. Si Hirameki no aparece en la lista de compartir, toca “Más” al final de la fila de apps y activa “Hirameki”.</p>
 
 <p><strong>¿Cómo recibo un repaso semanal?</strong><br>
 En los ajustes, activa “Repaso semanal” (“Recordarme las ideas pendientes una vez por semana”). La primera vez, la app pide permiso para enviar notificaciones. Después elige el día y la hora (al principio, domingo a las 19:00). A esa hora tu compañero envía una notificación; tócala para abrir “Repaso de la semana”, donde puedes repasar las ideas fijadas y las ideas pendientes de hace una semana o más, y marcarlas como hechas. La notificación muestra solo números (cuántas ideas están pendientes y cuántas fijadas), no el texto de tus ideas. Si no hay nada que repasar, se omite el recordatorio de esa semana. Los recordatorios se configuran en cada dispositivo por separado y se programan hasta con 4 semanas de antelación, y se actualizan cada vez que abres Hirameki, así que abre la app de vez en cuando.</p>
 
 <p><strong>¿Puedo abrir las direcciones web escritas en mis ideas?</strong><br>
 Sí. Las direcciones web (http y https) escritas en una idea aparecen listadas bajo su tarjeta (las 3 primeras, y el resto en “Mostrar todas”). Toca una para abrirla en tu navegador. No se carga ni se comprueba nada de antemano; una dirección solo se abre cuando la tocas.</p>
+
+<!-- v1.9 -->
+<p><strong>¿Cómo añado fotos a una idea?</strong><br>
+Al editar una idea, toca “Añadir fotos” para elegir fotos, o “Hacer foto” para usar la cámara. “Hacer foto” ofrece “Escanear como documento” (recorta bien recibos y papeles; puedes escanear varias páginas seguidas) o “Hacer una foto normal” (algunos dispositivos solo ofrecen una de las dos opciones). Puedes añadir hasta 4 fotos a una idea; toca una foto pequeña bajo la tarjeta para verla más grande y usa allí el botón de la papelera para quitarla de la idea. Al elegir fotos, solo se usan las que seleccionas, así que no hace falta permiso de acceso a la fototeca. La cámara pide permiso la primera vez que haces una foto (si lo rechazaste, cámbialo en la app Ajustes de iOS → Hirameki → Cámara; si la cámara está restringida, por ejemplo por Tiempo de uso, no se puede cambiar desde Hirameki). Las fotos que haces no se guardan en tu fototeca. Las fotos se guardan en tamaño pequeño (lado largo de hasta 1600 píxeles), sin el lugar donde se tomaron ni otros datos adicionales. Cuando se puede leer la orientación del texto de una foto, una foto hecha de lado o al revés se endereza. Con la sincronización con iCloud de Hirameki Plus, las fotos también llegan a tus otros dispositivos. Los archivos JSON exportados no incluyen fotos.</p>
+
+<p><strong>¿Puedo convertir directamente el texto de una foto en una nota?</strong><br>
+Sí. En la pantalla principal, toca “Hacer foto y dársela” y haz una foto. El texto que contiene se lee en tu dispositivo y se muestra en la pantalla “Texto leído”. Corrige lo que se haya leído mal y toca “Dar”: se convierte en una idea nueva con la foto adjunta. No se envía nada fuera para leer el texto. El texto que das se guarda como texto de la idea, igual que cualquier otra idea, y se sincroniza si usas la sincronización con iCloud de Hirameki Plus. Los caracteres pequeños o tenues pueden leerse mal, así que revisa el texto antes de darlo. Las fechas que contenga nunca se añaden automáticamente a tu calendario. Con el plan gratis, cuenta para las 30 ideas.</p>
+
+<p><strong>¿Puedo buscar las palabras de mis fotos?</strong><br>
+Sí. El texto de las fotos adjuntas se lee en tu dispositivo y la búsqueda de la lista lo encuentra. Una tarjeta en la que algunas de las palabras que buscaste aparecen en el texto de una foto, y no en la idea misma, muestra “Coincide con el texto de una foto”. Con palabras de 3 a 12 caracteres, una tarjeta también puede encontrarse cuando el texto de la foto se leyó con un pequeño error (1 carácter en palabras de 3 a 8 caracteres, aunque en una palabra de 3 caracteres solo se admite un carácter distinto; 2 en palabras de 9 a 12); entonces muestra “Casi coincide con el texto de una foto”. En los dispositivos compatibles, puedes seleccionar y copiar el texto al ver una foto a pantalla completa. El texto leído de las fotos para la búsqueda se queda en el dispositivo y no se incluye en la sincronización con iCloud ni en las copias de seguridad (cada dispositivo lee sus propias fotos). Es posible que no se lea el texto en neerlandés, danés, turco y malayo.</p>
+
+<p><strong>¿Qué son las “Ideas relacionadas”?</strong><br>
+Si descargaste los datos de «Buscar por significado», al abrir una idea se muestran hasta 3 ideas que se consideran cercanas en significado, aunque las palabras sean distintas. No se muestra nada cuando ninguna idea es lo bastante cercana, mientras tienes pocas ideas o mientras estás editando (y tampoco en la lista de compras). Esto se realiza en el dispositivo, sin usar la red para ello.</p>
 
 <p>Consulta la <a href="privacy.html#es">Política de privacidad</a> para saber cómo se tratan tus datos.</p>
 </div>
@@ -682,13 +773,26 @@ Touchez les ciseaux sur la carte, touchez l’endroit où vous voulez couper pou
 
 <!-- v1.6 -->
 <p><strong>Comment confier des idées à Hirameki depuis d’autres apps ?</strong><br>
-Dans Safari ou une autre app, touchez Partager, choisissez « Hirameki », vérifiez le texte, puis touchez « Confier ». Votre compagnon l’enregistre comme note la prochaine fois que vous ouvrez Hirameki (elle va dans la liste de courses si le texte ressemble à une demande de courses). Depuis une page web, le titre et l’adresse web sont remplis pour vous. Seuls le texte et les adresses web sont acceptés, pas les photos ni les fichiers, et un texte de plus de 3 000 caractères est coupé après les 3 000 premiers. Avec la version gratuite, si vous avez déjà 30 idées, il attend qu’il y ait de la place. Si Hirameki n’apparaît pas dans la liste de partage, touchez « Plus » au bout de la rangée d’apps et activez « Hirameki ».</p>
+Dans Safari ou une autre app, touchez Partager, choisissez « Hirameki », vérifiez le texte, puis touchez « Confier ». Votre compagnon l’enregistre comme note la prochaine fois que vous ouvrez Hirameki (elle va dans la liste de courses si le texte ressemble à une demande de courses et n’est accompagné d’aucune photo). Depuis une page web, le titre et l’adresse web sont remplis pour vous. Depuis Photos et d’autres apps, vous pouvez aussi confier jusqu’à 4 photos (les autres fichiers ne sont pas acceptés), et un texte de plus de 3 000 caractères est coupé après les 3 000 premiers. Avec la version gratuite, si vous avez déjà 30 idées, il attend qu’il y ait de la place. Si Hirameki n’apparaît pas dans la liste de partage, touchez « Plus » au bout de la rangée d’apps et activez « Hirameki ».</p>
 
 <p><strong>Comment obtenir un bilan hebdomadaire ?</strong><br>
 Dans les réglages, activez « Bilan hebdomadaire » (« Me rappeler les idées en attente une fois par semaine »). La première fois, l’app demande l’autorisation d’envoyer des notifications. Choisissez ensuite le jour et l’heure (dimanche à 19:00 au départ). À ce moment-là, votre compagnon envoie une notification ; touchez-la pour ouvrir « Bilan de la semaine », où vous pouvez revoir les idées épinglées et les idées en attente depuis une semaine ou plus, et les marquer comme faites. La notification n’affiche que des nombres (combien d’idées sont en attente, combien sont épinglées), pas le texte de vos idées. S’il n’y a rien à revoir, le rappel de cette semaine est ignoré. Les rappels sont programmés séparément sur chaque appareil, jusqu’à 4 semaines à l’avance, puis actualisés à chaque ouverture de Hirameki : ouvrez donc l’app de temps en temps.</p>
 
 <p><strong>Puis-je ouvrir les adresses web écrites dans mes idées ?</strong><br>
 Oui. Les adresses web (http et https) écrites dans une idée sont listées sous sa carte (les 3 premières, et les autres sous « Tout afficher »). Touchez-en une pour l’ouvrir dans votre navigateur. Rien n’est récupéré ni vérifié à l’avance ; une adresse ne s’ouvre que lorsque vous la touchez.</p>
+
+<!-- v1.9 -->
+<p><strong>Comment joindre des photos à une idée ?</strong><br>
+Dans l’éditeur d’idée, touchez « Joindre des photos » pour choisir des photos, ou « Prendre une photo » pour utiliser l’appareil photo. « Prendre une photo » propose « Numériser comme document » (recadre proprement les reçus et les feuilles de papier ; vous pouvez numériser plusieurs pages à la suite) ou « Prendre une photo normale » (certains appareils ne proposent que l’une des deux). Vous pouvez joindre jusqu’à 4 photos à une idée ; touchez une petite photo sous la carte pour l’afficher en plus grand, et utilisez le bouton corbeille qui s’y trouve pour la retirer de l’idée. Lorsque vous choisissez des photos, seules celles que vous sélectionnez sont utilisées : aucune autorisation d’accès à la photothèque n’est donc nécessaire. L’appareil photo demande l’autorisation la première fois que vous prenez une photo (si vous avez refusé, modifiez-le dans l’app Réglages d’iOS → Hirameki → Appareil photo ; si l’appareil photo est restreint, par exemple par Temps d’écran, cela ne peut pas être modifié depuis Hirameki). Les photos que vous prenez ne sont pas enregistrées dans votre photothèque. Les photos sont conservées en petit format (côté long jusqu’à 1 600 pixels), sans le lieu de prise de vue ni d’autres détails supplémentaires. Lorsque le sens du texte d’une photo peut être lu, une photo prise de côté ou à l’envers est remise à l’endroit. Avec la synchronisation iCloud de Hirameki Plus, les photos arrivent aussi sur vos autres appareils. Les fichiers JSON exportés n’incluent pas les photos.</p>
+
+<p><strong>Puis-je transformer directement le texte d’une photo en note ?</strong><br>
+Oui. Sur l’écran principal, touchez « Photographier et confier » et prenez une photo. Le texte qu’elle contient est lu sur votre appareil et affiché sur l’écran « Texte lu ». Corrigez les erreurs de lecture et touchez « Confier » : le texte devient une nouvelle idée, avec la photo jointe. Rien n’est envoyé à l’extérieur pour lire le texte. Le texte que vous confiez est enregistré comme texte de l’idée, comme pour toute autre idée, et synchronisé si vous utilisez la synchronisation iCloud de Hirameki Plus. Les caractères petits ou pâles peuvent être mal lus : vérifiez donc le texte avant de le confier. Les dates qu’il contient ne sont jamais ajoutées automatiquement à votre calendrier. Avec la version gratuite, cette idée compte dans les 30 idées.</p>
+
+<p><strong>Puis-je rechercher les mots présents dans mes photos ?</strong><br>
+Oui. Le texte des photos jointes est lu sur votre appareil et trouvé par la recherche de la liste. Une carte dont certains des mots recherchés se trouvent dans le texte d’une photo, plutôt que dans l’idée elle-même, affiche « Correspond au texte d’une photo ». Pour les mots de 3 à 12 caractères, une carte peut aussi être trouvée lorsque le texte de la photo a été légèrement mal lu (1 caractère pour les mots de 3 à 8 caractères, un mot de 3 caractères n’admettant qu’un caractère différent ; 2 pour les mots de 9 à 12) ; elle affiche alors « Correspond presque au texte d’une photo ». Sur les appareils compatibles, vous pouvez sélectionner et copier le texte lorsque vous affichez une photo en plein écran. Le texte lu dans les photos pour la recherche reste sur l’appareil et n’est inclus ni dans la synchronisation iCloud ni dans les sauvegardes (chaque appareil lit ses propres photos). Le texte en néerlandais, danois, turc et malais peut ne pas être lu.</p>
+
+<p><strong>Que sont les « Idées liées » ?</strong><br>
+Si vous avez téléchargé les données de Chercher par sens, l’ouverture d’une idée affiche jusqu’à 3 idées jugées proches par le sens, même lorsque les mots diffèrent. Rien n’est affiché lorsqu’aucune idée n’est assez proche, tant que vous n’avez que peu d’idées, ou pendant que vous modifiez une idée (ni pour la liste de courses). Tout se fait sur l’appareil, sans utiliser le réseau pour cette fonction.</p>
 
 <p>Consulte la <a href="privacy.html#fr">Politique de confidentialité</a> pour savoir comment tes données sont traitées.</p>
 </div>
@@ -765,13 +869,26 @@ Tocca le forbici sulla scheda, tocca il punto in cui vuoi tagliare per posiziona
 
 <!-- v1.6 -->
 <p><strong>Come affido idee a Hirameki da altre app?</strong><br>
-In Safari o in un’altra app, tocca Condividi, scegli “Hirameki”, controlla il testo e tocca “Affida”. Il tuo amico lo prende come nota la prossima volta che apri Hirameki (finisce nella lista della spesa se sembra una richiesta di spesa). Da una pagina web, titolo e indirizzo web vengono compilati per te. Sono accettati solo testo e indirizzi web, non foto né file, e un testo oltre i 3.000 caratteri viene tagliato ai primi 3.000. Con il piano gratuito, se hai già 30 idee, resta in attesa finché non c’è posto. Se Hirameki non compare nell’elenco di condivisione, tocca “Altro” in fondo alla riga delle app e attiva “Hirameki”.</p>
+In Safari o in un’altra app, tocca Condividi, scegli “Hirameki”, controlla il testo e tocca “Affida”. Il tuo amico lo prende come nota la prossima volta che apri Hirameki (finisce nella lista della spesa se sembra una richiesta di spesa e non è accompagnato da foto). Da una pagina web, titolo e indirizzo web vengono compilati per te. Da Foto e da altre app puoi affidare anche fino a 4 foto (altri file non sono accettati), e un testo oltre i 3.000 caratteri viene tagliato ai primi 3.000. Con il piano gratuito, se hai già 30 idee, resta in attesa finché non c’è posto. Se Hirameki non compare nell’elenco di condivisione, tocca “Altro” in fondo alla riga delle app e attiva “Hirameki”.</p>
 
 <p><strong>Come ricevo un ripasso settimanale?</strong><br>
 Nelle impostazioni, attiva “Ripasso settimanale” (“Ricordami le idee da fare una volta a settimana”). La prima volta l’app chiede il permesso di inviare notifiche. Poi scegli il giorno e l’ora (all’inizio domenica alle 19:00). A quell’ora il tuo amico invia una notifica; toccala per aprire “Ripasso della settimana”, dove puoi ripassare le idee fissate e quelle ancora da fare da una settimana o più e segnarle come fatte. La notifica mostra solo numeri (quante idee sono ancora da fare, quante fissate), non il testo delle tue idee. Se non c’è nulla da ripassare, il promemoria di quella settimana viene saltato. I promemoria sono impostati separatamente su ogni dispositivo e programmati fino a 4 settimane in anticipo, poi aggiornati ogni volta che apri Hirameki, quindi apri l’app ogni tanto.</p>
 
 <p><strong>Posso aprire gli indirizzi web scritti nelle mie idee?</strong><br>
 Sì. Gli indirizzi web (http e https) scritti in un’idea sono elencati sotto la sua scheda (i primi 3, gli altri sotto “Mostra tutti”). Toccane uno per aprirlo nel browser. Non viene scaricato né controllato nulla in anticipo; un indirizzo si apre solo quando lo tocchi.</p>
+
+<!-- v1.9 -->
+<p><strong>Come allego foto a un’idea?</strong><br>
+Mentre modifichi un’idea, tocca “Allega foto” per scegliere delle foto, oppure “Scatta foto” per usare la fotocamera. “Scatta foto” offre “Scansiona come documento” (ritaglia con precisione scontrini e fogli; puoi scansionare più pagine di seguito) oppure “Scatta una foto normale” (alcuni dispositivi offrono solo una delle due). Puoi allegare fino a 4 foto a un’idea; tocca una foto piccola sotto la scheda per vederla più grande, e lì usa il pulsante del cestino per rimuoverla dall’idea. Quando scegli le foto vengono usate solo quelle che selezioni, quindi non serve il permesso di accesso alla libreria foto. La fotocamera chiede il permesso la prima volta che scatti una foto (se l’hai negato, cambialo nell’app Impostazioni di iOS → Hirameki → Fotocamera; se la fotocamera è limitata, per esempio da Tempo di utilizzo, non è possibile cambiarlo da Hirameki). Le foto che scatti non vengono salvate nella tua libreria foto. Le foto vengono conservate in formato ridotto (lato lungo fino a 1600 pixel), senza il luogo in cui sono state scattate né altri dettagli aggiuntivi. Quando è possibile leggere la direzione del testo in una foto, una foto scattata di lato o capovolta viene raddrizzata. Con la sincronizzazione con iCloud di Hirameki Plus, le foto arrivano anche sugli altri tuoi dispositivi. I file JSON esportati non includono le foto.</p>
+
+<p><strong>Posso trasformare direttamente il testo di una foto in una nota?</strong><br>
+Sì. Nella schermata principale, tocca “Fotografa e affida” e scatta una foto. Il testo che contiene viene letto sul tuo dispositivo e mostrato nella schermata “Testo letto”. Correggi eventuali errori di lettura e tocca “Affida”: diventa una nuova idea con la foto allegata. Per leggere il testo non viene inviato nulla all’esterno. Il testo che affidi viene salvato come testo dell’idea, come per qualsiasi altra idea, e sincronizzato se usi la sincronizzazione con iCloud di Hirameki Plus. I caratteri piccoli o sbiaditi possono essere letti male, quindi controlla il testo prima di affidarlo. Le date al suo interno non vengono mai aggiunte automaticamente al tuo calendario. Con il piano gratuito, l’idea conta nelle 30 idee.</p>
+
+<p><strong>Posso cercare le parole nelle mie foto?</strong><br>
+Sì. Il testo nelle foto allegate viene letto sul tuo dispositivo e trovato dalla ricerca nella lista. Una scheda in cui alcune delle parole cercate si trovano nel testo di una foto, anziché nell’idea stessa, mostra “Corrisponde al testo di una foto”. Per parole da 3 a 12 caratteri, una scheda può essere trovata anche quando il testo della foto è stato letto in modo leggermente errato (1 carattere per parole da 3 a 8 caratteri, dove una parola di 3 caratteri ammette solo un carattere diverso; 2 per parole da 9 a 12); in quel caso mostra “Quasi corrisponde al testo di una foto”. Sui dispositivi supportati, puoi selezionare e copiare il testo quando guardi una foto a schermo intero. Il testo letto dalle foto per la ricerca resta sul dispositivo e non è incluso nella sincronizzazione con iCloud né nei backup (ogni dispositivo legge le proprie foto). Il testo in olandese, danese, turco e malese potrebbe non essere letto.</p>
+
+<p><strong>Cosa sono le “Idee correlate”?</strong><br>
+Se hai scaricato i dati di Cerca per significato, aprendo un’idea vengono mostrate fino a 3 idee giudicate vicine nel significato, anche quando le parole sono diverse. Non viene mostrato nulla quando nessuna idea è abbastanza vicina, finché hai poche idee o mentre stai modificando (e nemmeno per la lista della spesa). Tutto avviene sul dispositivo, senza usare la rete per questo.</p>
 
 <p>Consulta l’<a href="privacy.html#it">Informativa sulla privacy</a> per sapere come vengono trattati i tuoi dati.</p>
 </div>
@@ -848,13 +965,26 @@ Toque na tesoura do cartão, toque onde quer cortar para posicionar o cursor e t
 
 <!-- v1.6 -->
 <p><strong>Como entrego ideias ao Hirameki a partir de outros apps?</strong><br>
-No Safari ou em outro app, toque em Compartilhar, escolha “Hirameki”, confira o texto e toque em “Entregar”. Seu companheiro guarda como nota na próxima vez que você abrir o Hirameki (vai para a lista de compras se parecer um pedido de compras). Em uma página da web, o título e o endereço são preenchidos para você. Só texto e endereços da web são aceitos, não fotos nem arquivos, e textos com mais de 3.000 caracteres são cortados nos primeiros 3.000. No plano gratuito, se você já tem 30 ideias, ele espera até haver espaço. Se o Hirameki não aparecer na lista de compartilhamento, toque em “Mais” no fim da fileira de apps e ative “Hirameki”.</p>
+No Safari ou em outro app, toque em Compartilhar, escolha “Hirameki”, confira o texto e toque em “Entregar”. Seu companheiro guarda como nota na próxima vez que você abrir o Hirameki (vai para a lista de compras se parecer um pedido de compras e não vier com fotos). Em uma página da web, o título e o endereço são preenchidos para você. Do app Fotos e de outros apps você também pode entregar até 4 fotos (outros arquivos não são aceitos), e textos com mais de 3.000 caracteres são cortados nos primeiros 3.000. No plano gratuito, se você já tem 30 ideias, ele espera até haver espaço. Se o Hirameki não aparecer na lista de compartilhamento, toque em “Mais” no fim da fileira de apps e ative “Hirameki”.</p>
 
 <p><strong>Como recebo uma revisão semanal?</strong><br>
 Nos ajustes, ligue “Revisão semanal” (“Lembrar das ideias pendentes uma vez por semana”). Na primeira vez, o app pede permissão para enviar notificações. Depois escolha o dia e o horário (domingo às 19:00 no início). Nesse horário seu companheiro envia uma notificação; toque nela para abrir “Revisão da semana”, onde você pode rever as ideias fixadas e as pendentes de uma semana atrás ou mais e marcá-las como feitas. A notificação mostra só números (quantas ideias estão pendentes, quantas estão fixadas), não o texto das suas ideias. Se não houver nada para rever, o lembrete daquela semana é ignorado. Os lembretes são definidos em cada aparelho separadamente e agendados com até 4 semanas de antecedência, depois atualizados sempre que você abrir o Hirameki; por isso, abra o app de vez em quando.</p>
 
 <p><strong>Posso abrir os endereços da web escritos nas minhas ideias?</strong><br>
 Sim. Os endereços da web (http e https) escritos em uma ideia são listados abaixo do cartão dela (os 3 primeiros, e os demais em “Mostrar todos”). Toque em um para abri-lo no navegador. Nada é carregado nem verificado antes; um endereço só abre quando você toca nele.</p>
+
+<!-- v1.9 -->
+<p><strong>Como anexo fotos a uma ideia?</strong><br>
+Ao editar uma ideia, toque em “Anexar fotos” para escolher fotos ou em “Tirar foto” para usar a câmera. “Tirar foto” oferece “Digitalizar como documento” (recorta recibos e papéis direitinho; dá para digitalizar várias páginas seguidas) ou “Tirar uma foto comum” (alguns aparelhos oferecem só uma das opções). Você pode anexar até 4 fotos a uma ideia; toque em uma foto pequena abaixo do cartão para vê-la maior e use ali o botão de lixeira para removê-la da ideia. Ao escolher fotos, só as que você seleciona são usadas, então não é preciso permissão de acesso à fototeca. A câmera pede permissão na primeira vez que você tira uma foto (se você recusou, altere isso no app Ajustes do iOS → Hirameki → Câmera; se a câmera estiver restrita, por exemplo pelo Tempo de Uso, não dá para mudar isso pelo Hirameki). As fotos que você tira não são salvas na sua fototeca. As fotos ficam guardadas em tamanho pequeno (lado maior de até 1600 pixels), sem o local onde foram tiradas nem outros detalhes extras. Quando a direção do texto em uma foto pode ser lida, uma foto tirada de lado ou de cabeça para baixo é endireitada. Com a sincronização com o iCloud do Hirameki Plus, as fotos também chegam aos seus outros aparelhos. Os arquivos JSON exportados não incluem fotos.</p>
+
+<p><strong>Posso transformar o texto de uma foto direto em nota?</strong><br>
+Sim. Na tela principal, toque em “Fotografar e entregar” e tire uma foto. O texto nela é lido no seu aparelho e mostrado na tela “Texto lido”. Corrija o que tiver sido lido errado e toque em “Entregar”: ele vira uma nova ideia com a foto anexada. Nada é enviado para fora para ler o texto. O texto que você entrega é salvo como o texto da ideia, como qualquer outra ideia, e sincronizado se você usa a sincronização com o iCloud do Hirameki Plus. Caracteres pequenos ou apagados podem ser lidos errado, então confira o texto antes de entregá-lo. As datas que aparecem nele nunca são adicionadas automaticamente ao seu calendário. No plano gratuito, essa ideia conta para as 30 ideias.</p>
+
+<p><strong>Posso buscar as palavras das minhas fotos?</strong><br>
+Sim. O texto das fotos anexadas é lido no seu aparelho e encontrado pela busca da lista. Um cartão em que algumas das palavras buscadas aparecem no texto de uma foto, e não na própria ideia, mostra “Corresponde ao texto de uma foto”. Para palavras de 3 a 12 caracteres, um cartão também pode ser encontrado quando o texto da foto foi lido com um pequeno erro (1 caractere para palavras de 3 a 8 caracteres, sendo que uma palavra de 3 caracteres só admite um caractere diferente; 2 para palavras de 9 a 12); nesse caso, ele mostra “Quase corresponde ao texto de uma foto”. Em aparelhos compatíveis, você pode selecionar e copiar o texto ao ver uma foto em tela cheia. O texto lido das fotos para a busca fica no aparelho e não entra na sincronização com o iCloud nem nos backups (cada aparelho lê as próprias fotos). Textos em holandês, dinamarquês, turco e malaio podem não ser lidos.</p>
+
+<p><strong>O que são as “Ideias relacionadas”?</strong><br>
+Se você baixou os dados do “Buscar por significado”, ao abrir uma ideia aparecem até 3 ideias consideradas próximas em significado, mesmo quando as palavras são diferentes. Nada aparece quando nenhuma ideia é próxima o bastante, enquanto você tem poucas ideias ou enquanto está editando (nem na lista de compras). Isso acontece no aparelho, sem usar a rede para isso.</p>
 
 <p>Veja a <a href="privacy.html#pt-BR">Política de Privacidade</a> para saber como seus dados são tratados.</p>
 </div>
@@ -931,13 +1061,26 @@ Sim. Os endereços da web (http e https) escritos em uma ideia são listados aba
 
 <!-- v1.6 -->
 <p><strong>Как передать идеи в Hirameki из других приложений?</strong><br>
-В Safari или другом приложении коснитесь «Поделиться», выберите «Hirameki», проверьте текст и коснитесь «Передать». Друг примет его как заметку при следующем открытии Hirameki (если текст похож на просьбу о покупках, он попадёт в список покупок). Со страницы сайта название и веб-адрес подставляются автоматически. Принимаются только текст и веб-адреса, без фото и файлов, а текст длиннее 3 000 символов обрезается до первых 3 000. В бесплатной версии, если у вас уже 30 идей, он будет ждать, пока не появится место. Если Hirameki нет в списке «Поделиться», коснитесь «Ещё» в конце ряда приложений и включите «Hirameki».</p>
+В Safari или другом приложении коснитесь «Поделиться», выберите «Hirameki», проверьте текст и коснитесь «Передать». Друг примет его как заметку при следующем открытии Hirameki (если текст похож на просьбу о покупках и к нему не приложены фото, он попадёт в список покупок). Со страницы сайта название и веб-адрес подставляются автоматически. Из приложения «Фото» и других приложений можно также передать до 4 фотографий (другие файлы не принимаются), а текст длиннее 3 000 символов обрезается до первых 3 000. В бесплатной версии, если у вас уже 30 идей, он будет ждать, пока не появится место. Если Hirameki нет в списке «Поделиться», коснитесь «Ещё» в конце ряда приложений и включите «Hirameki».</p>
 
 <p><strong>Как получать еженедельные итоги?</strong><br>
 В настройках включите «Еженедельные итоги» («Раз в неделю напоминать о незавершённых идеях»). В первый раз приложение попросит разрешение на уведомления. Затем выберите день и время (сначала воскресенье, 19:00). В это время друг пришлёт уведомление; коснитесь его, чтобы открыть «Итоги недели»: там можно просмотреть закреплённые идеи и незавершённые идеи недельной давности и старше и отметить их как выполненные. В уведомлении только числа (сколько идей не завершено и сколько закреплено), а не текст ваших идей. Если оглядываться не на что, напоминание этой недели пропускается. Напоминания настраиваются на каждом устройстве отдельно и планируются не более чем на 4 недели вперёд, затем обновляются при каждом открытии Hirameki, так что открывайте приложение время от времени.</p>
 
 <p><strong>Можно ли открывать веб-адреса, записанные в моих идеях?</strong><br>
 Да. Веб-адреса (http и https), записанные в идее, перечислены под её карточкой (первые 3, остальные — под «Показать все»). Коснитесь адреса, чтобы открыть его в браузере. Ничего не загружается и не проверяется заранее; адрес открывается, только когда вы его коснётесь.</p>
+
+<!-- v1.9 -->
+<p><strong>Как прикрепить фото к идее?</strong><br>
+В редакторе идеи коснитесь «Прикрепить фото», чтобы выбрать фотографии, или «Снять», чтобы воспользоваться камерой. «Снять» предлагает «Снять как документ» (аккуратно обрезает чеки и бумаги; можно отсканировать несколько страниц подряд) или «Обычное фото» (на некоторых устройствах доступен только один из этих вариантов). К идее можно прикрепить до 4 фото; коснитесь маленького фото под карточкой, чтобы увидеть его крупнее, и уберите его из идеи кнопкой корзины там же. При выборе фото используются только те, которые вы отметили, поэтому разрешение на доступ к медиатеке не нужно. Камера запрашивает разрешение, когда вы снимаете в первый раз (если вы отказали, измените это в приложении «Настройки» iOS → Hirameki → Камера; если камера ограничена, например через «Экранное время», изменить это из Hirameki нельзя). Снятые фото не сохраняются в медиатеку. Фото хранятся в уменьшенном виде (длинная сторона — до 1600 пикселей), без места съёмки и других дополнительных сведений. Если направление текста на фото удаётся определить, фото, снятое боком или вверх ногами, поворачивается как надо. При синхронизации iCloud в Hirameki Plus фото попадают и на другие ваши устройства. Экспортированные файлы JSON не содержат фото.</p>
+
+<p><strong>Можно ли сразу превратить текст на фото в заметку?</strong><br>
+Да. На главном экране коснитесь «Снять и передать» и сделайте снимок. Текст на нём распознаётся на вашем устройстве и показывается на экране «Распознанный текст». Исправьте ошибки распознавания и коснитесь «Передать»: появится новая идея с прикреплённым фото. Для распознавания текста ничего никуда не отправляется. Переданный текст сохраняется как текст идеи, как и любая другая идея, и синхронизируется, если вы используете синхронизацию iCloud в Hirameki Plus. Мелкие или бледные символы могут распознаться неверно, поэтому проверьте текст, прежде чем передать его. Даты в нём никогда не добавляются в календарь автоматически. В бесплатной версии такая идея учитывается в лимите 30 идей.</p>
+
+<p><strong>Можно ли искать слова на моих фото?</strong><br>
+Да. Текст на прикреплённых фото распознаётся на вашем устройстве и находится поиском в списке. Карточка, у которой часть искомых слов найдена не в самой идее, а в тексте фото, показывает «Найдено в тексте на фото». Для слов длиной от 3 до 12 символов карточка может найтись и тогда, когда текст на фото распознан немного неверно (1 символ для слов из 3–8 символов, причём в слове из 3 символов допускается только замена символа другим; 2 символа для слов из 9–12); тогда она показывает «Почти совпадает с текстом на фото». На поддерживаемых устройствах при просмотре фото на весь экран текст можно выделить и скопировать. Текст, распознанный на фото для поиска, остаётся на устройстве и не входит в синхронизацию iCloud и резервные копии (каждое устройство распознаёт свои фото само). Текст на нидерландском, датском, турецком и малайском языках может не распознаваться.</p>
+
+<p><strong>Что такое «Похожие идеи»?</strong><br>
+Если вы загрузили данные «Поиска по смыслу», при открытии идеи показываются до 3 идей, признанных близкими по смыслу, даже если слова различаются. Ничего не показывается, если достаточно близких идей нет, пока идей ещё мало или пока вы редактируете (и не для списка покупок). Это выполняется на устройстве, без использования сети.</p>
 
 <p>О том, как обрабатываются твои данные, читай в <a href="privacy.html#ru">Политике конфиденциальности</a>.</p>
 </div>
@@ -1014,13 +1157,26 @@ Karttaki makasa dokunun, imleci yerleştirmek için kesmek istediğiniz yere dok
 
 <!-- v1.6 -->
 <p><strong>Diğer uygulamalardan Hirameki’ye fikirleri nasıl emanet ederim?</strong><br>
-Safari’de veya başka bir uygulamada Paylaş’a dokunun, “Hirameki”yi seçin, metni kontrol edin ve “Emanet Et”e dokunun. Dostunuz, Hirameki’yi bir sonraki açışınızda bunu not olarak alır (alışveriş isteği gibi görünüyorsa alışveriş listesine gider). Bir web sayfasından paylaşırsanız başlık ve web adresi sizin için doldurulur. Yalnızca metin ve web adresleri kabul edilir; fotoğraflar ve dosyalar kabul edilmez, 3.000 karakterden uzun bir metin ilk 3.000 karakterle kesilir. Ücretsiz planda zaten 30 fikriniz varsa, yer açılana kadar bekler. Hirameki paylaşım listesinde yoksa uygulama satırının sonundaki “Diğer”e dokunun ve “Hirameki”yi açın.</p>
+Safari’de veya başka bir uygulamada Paylaş’a dokunun, “Hirameki”yi seçin, metni kontrol edin ve “Emanet Et”e dokunun. Dostunuz, Hirameki’yi bir sonraki açışınızda bunu not olarak alır (alışveriş isteği gibi görünüyorsa ve yanında fotoğraf yoksa alışveriş listesine gider). Bir web sayfasından paylaşırsanız başlık ve web adresi sizin için doldurulur. Fotoğraflar uygulamasından ve diğer uygulamalardan en fazla 4 fotoğraf da emanet edebilirsiniz (diğer dosyalar kabul edilmez); 3.000 karakterden uzun bir metin ilk 3.000 karakterle kesilir. Ücretsiz planda zaten 30 fikriniz varsa, yer açılana kadar bekler. Hirameki paylaşım listesinde yoksa uygulama satırının sonundaki “Diğer”e dokunun ve “Hirameki”yi açın.</p>
 
 <p><strong>Haftalık değerlendirmeyi nasıl alırım?</strong><br>
 Ayarlarda “Haftalık değerlendirme”yi açın (“Haftada bir bekleyen fikirleri hatırlat”). İlk seferde uygulama bildirim izni ister. Ardından günü ve saati seçin (başlangıçta Pazar 19:00). O saatte dostunuz bir bildirim gönderir; “Haftanın değerlendirmesi”ni açmak için bildirime dokunun. Burada sabitlenmiş fikirlere ve bir hafta veya daha önceki bekleyen fikirlere göz atıp bunları yapıldı olarak işaretleyebilirsiniz. Bildirimde yalnızca sayılar (kaç fikrin bekleyen, kaçının sabitlenmiş olduğu) görünür, fikirlerinizin metni görünmez. Göz atılacak bir şey yoksa o haftanın hatırlatıcısı atlanır. Hatırlatıcılar her aygıtta ayrı ayrı kurulur ve en fazla 4 hafta öncesinden planlanır, ardından Hirameki’yi her açışınızda yenilenir; bu yüzden uygulamayı arada bir açın.</p>
 
 <p><strong>Fikirlerimde yazılı web adreslerini açabilir miyim?</strong><br>
 Evet. Bir fikirde yazılı web adresleri (http ve https) kartının altında listelenir (ilk 3’ü; kalanı “Tümünü göster” altında). Birine dokunarak tarayıcınızda açın. Önceden hiçbir şey getirilmez veya denetlenmez; bir adres yalnızca ona dokunduğunuzda açılır.</p>
+
+<!-- v1.9 -->
+<p><strong>Bir fikre nasıl fotoğraf eklerim?</strong><br>
+Fikir düzenleyicide fotoğraf seçmek için “Fotoğraf ekle”ye veya kamerayı kullanmak için “Fotoğraf çek”e dokunun. “Fotoğraf çek”, “Belge olarak tara” (fişleri ve kâğıtları düzgünce kırpar; art arda birkaç sayfa tarayabilirsiniz) veya “Normal fotoğraf çek” seçeneklerini sunar (bazı aygıtlarda bunlardan yalnızca biri sunulur). Bir fikre en fazla 4 fotoğraf ekleyebilirsiniz; büyük görmek için kartın altındaki küçük fotoğrafa dokunun ve fikirden kaldırmak için oradaki çöp kutusu düğmesini kullanın. Fotoğraf seçerken yalnızca seçtikleriniz kullanılır, bu yüzden fotoğraf arşivi izni gerekmez. Kamera, ilk kez fotoğraf çektiğinizde izin ister (reddettiyseniz iOS’un Ayarlar uygulaması → Hirameki → Kamera bölümünden değiştirin; kamera örneğin Ekran Süresi ile kısıtlanmışsa Hirameki’den değiştirilemez). Çektiğiniz fotoğraflar fotoğraf arşivinize kaydedilmez. Fotoğraflar küçük tutulur (uzun kenar en fazla 1600 piksel); çekildiği yer veya diğer ek ayrıntılar saklanmaz. Fotoğraftaki yazının yönü okunabildiğinde, yan veya ters çekilmiş bir fotoğraf düz çevrilir. Hirameki Plus iCloud eşitlemesiyle fotoğraflar diğer aygıtlarınıza da ulaşır. Dışa aktarılan JSON dosyaları fotoğrafları içermez.</p>
+
+<p><strong>Fotoğraftaki yazıyı doğrudan not yapabilir miyim?</strong><br>
+Evet. Ana ekranda “Çek ve emanet et”e dokunun ve bir fotoğraf çekin. İçindeki yazı aygıtınızda okunur ve “Okunan yazı” ekranında gösterilir. Yanlış okunan yerleri düzeltip “Emanet Et”e dokunun: fotoğrafın eklendiği yeni bir fikir olur. Yazıyı okumak için dışarıya hiçbir şey gönderilmez. Emanet ettiğiniz yazı, diğer fikirler gibi fikrin metni olarak kaydedilir ve Hirameki Plus iCloud eşitlemesini kullanıyorsanız eşitlenir. Küçük veya soluk karakterler yanlış okunabilir; bu yüzden emanet etmeden önce yazıyı kontrol edin. İçindeki tarihler hiçbir zaman takviminize otomatik olarak eklenmez. Ücretsiz planda 30 fikir sınırına dahil edilir.</p>
+
+<p><strong>Fotoğraflarımdaki sözcükleri arayabilir miyim?</strong><br>
+Evet. Eklenen fotoğraflardaki yazı aygıtınızda okunur ve listedeki aramayla bulunur. Aradığınız sözcüklerin bir kısmı fikrin kendisinde değil de bir fotoğrafın yazısında bulunan kartta “Fotoğraftaki yazıyla eşleşiyor” görünür. 3 ila 12 karakterlik sözcüklerde, fotoğrafın yazısı biraz yanlış okunmuş olsa da kart bulunabilir (3 ila 8 karakterlik sözcüklerde 1 karakter, ancak 3 karakterlik bir sözcükte yalnızca bir karakterin farklı olmasına izin verilir; 9 ila 12 karakterlik sözcüklerde 2 karakter); bu durumda “Fotoğraftaki yazıyla neredeyse eşleşiyor” görünür. Desteklenen aygıtlarda bir fotoğrafı tam ekran görüntülerken yazıyı seçip kopyalayabilirsiniz. Arama için fotoğraflardan okunan yazı aygıtta kalır ve iCloud eşitlemesine veya yedeklere dahil edilmez (her aygıt kendi fotoğraflarını okur). Felemenkçe, Danca, Türkçe ve Malayca yazılar okunamayabilir.</p>
+
+<p><strong>“İlgili Fikirler” nedir?</strong><br>
+Anlama göre ara verilerini indirdiyseniz bir fikri açtığınızda, sözcükler farklı olsa bile anlamca yakın bulunan en fazla 3 fikir gösterilir. Yeterince yakın bir fikir olmadığında, henüz az sayıda fikriniz varken veya düzenleme yaparken hiçbir şey gösterilmez (alışveriş listesinde de gösterilmez). Bu işlem aygıtta çalışır ve bunun için ağ kullanılmaz.</p>
 
 <p>Verilerinin nasıl işlendiğini öğrenmek için <a href="privacy.html#tr">Gizlilik Politikası</a>’na göz at.</p>
 </div>
@@ -1097,13 +1253,26 @@ Tik op de schaar op de kaart, tik op de plek waar je wilt knippen om de cursor d
 
 <!-- v1.6 -->
 <p><strong>Hoe geef ik ideeën aan Hirameki vanuit andere apps?</strong><br>
-Tik in Safari of een andere app op Deel, kies “Hirameki”, controleer de tekst en tik op “Geef”. Je maatje neemt de tekst de volgende keer dat je Hirameki opent op als notitie (staat het als een boodschappenverzoek, dan komt het op de boodschappenlijst). Vanaf een webpagina worden de titel en het webadres voor je ingevuld. Alleen tekst en webadressen worden geaccepteerd, geen foto’s of bestanden, en tekst van meer dan 3.000 tekens wordt ingekort tot de eerste 3.000. Met de gratis versie wacht het tot er ruimte is als je al 30 ideeën hebt. Staat Hirameki niet in de deellijst, tik dan aan het eind van de rij met apps op “Meer” en zet “Hirameki” aan.</p>
+Tik in Safari of een andere app op Deel, kies “Hirameki”, controleer de tekst en tik op “Geef”. Je maatje neemt de tekst de volgende keer dat je Hirameki opent op als notitie (staat het als een boodschappenverzoek en komen er geen foto’s mee, dan komt het op de boodschappenlijst). Vanaf een webpagina worden de titel en het webadres voor je ingevuld. Vanuit Foto’s en andere apps kun je ook tot 4 foto’s geven (andere bestanden worden niet geaccepteerd), en tekst van meer dan 3.000 tekens wordt ingekort tot de eerste 3.000. Met de gratis versie wacht het tot er ruimte is als je al 30 ideeën hebt. Staat Hirameki niet in de deellijst, tik dan aan het eind van de rij met apps op “Meer” en zet “Hirameki” aan.</p>
 
 <p><strong>Hoe krijg ik een wekelijkse terugblik?</strong><br>
 Zet in de instellingen “Wekelijkse terugblik” aan (“Eens per week herinneren aan open ideeën”). De eerste keer vraagt de app om toestemming voor meldingen. Kies daarna de dag en de tijd (eerst zondag om 19:00). Op dat moment stuurt je maatje een melding; tik erop om “Terugblik op de week” te openen, waar je vastgezette ideeën en open ideeën van een week of langer geleden kunt doorlopen en als gedaan kunt markeren. De melding toont alleen aantallen (hoeveel ideeën open staan en hoeveel er vastgezet zijn), niet de tekst van je ideeën. Is er niets om op terug te blikken, dan wordt de herinnering van die week overgeslagen. De herinneringen worden op elk apparaat apart ingesteld en tot 4 weken vooruit ingepland, en worden vernieuwd telkens als je Hirameki opent; open de app dus af en toe.</p>
 
 <p><strong>Kan ik de webadressen openen die in mijn ideeën staan?</strong><br>
 Ja. Webadressen (http en https) die in een idee staan, worden onder de kaart weergegeven (de eerste 3, de rest onder “Alles tonen”). Tik op een adres om het in je browser te openen. Er wordt vooraf niets opgehaald of gecontroleerd; een adres wordt alleen geopend als je erop tikt.</p>
+
+<!-- v1.9 -->
+<p><strong>Hoe voeg ik foto’s toe aan een idee?</strong><br>
+Tik bij het bewerken van een idee op “Foto’s toevoegen” om foto’s te kiezen, of op “Foto maken” om de camera te gebruiken. “Foto maken” biedt “Scannen als document” (snijdt bonnetjes en papier netjes bij; je kunt meerdere pagina’s achter elkaar scannen) of “Gewone foto maken” (sommige apparaten bieden maar één van beide). Je kunt tot 4 foto’s aan een idee toevoegen; tik op een kleine foto onder de kaart om hem groter te zien, en gebruik daar de prullenmandknop om hem uit het idee te verwijderen. Als je foto’s kiest, worden alleen de foto’s gebruikt die je selecteert, dus is er geen toestemming voor je fotobibliotheek nodig. De camera vraagt om toestemming wanneer je voor het eerst een foto maakt (heb je dat geweigerd, wijzig het dan in de Instellingen-app van iOS → Hirameki → Camera; als de camera is beperkt, bijvoorbeeld via Schermtijd, kan dat niet vanuit Hirameki worden gewijzigd). Foto’s die je maakt, worden niet in je fotobibliotheek bewaard. Foto’s worden klein gehouden (lange zijde maximaal 1600 pixels), zonder de plek waar ze zijn gemaakt of andere extra gegevens. Als de richting van de tekst in een foto kan worden herkend, wordt een foto die gekanteld of ondersteboven is gemaakt rechtop gedraaid. Met iCloud-synchronisatie van Hirameki Plus komen foto’s ook op je andere apparaten. Geëxporteerde JSON-bestanden bevatten geen foto’s.</p>
+
+<p><strong>Kan ik de tekst in een foto meteen een notitie maken?</strong><br>
+Ja. Tik op het hoofdscherm op “Foto maken en geven” en maak een foto. De tekst erin wordt op je apparaat gelezen en getoond op het scherm “Gelezen tekst”. Verbeter wat verkeerd is gelezen en tik op “Geef”: er ontstaat een nieuw idee met de foto erbij. Er wordt niets verstuurd om de tekst te lezen. De tekst die je geeft, wordt net als elk ander idee bewaard als de tekst van het idee, en gesynchroniseerd als je iCloud-synchronisatie van Hirameki Plus gebruikt. Kleine of vage tekens kunnen verkeerd worden gelezen, dus controleer de tekst voordat je hem geeft. Datums erin worden nooit automatisch aan je agenda toegevoegd. Met de gratis versie telt het mee voor de 30 ideeën.</p>
+
+<p><strong>Kan ik zoeken op woorden in mijn foto’s?</strong><br>
+Ja. De tekst in toegevoegde foto’s wordt op je apparaat gelezen en gevonden met de zoekfunctie in de lijst. Een kaart waarbij een deel van de gezochte woorden niet in het idee zelf maar in de tekst van een foto is gevonden, toont “Komt overeen met tekst in een foto”. Bij woorden van 3 tot 12 tekens kan een kaart ook worden gevonden als de tekst van de foto iets verkeerd is gelezen (1 teken bij woorden van 3 tot 8 tekens, waarbij bij een woord van 3 tekens alleen een ander teken is toegestaan; 2 bij woorden van 9 tot 12); de kaart toont dan “Komt bijna overeen met tekst in een foto”. Op ondersteunde apparaten kun je de tekst selecteren en kopiëren als je een foto schermvullend bekijkt. De tekst die voor het zoeken uit foto’s is gelezen, blijft op het apparaat en wordt niet meegenomen in iCloud-synchronisatie of reservekopieën (elk apparaat leest zijn eigen foto’s). Tekst in het Nederlands, Deens, Turks en Maleis wordt mogelijk niet gelezen.</p>
+
+<p><strong>Wat zijn “Verwante ideeën”?</strong><br>
+Als je de gegevens voor Zoek op betekenis hebt gedownload, worden bij het openen van een idee tot 3 ideeën getoond die qua betekenis dichtbij liggen, ook als de woorden verschillen. Er wordt niets getoond als geen enkel idee dichtbij genoeg ligt, zolang je nog maar weinig ideeën hebt, of terwijl je aan het bewerken bent (en niet bij de boodschappenlijst). Dit gebeurt op het apparaat, zonder dat er een netwerk voor wordt gebruikt.</p>
 
 <p>Lees het <a href="privacy.html#nl">privacybeleid</a> om te zien hoe er met je gegevens wordt omgegaan.</p>
 </div>
@@ -1180,13 +1349,26 @@ Tryk på saksen på kortet, tryk der, hvor du vil klippe, for at placere markør
 
 <!-- v1.6 -->
 <p><strong>Hvordan giver jeg Hirameki idéer fra andre apps?</strong><br>
-Tryk på Del i Safari eller en anden app, vælg »Hirameki«, tjek teksten, og tryk på »Giv«. Din ven tager imod den som en note, næste gang du åbner Hirameki (den kommer på indkøbslisten, hvis den lyder som en indkøbsanmodning). Fra en webside bliver titlen og webadressen udfyldt for dig. Der modtages kun tekst og webadresser, ikke fotos eller filer, og tekst på over 3.000 tegn afkortes til de første 3.000. Med den gratis version venter den, til der er plads, hvis du allerede har 30 idéer. Hvis Hirameki ikke står på delingslisten, så tryk på »Mere« for enden af rækken med apps, og slå »Hirameki« til.</p>
+Tryk på Del i Safari eller en anden app, vælg »Hirameki«, tjek teksten, og tryk på »Giv«. Din ven tager imod den som en note, næste gang du åbner Hirameki (den kommer på indkøbslisten, hvis den lyder som en indkøbsanmodning, og der ikke følger billeder med). Fra en webside bliver titlen og webadressen udfyldt for dig. Fra Fotos og andre apps kan du også give op til 4 billeder (andre filer modtages ikke), og tekst på over 3.000 tegn afkortes til de første 3.000. Med den gratis version venter den, til der er plads, hvis du allerede har 30 idéer. Hvis Hirameki ikke står på delingslisten, så tryk på »Mere« for enden af rækken med apps, og slå »Hirameki« til.</p>
 
 <p><strong>Hvordan får jeg et ugentligt tilbageblik?</strong><br>
 Slå »Ugentligt tilbageblik« (»Mind mig om åbne idéer en gang om ugen«) til i indstillingerne. Første gang beder appen om tilladelse til notifikationer. Vælg derefter dag og tidspunkt (først søndag kl. 19.00). På det tidspunkt sender din ven en notifikation; tryk på den for at åbne »Ugens tilbageblik«, hvor du kan gennemgå fastgjorte idéer og åbne idéer fra for en uge siden eller mere og markere dem som udført. Notifikationen viser kun tal (hvor mange idéer der er åbne, og hvor mange der er fastgjort), ikke teksten i dine idéer. Hvis der ikke er noget at se tilbage på, springes ugens påmindelse over. Påmindelserne indstilles på hver enhed for sig og planlægges op til 4 uger frem, og de opdateres, hver gang du åbner Hirameki, så åbn appen en gang imellem.</p>
 
 <p><strong>Kan jeg åbne de webadresser, der står i mine idéer?</strong><br>
 Ja. Webadresser (http og https), der står i en idé, vises under dens kort (de første 3, resten under »Vis alle«). Tryk på en for at åbne den i din browser. Intet hentes eller kontrolleres på forhånd; en adresse åbnes kun, når du trykker på den.</p>
+
+<!-- v1.9 -->
+<p><strong>Hvordan vedhæfter jeg billeder til en idé?</strong><br>
+Når du redigerer en idé, skal du trykke på »Vedhæft billeder« for at vælge billeder eller på »Tag billede« for at bruge kameraet. »Tag billede« giver valget mellem »Scan som dokument« (beskærer kvitteringer og papir pænt; du kan scanne flere sider i træk) og »Tag et almindeligt billede« (nogle enheder tilbyder kun den ene af dem). Du kan vedhæfte op til 4 billeder til en idé; tryk på et lille billede under kortet for at se det større, og brug papirkurvsknappen dér til at fjerne det fra idéen. Når du vælger billeder, bruges kun dem, du udvælger, så der kræves ingen tilladelse til fotobiblioteket. Kameraet beder om tilladelse, første gang du tager et billede (hvis du har afvist det, kan du ændre det i iOS-appen Indstillinger → Hirameki → Kamera; hvis kameraet er begrænset, for eksempel af Skærmtid, kan det ikke ændres fra Hirameki). Billeder, du tager, gemmes ikke i dit fotobibliotek. Billeder holdes små (den lange side op til 1600 pixel) og uden stedet, hvor de blev taget, eller andre ekstra oplysninger. Når tekstens retning i et billede kan aflæses, drejes et billede, der er taget på skrå eller på hovedet, så det vender rigtigt. Med iCloud-synkronisering med Hirameki Plus kommer billederne også over på dine andre enheder. Eksporterede JSON-filer indeholder ikke billeder.</p>
+
+<p><strong>Kan jeg gøre teksten i et billede direkte til en note?</strong><br>
+Ja. Tryk på »Tag billede og giv« på hovedskærmen, og tag et billede. Teksten i det læses på din enhed og vises på skærmen »Læst tekst«. Ret eventuelle fejllæsninger, og tryk på »Giv«: Det bliver en ny idé med billedet vedhæftet. Der sendes intet ud for at læse teksten. Den tekst, du giver, gemmes som idéens tekst ligesom enhver anden idé og synkroniseres, hvis du bruger iCloud-synkronisering med Hirameki Plus. Små eller utydelige tegn kan blive læst forkert, så tjek teksten, før du giver den. Datoer i den føjes aldrig automatisk til din kalender. Med den gratis version tæller den med i de 30 idéer.</p>
+
+<p><strong>Kan jeg søge efter ordene i mine billeder?</strong><br>
+Ja. Teksten i vedhæftede billeder læses på din enhed og findes af søgningen i listen. Et kort, hvor nogle af de ord, du søgte efter, findes i teksten i et billede i stedet for i selve idéen, viser »Matcher tekst i et billede«. For ord på 3 til 12 tegn kan et kort også findes, når billedets tekst er læst en smule forkert (1 tegn for ord på 3 til 8 tegn, hvor et ord på 3 tegn kun tillader et andet tegn; 2 for ord på 9 til 12); det viser så »Matcher næsten tekst i et billede«. På understøttede enheder kan du markere og kopiere teksten, når du ser et billede i fuld skærm. Den tekst, der læses fra billeder til søgning, bliver på enheden og medtages ikke i iCloud-synkronisering eller sikkerhedskopier (hver enhed læser sine egne billeder). Tekst på nederlandsk, dansk, tyrkisk og malajisk bliver muligvis ikke læst.</p>
+
+<p><strong>Hvad er »Relaterede idéer«?</strong><br>
+Hvis du har hentet dataene til Søg efter betydning, viser en idé, når du åbner den, op til 3 idéer, der vurderes at ligge tæt på i betydning, selv når ordene er forskellige. Der vises intet, når ingen idé ligger tæt nok på, mens du kun har få idéer, eller mens du redigerer (og ikke for indkøbslisten). Det foregår på enheden uden brug af netværket.</p>
 
 <p>Læs <a href="privacy.html#da">privatlivspolitikken</a> for at se, hvordan dine data håndteres.</p>
 </div>
@@ -1263,13 +1445,26 @@ Ja. Webadresser (http og https), der står i en idé, vises under dens kort (de 
 
 <!-- v1.6 -->
 <p><strong>จะส่งไอเดียให้ Hirameki จากแอปอื่นได้อย่างไร</strong><br>
-ใน Safari หรือแอปอื่น ให้แตะ แชร์ เลือก “Hirameki” ตรวจสอบข้อความ แล้วแตะ “ส่งให้” คู่หูของคุณจะรับข้อความนั้นไว้เป็นโน้ตเมื่อคุณเปิด Hirameki ครั้งถัดไป (หากอ่านแล้วเป็นการขอให้ซื้อของ ข้อความจะไปอยู่ในรายการซื้อของ) หากมาจากหน้าเว็บ ชื่อและที่อยู่เว็บจะถูกกรอกให้ รับเฉพาะข้อความและที่อยู่เว็บเท่านั้น ไม่รับรูปภาพหรือไฟล์ และข้อความที่ยาวเกิน 3,000 ตัวอักษรจะถูกตัดให้เหลือ 3,000 ตัวอักษรแรก ในแบบฟรี หากคุณมีไอเดียครบ 30 รายการแล้ว ข้อความจะรอจนกว่าจะมีที่ว่าง หากไม่พบ Hirameki ในรายการแชร์ ให้แตะ “เพิ่มเติม” ที่ท้ายแถวของแอป แล้วเปิด “Hirameki”</p>
+ใน Safari หรือแอปอื่น ให้แตะ แชร์ เลือก “Hirameki” ตรวจสอบข้อความ แล้วแตะ “ส่งให้” คู่หูของคุณจะรับข้อความนั้นไว้เป็นโน้ตเมื่อคุณเปิด Hirameki ครั้งถัดไป (หากอ่านแล้วเป็นการขอให้ซื้อของและไม่มีรูปส่งมาด้วย ข้อความจะไปอยู่ในรายการซื้อของ) หากมาจากหน้าเว็บ ชื่อและที่อยู่เว็บจะถูกกรอกให้ จากแอปรูปภาพและแอปอื่นๆ คุณยังส่งรูปได้สูงสุด 4 รูป (ไม่รับไฟล์อื่น) และข้อความที่ยาวเกิน 3,000 ตัวอักษรจะถูกตัดให้เหลือ 3,000 ตัวอักษรแรก ในแบบฟรี หากคุณมีไอเดียครบ 30 รายการแล้ว ข้อความจะรอจนกว่าจะมีที่ว่าง หากไม่พบ Hirameki ในรายการแชร์ ให้แตะ “เพิ่มเติม” ที่ท้ายแถวของแอป แล้วเปิด “Hirameki”</p>
 
 <p><strong>จะรับการทบทวนสัปดาห์ละครั้งได้อย่างไร</strong><br>
 ในการตั้งค่า ให้เปิด “ทบทวนสัปดาห์ละครั้ง” (“แจ้งไอเดียที่ยังไม่ได้ทำสัปดาห์ละครั้ง”) ในครั้งแรก แอปจะขออนุญาตส่งการแจ้งเตือน จากนั้นเลือกวันและเวลา (ตอนแรกคือวันอาทิตย์เวลา 19:00 น.) เมื่อถึงเวลานั้น คู่หูของคุณจะส่งการแจ้งเตือน แตะการแจ้งเตือนเพื่อเปิด “ทบทวนประจำสัปดาห์” ซึ่งคุณจะย้อนดูไอเดียที่ปักหมุดไว้และไอเดียที่ยังไม่ได้ทำซึ่งผ่านมาหนึ่งสัปดาห์ขึ้นไป และทำเครื่องหมายว่าทำแล้วได้ การแจ้งเตือนแสดงเฉพาะตัวเลข (จำนวนไอเดียที่ยังไม่ได้ทำและจำนวนที่ปักหมุดไว้) ไม่แสดงข้อความของไอเดีย หากไม่มีอะไรให้ย้อนดู การเตือนของสัปดาห์นั้นจะถูกข้าม การเตือนตั้งแยกกันในแต่ละเครื่อง และกำหนดเวลาล่วงหน้าได้สูงสุด 4 สัปดาห์ จากนั้นจะรีเฟรชทุกครั้งที่คุณเปิด Hirameki ดังนั้นโปรดเปิดแอปเป็นครั้งคราว</p>
 
 <p><strong>เปิดที่อยู่เว็บที่เขียนไว้ในไอเดียได้ไหม</strong><br>
 ได้ ที่อยู่เว็บ (http และ https) ที่เขียนไว้ในไอเดียจะแสดงเป็นรายการใต้การ์ด (3 รายการแรก ส่วนที่เหลืออยู่ใน “แสดงทั้งหมด”) แตะที่อยู่ใดก็ได้เพื่อเปิดในเบราว์เซอร์ของคุณ ระบบจะไม่โหลดหรือตรวจสอบล่วงหน้า ที่อยู่จะเปิดก็ต่อเมื่อคุณแตะเท่านั้น</p>
+
+<!-- v1.9 -->
+<p><strong>จะแนบรูปกับไอเดียได้อย่างไร</strong><br>
+ในหน้าแก้ไขไอเดีย แตะ “แนบรูป” เพื่อเลือกรูป หรือแตะ “ถ่ายรูป” เพื่อใช้กล้อง “ถ่ายรูป” มีตัวเลือก “สแกนเป็นเอกสาร” (ครอปใบเสร็จและกระดาษให้เรียบร้อย และสแกนหลายหน้าต่อกันได้) หรือ “ถ่ายรูปธรรมดา” (บางอุปกรณ์มีให้เพียงอย่างเดียว) คุณแนบรูปกับไอเดียหนึ่งได้สูงสุด 4 รูป แตะรูปเล็กใต้การ์ดเพื่อดูภาพขนาดใหญ่ และใช้ปุ่มถังขยะตรงนั้นเพื่อนำรูปออกจากไอเดีย เมื่อเลือกรูป แอปจะใช้เฉพาะรูปที่คุณเลือก จึงไม่ต้องใช้สิทธิ์เข้าถึงคลังรูปภาพ กล้องจะขอสิทธิ์ในครั้งแรกที่คุณถ่ายรูป (หากคุณปฏิเสธไว้ ให้เปลี่ยนในแอปการตั้งค่าของ iOS → Hirameki → กล้อง หากกล้องถูกจำกัดไว้ เช่น ด้วยเวลาหน้าจอ จะเปลี่ยนจาก Hirameki ไม่ได้) รูปที่ถ่ายจะไม่ถูกบันทึกลงในคลังรูปภาพ รูปจะถูกเก็บในขนาดเล็ก (ด้านยาวสูงสุด 1600 พิกเซล) โดยไม่มีสถานที่ที่ถ่ายหรือรายละเอียดเพิ่มเติมอื่นๆ เมื่ออ่านทิศทางของข้อความในรูปได้ รูปที่ถ่ายตะแคงหรือกลับหัวจะถูกหมุนให้ตั้งตรง หากใช้การซิงค์ iCloud ของ Hirameki Plus รูปจะไปถึงอุปกรณ์อื่นของคุณด้วย ไฟล์ JSON ที่ส่งออกไม่รวมรูป</p>
+
+<p><strong>เปลี่ยนข้อความในรูปเป็นโน้ตได้ทันทีไหม</strong><br>
+ได้ ที่หน้าหลักของแอป แตะ “ถ่ายแล้วส่งให้คู่หู” แล้วถ่ายรูป ข้อความในรูปจะถูกอ่านในอุปกรณ์ของคุณและแสดงบนหน้าจอ “ข้อความที่อ่านได้” แก้ส่วนที่อ่านผิด แล้วแตะ “ส่งให้” ข้อความจะกลายเป็นไอเดียใหม่ที่แนบรูปนั้นไว้ ไม่มีการส่งสิ่งใดออกไปเพื่ออ่านข้อความ ข้อความที่คุณส่งให้จะถูกบันทึกเป็นข้อความของไอเดียเช่นเดียวกับไอเดียอื่นๆ และจะซิงค์หากคุณใช้การซิงค์ iCloud ของ Hirameki Plus ตัวอักษรขนาดเล็กหรือจางอาจถูกอ่านผิด จึงโปรดตรวจสอบข้อความก่อนส่ง วันที่ในข้อความจะไม่ถูกเพิ่มลงปฏิทินโดยอัตโนมัติ ในแบบฟรี ไอเดียนี้นับรวมใน 30 รายการ</p>
+
+<p><strong>ค้นหาคำในรูปได้ไหม</strong><br>
+ได้ ข้อความในรูปที่แนบไว้จะถูกอ่านในอุปกรณ์ของคุณ และค้นพบได้ด้วยการค้นหาในรายการ การ์ดที่พบคำที่ค้นหาบางคำในข้อความของรูป แทนที่จะพบในตัวไอเดียเอง จะแสดง “ตรงกับข้อความในรูป” สำหรับคำที่ยาว 3 ถึง 12 ตัวอักษร ระบบจะพบการ์ดได้แม้ข้อความในรูปถูกอ่านผิดเล็กน้อย (1 ตัวอักษรสำหรับคำที่ยาว 3 ถึง 8 ตัวอักษร โดยคำที่ยาว 3 ตัวอักษรยอมรับได้เฉพาะกรณีที่ตัวอักษรหนึ่งถูกอ่านเป็นตัวอื่น และ 2 ตัวอักษรสำหรับคำที่ยาว 9 ถึง 12 ตัวอักษร) ในกรณีนี้จะแสดง “ใกล้เคียงกับข้อความในรูป” บนอุปกรณ์ที่รองรับ คุณเลือกและคัดลอกข้อความได้เมื่อดูรูปแบบเต็มหน้าจอ ข้อความที่อ่านจากรูปเพื่อการค้นหาจะอยู่ในอุปกรณ์เท่านั้น และไม่รวมอยู่ในการซิงค์ iCloud หรือการสำรองข้อมูล (แต่ละอุปกรณ์อ่านรูปของตัวเอง) ข้อความภาษาดัตช์ เดนมาร์ก ตุรกี และมาเลย์อาจอ่านไม่ได้</p>
+
+<p><strong>“ไอเดียที่เกี่ยวข้อง” คืออะไร</strong><br>
+หากคุณดาวน์โหลดข้อมูลการค้นหาตามความหมายไว้แล้ว เมื่อเปิดไอเดีย แอปจะแสดงไอเดียที่ถูกมองว่ามีความหมายใกล้เคียงสูงสุด 3 รายการ แม้จะใช้คำต่างกัน จะไม่แสดงอะไรเมื่อไม่มีไอเดียที่ใกล้เคียงพอ ขณะที่ยังมีไอเดียไม่มาก หรือขณะที่คุณกำลังแก้ไข (และไม่แสดงสำหรับรายการซื้อของ) การทำงานนี้เกิดขึ้นในอุปกรณ์ และไม่ใช้เครือข่ายเพื่อการนี้</p>
 
 <p>ดูวิธีจัดการข้อมูลของคุณได้ที่<a href="privacy.html#th">นโยบายความเป็นส่วนตัว</a></p>
 </div>
@@ -1346,13 +1541,26 @@ Chạm vào biểu tượng kéo trên thẻ, chạm vào chỗ muốn cắt đ�
 
 <!-- v1.6 -->
 <p><strong>Làm thế nào để gửi ý tưởng cho Hirameki từ các ứng dụng khác?</strong><br>
-Trong Safari hoặc ứng dụng khác, chạm vào Chia sẻ, chọn “Hirameki”, kiểm tra nội dung rồi chạm vào “Gửi”. Bạn đồng hành sẽ nhận nội dung đó thành một ghi chú vào lần tới bạn mở Hirameki (nếu đọc lên giống một yêu cầu mua sắm, nội dung sẽ vào danh sách mua sắm). Với trang web, tiêu đề và địa chỉ web được điền sẵn cho bạn. Chỉ nhận văn bản và địa chỉ web, không nhận ảnh hay tệp, và văn bản dài hơn 3.000 ký tự sẽ bị cắt còn 3.000 ký tự đầu. Với gói miễn phí, nếu bạn đã có 30 ý tưởng, nội dung sẽ chờ cho đến khi còn chỗ. Nếu Hirameki không có trong danh sách chia sẻ, hãy chạm vào “Thêm” ở cuối hàng ứng dụng và bật “Hirameki”.</p>
+Trong Safari hoặc ứng dụng khác, chạm vào Chia sẻ, chọn “Hirameki”, kiểm tra nội dung rồi chạm vào “Gửi”. Bạn đồng hành sẽ nhận nội dung đó thành một ghi chú vào lần tới bạn mở Hirameki (nếu đọc lên giống một yêu cầu mua sắm và không kèm ảnh, nội dung sẽ vào danh sách mua sắm). Với trang web, tiêu đề và địa chỉ web được điền sẵn cho bạn. Từ ứng dụng Ảnh và các ứng dụng khác, bạn cũng có thể gửi tối đa 4 ảnh (không nhận các tệp khác), và văn bản dài hơn 3.000 ký tự sẽ bị cắt còn 3.000 ký tự đầu. Với gói miễn phí, nếu bạn đã có 30 ý tưởng, nội dung sẽ chờ cho đến khi còn chỗ. Nếu Hirameki không có trong danh sách chia sẻ, hãy chạm vào “Thêm” ở cuối hàng ứng dụng và bật “Hirameki”.</p>
 
 <p><strong>Làm thế nào để có bản nhìn lại hằng tuần?</strong><br>
 Trong phần cài đặt, bật “Nhìn lại hằng tuần” (“Nhắc ý tưởng chưa xong mỗi tuần một lần”). Lần đầu, ứng dụng sẽ xin quyền gửi thông báo. Sau đó chọn thứ và giờ (ban đầu là Chủ nhật lúc 19:00). Đến giờ đó, bạn đồng hành sẽ gửi một thông báo; chạm vào thông báo để mở “Nhìn lại tuần này”, nơi bạn có thể xem lại các ý tưởng đã ghim và các ý tưởng chưa xong từ một tuần trước trở lên, rồi đánh dấu là đã xong. Thông báo chỉ hiện các con số (có bao nhiêu ý tưởng chưa xong, bao nhiêu ý tưởng đã ghim), không hiện nội dung ý tưởng của bạn. Nếu không có gì để nhìn lại, lời nhắc của tuần đó sẽ bị bỏ qua. Lời nhắc được đặt riêng trên từng thiết bị và được lên lịch trước tối đa 4 tuần, rồi được làm mới mỗi khi bạn mở Hirameki, nên hãy thỉnh thoảng mở ứng dụng.</p>
 
 <p><strong>Có thể mở các địa chỉ web viết trong ý tưởng không?</strong><br>
 Có. Các địa chỉ web (http và https) viết trong ý tưởng được liệt kê bên dưới thẻ (3 địa chỉ đầu, phần còn lại trong “Hiện tất cả”). Chạm vào một địa chỉ để mở bằng trình duyệt của bạn. Không có gì được tải hay kiểm tra trước; địa chỉ chỉ mở khi bạn chạm vào.</p>
+
+<!-- v1.9 -->
+<p><strong>Làm thế nào để đính kèm ảnh vào ý tưởng?</strong><br>
+Trong màn hình chỉnh sửa ý tưởng, chạm vào “Đính kèm ảnh” để chọn ảnh, hoặc “Chụp ảnh” để dùng camera. “Chụp ảnh” cho bạn chọn “Quét dạng tài liệu” (cắt gọn hóa đơn và giấy tờ; bạn có thể quét liên tiếp nhiều trang) hoặc “Chụp ảnh thường” (một số thiết bị chỉ có một trong hai). Bạn có thể đính kèm tối đa 4 ảnh vào một ý tưởng; chạm vào ảnh nhỏ bên dưới thẻ để xem ảnh lớn hơn, và dùng nút thùng rác ở đó để gỡ ảnh khỏi ý tưởng. Khi chọn ảnh, chỉ những ảnh bạn chọn mới được dùng, nên không cần quyền truy cập thư viện ảnh. Camera sẽ xin quyền vào lần đầu bạn chụp ảnh (nếu bạn đã từ chối, hãy thay đổi trong ứng dụng Cài đặt của iOS → Hirameki → Camera; nếu camera bị hạn chế, ví dụ bởi Thời gian sử dụng, thì không thể thay đổi từ Hirameki). Ảnh bạn chụp không được lưu vào thư viện ảnh. Ảnh được giữ ở kích thước nhỏ (cạnh dài tối đa 1600 pixel), không kèm nơi chụp hay các chi tiết bổ sung khác. Khi đọc được hướng của chữ trong ảnh, ảnh chụp nằm ngang hoặc lộn ngược sẽ được xoay cho thẳng. Với đồng bộ iCloud của Hirameki Plus, ảnh cũng đến được các thiết bị khác của bạn. Tệp JSON đã xuất không bao gồm ảnh.</p>
+
+<p><strong>Có thể biến chữ trong ảnh thành ghi chú ngay không?</strong><br>
+Có. Trên màn hình đầu của ứng dụng, chạm vào “Chụp rồi gửi” và chụp một tấm ảnh. Chữ trong ảnh được đọc trên thiết bị của bạn và hiện trên màn hình “Chữ đọc được”. Sửa những chỗ đọc sai rồi chạm vào “Gửi”: nội dung sẽ trở thành một ý tưởng mới có đính kèm ảnh đó. Không có gì được gửi ra ngoài để đọc chữ. Văn bản bạn gửi được lưu làm nội dung của ý tưởng như mọi ý tưởng khác, và được đồng bộ nếu bạn dùng đồng bộ iCloud của Hirameki Plus. Chữ nhỏ hoặc mờ có thể bị đọc sai, nên hãy kiểm tra văn bản trước khi gửi. Ngày tháng trong đó không bao giờ được tự động thêm vào lịch của bạn. Với gói miễn phí, ý tưởng này được tính vào giới hạn 30 ý tưởng.</p>
+
+<p><strong>Có thể tìm các từ trong ảnh không?</strong><br>
+Có. Chữ trong ảnh đính kèm được đọc trên thiết bị của bạn và có thể tìm thấy bằng ô tìm kiếm trong danh sách. Thẻ nào có một số từ bạn tìm được tìm thấy trong chữ của ảnh, chứ không phải trong chính ý tưởng, sẽ hiện “Khớp với chữ trong ảnh”. Với các từ dài 3 đến 12 ký tự, thẻ vẫn có thể được tìm thấy khi chữ trong ảnh bị đọc sai một chút (1 ký tự với từ dài 3 đến 8 ký tự, trong đó từ 3 ký tự chỉ chấp nhận trường hợp một ký tự bị đọc thành ký tự khác; 2 ký tự với từ dài 9 đến 12 ký tự); khi đó thẻ hiện “Gần khớp với chữ trong ảnh”. Trên các thiết bị được hỗ trợ, bạn có thể chọn và sao chép chữ khi xem ảnh toàn màn hình. Chữ đọc từ ảnh để tìm kiếm chỉ nằm trên thiết bị và không nằm trong đồng bộ iCloud hay bản sao lưu (mỗi thiết bị tự đọc ảnh của mình). Chữ tiếng Hà Lan, tiếng Đan Mạch, tiếng Thổ Nhĩ Kỳ và tiếng Mã Lai có thể không đọc được.</p>
+
+<p><strong>“Ý tưởng liên quan” là gì?</strong><br>
+Nếu bạn đã tải xuống dữ liệu Tìm theo nghĩa, khi mở một ý tưởng, ứng dụng sẽ hiện tối đa 3 ý tưởng được đánh giá là gần nghĩa, ngay cả khi dùng từ khác nhau. Sẽ không có gì hiện ra khi không có ý tưởng nào đủ gần, khi bạn mới có ít ý tưởng, hoặc khi bạn đang chỉnh sửa (và không hiện với danh sách mua sắm). Việc này chạy trên thiết bị, không dùng mạng cho việc này.</p>
 
 <p>Xem <a href="privacy.html#vi">Chính sách quyền riêng tư</a> để biết dữ liệu của bạn được xử lý như thế nào.</p>
 </div>
@@ -1429,13 +1637,26 @@ Ketik gunting pada kad, ketik tempat yang anda mahu potong untuk meletakkan kurs
 
 <!-- v1.6 -->
 <p><strong>Bagaimanakah cara menyerahkan idea kepada Hirameki daripada apl lain?</strong><br>
-Dalam Safari atau apl lain, ketik Kongsi, pilih “Hirameki”, semak teks dan ketik “Serah”. Teman anda akan menerimanya sebagai nota apabila anda membuka Hirameki pada kali seterusnya (ia masuk ke senarai beli-belah jika bunyinya seperti permintaan membeli-belah). Daripada halaman web, tajuk dan alamat web diisi untuk anda. Hanya teks dan alamat web diterima, bukan foto atau fail, dan teks melebihi 3,000 aksara dipotong kepada 3,000 aksara pertama. Pada pelan percuma, jika anda sudah mempunyai 30 idea, ia menunggu sehingga ada ruang. Jika Hirameki tiada dalam senarai kongsi, ketik “Lagi” di hujung baris apl dan hidupkan “Hirameki”.</p>
+Dalam Safari atau apl lain, ketik Kongsi, pilih “Hirameki”, semak teks dan ketik “Serah”. Teman anda akan menerimanya sebagai nota apabila anda membuka Hirameki pada kali seterusnya (ia masuk ke senarai beli-belah jika bunyinya seperti permintaan membeli-belah dan tiada foto disertakan). Daripada halaman web, tajuk dan alamat web diisi untuk anda. Daripada Foto dan apl lain, anda juga boleh menyerahkan sehingga 4 foto (fail lain tidak diterima), dan teks melebihi 3,000 aksara dipotong kepada 3,000 aksara pertama. Pada pelan percuma, jika anda sudah mempunyai 30 idea, ia menunggu sehingga ada ruang. Jika Hirameki tiada dalam senarai kongsi, ketik “Lagi” di hujung baris apl dan hidupkan “Hirameki”.</p>
 
 <p><strong>Bagaimanakah cara mendapatkan imbas kembali mingguan?</strong><br>
 Dalam tetapan, hidupkan “Imbas kembali mingguan” (“Ingatkan idea yang belum selesai seminggu sekali”). Kali pertama, apl meminta kebenaran pemberitahuan. Kemudian pilih hari dan masa (pada mulanya hari Ahad pukul 19:00). Pada masa itu teman anda menghantar pemberitahuan; ketik pemberitahuan itu untuk membuka “Imbas kembali minggu ini”, tempat anda boleh menyemak semula idea yang dipin dan idea yang belum selesai sejak seminggu atau lebih lalu serta menandakannya sebagai selesai. Pemberitahuan hanya memaparkan nombor (berapa banyak idea yang belum selesai, berapa banyak yang dipin), bukan teks idea anda. Jika tiada apa-apa untuk diimbas kembali, peringatan minggu itu dilangkau. Peringatan ditetapkan pada setiap peranti secara berasingan dan dijadualkan sehingga 4 minggu lebih awal, kemudian dimuat semula setiap kali anda membuka Hirameki, jadi bukalah apl sekali-sekala.</p>
 
 <p><strong>Bolehkah saya membuka alamat web yang ditulis dalam idea saya?</strong><br>
 Boleh. Alamat web (http dan https) yang ditulis dalam sesuatu idea disenaraikan di bawah kadnya (3 yang pertama, selebihnya di bawah “Tunjukkan semua”). Ketik satu untuk membukanya dalam pelayar anda. Tiada apa-apa yang diambil atau disemak terlebih dahulu; alamat hanya dibuka apabila anda mengetik padanya.</p>
+
+<!-- v1.9 -->
+<p><strong>Bagaimanakah cara melampirkan foto pada idea?</strong><br>
+Semasa mengedit idea, ketik “Lampirkan foto” untuk memilih foto, atau “Ambil foto” untuk menggunakan kamera. “Ambil foto” menawarkan “Imbas sebagai dokumen” (memangkas resit dan kertas dengan kemas; anda boleh mengimbas beberapa halaman berturut-turut) atau “Ambil foto biasa” (sesetengah peranti hanya menawarkan salah satu daripadanya). Anda boleh melampirkan sehingga 4 foto pada satu idea; ketik foto kecil di bawah kad untuk melihatnya dengan lebih besar, dan gunakan butang tong sampah di situ untuk mengeluarkannya daripada idea. Apabila anda memilih foto, hanya foto yang anda pilih digunakan, jadi kebenaran pustaka foto tidak diperlukan. Kamera meminta kebenaran pada kali pertama anda mengambil foto (jika anda telah menolaknya, ubahnya dalam app Seting iOS → Hirameki → Kamera; jika kamera dihadkan, contohnya oleh Masa Skrin, ia tidak boleh diubah daripada Hirameki). Foto yang anda ambil tidak disimpan ke pustaka foto anda. Foto disimpan dalam saiz kecil (sisi panjang sehingga 1600 piksel), tanpa tempat foto diambil atau butiran tambahan lain. Apabila arah teks dalam foto dapat dibaca, foto yang diambil secara mengiring atau terbalik akan ditegakkan. Dengan penyegerakan iCloud dengan Hirameki Plus, foto juga sampai ke peranti anda yang lain. Fail JSON yang dieksport tidak mengandungi foto.</p>
+
+<p><strong>Bolehkah saya terus menjadikan teks dalam foto sebagai nota?</strong><br>
+Boleh. Pada skrin utama, ketik “Ambil foto dan serah” dan ambil foto. Teks di dalamnya dibaca pada peranti anda dan dipaparkan pada skrin “Teks yang dibaca”. Betulkan apa-apa yang tersalah baca dan ketik “Serah”: ia menjadi idea baharu dengan foto itu dilampirkan. Tiada apa-apa dihantar keluar untuk membaca teks. Teks yang anda serahkan disimpan sebagai teks idea seperti idea lain, dan disegerakkan jika anda menggunakan penyegerakan iCloud dengan Hirameki Plus. Aksara yang kecil atau kabur mungkin tersalah baca, jadi semak teks sebelum anda menyerahkannya. Tarikh di dalamnya tidak sekali-kali ditambahkan ke kalendar anda secara automatik. Pada pelan percuma, ia dikira dalam had 30 idea.</p>
+
+<p><strong>Bolehkah saya mencari perkataan dalam foto saya?</strong><br>
+Boleh. Teks dalam foto yang dilampirkan dibaca pada peranti anda dan ditemukan oleh carian dalam senarai. Kad yang sebahagian perkataan carian anda ditemukan dalam teks foto, bukan dalam idea itu sendiri, memaparkan “Sepadan dengan teks dalam foto”. Bagi perkataan 3 hingga 12 aksara, kad juga boleh ditemukan apabila teks foto tersalah baca sedikit (1 aksara bagi perkataan 3 hingga 8 aksara, dengan perkataan 3 aksara hanya membenarkan satu aksara yang berbeza; 2 bagi perkataan 9 hingga 12 aksara); kad itu kemudian memaparkan “Hampir sepadan dengan teks dalam foto”. Pada peranti yang disokong, anda boleh memilih dan menyalin teks apabila melihat foto dalam skrin penuh. Teks yang dibaca daripada foto untuk carian kekal pada peranti dan tidak termasuk dalam penyegerakan iCloud atau sandaran (setiap peranti membaca fotonya sendiri). Teks dalam bahasa Belanda, Denmark, Turki dan Melayu mungkin tidak dapat dibaca.</p>
+
+<p><strong>Apakah “Idea Berkaitan”?</strong><br>
+Jika anda telah memuat turun data Cari mengikut maksud, membuka sesuatu idea akan memaparkan sehingga 3 idea yang dinilai hampir maksudnya, walaupun perkataannya berbeza. Tiada apa-apa dipaparkan apabila tiada idea yang cukup hampir, semasa anda hanya mempunyai sedikit idea, atau semasa anda sedang mengedit (dan tidak untuk senarai beli-belah). Ini berjalan pada peranti, tanpa menggunakan rangkaian.</p>
 
 <p>Lihat <a href="privacy.html#ms">Dasar Privasi</a> untuk mengetahui cara data anda dikendalikan.</p>
 </div>
