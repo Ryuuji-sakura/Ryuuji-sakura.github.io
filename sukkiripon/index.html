@@ -42,6 +42,7 @@
   <li><strong>振り分け</strong>: 散らかった項目を「仕事・書類／音楽／写真・動画／バックアップ／アプリ」へ</li>
   <li><strong>ISO・インストーラの収集</strong>: 散らばったインストーラを 1 か所へ</li>
   <li><strong>空フォルダ</strong>: 中身の無いフォルダ</li>
+  <li><strong>ファイルの点検</strong>（1.3 から）: 開けない・最後まで読めないかもしれないファイル。下の「ファイルの点検」もご覧ください</li>
 </ul>
 
 <h3>フォルダの中を 1 つにまとめる</h3>
@@ -50,6 +51,15 @@
   <li>別のディスクのフォルダどうしは、集め先へコピーして中身を確かめた分だけ、元をゴミ箱へ入れます</li>
   <li>同じ NAS の共有（Finder の「サーバへ接続」で SMB でつないだもの）の中のフォルダどうしもまとめられます（1.2 から）。下の「ネットワーク上のディスク（NAS）では」もご覧ください</li>
   <li>この Mac と NAS をまたぐ組、別々の共有どうし、iCloud Drive の中のフォルダは、まだまとめられません（入れた時点で理由が出ます）</li>
+</ul>
+
+<h3>ファイルの点検（1.3 から）</h3>
+<p>写真・PDF・音楽・動画・Office の書類（Word・Excel・PowerPoint の新しい形式。docx・xlsx・pptx）・zip などの中身を読んで、読めない所や、中身の食い違いが無いかを点検します。「何を調べるか」の「ファイルの点検」にチェックを入れて「調べる」を押すと、② に「ファイルの点検」のタブが出ます。最初はチェックが入っていません（中身を読むので、量によっては時間がかかります）。</p>
+<ul>
+  <li>見つかったものは「中身に食い違い」（ファイルの中の確かめ用の値が合わないなど）と「最後まで読めなかった」に分けて出します。確かめられなかったものは、理由ごとの件数で出します（開くと、その場所も見られます。場所の一覧は全体で先頭 5,000 件までです）</li>
+  <li>「壊れている」とは言い切りません。ほかのアプリでは開けることもあります。すべての問題を見つけられるわけではありません</li>
+  <li>ゴミ箱へ入れるのは、1 件ずつチェックを入れたものだけです（最初はどれにもチェックが入っていません）。ファイルを直したり書き換えたりはしません。NAS では、Mac のゴミ箱の代わりに「_スッキリポン ゴミ箱」フォルダへ移します（下の「ネットワーク上のディスク（NAS）では」）</li>
+  <li>点検のあとに変わったと分かったファイルは、ゴミ箱へ入れずに飛ばします。NAS では、入れる直前にもう一度確かめます</li>
 </ul>
 
 <h3>必要な環境</h3>
@@ -83,6 +93,15 @@
 <p><strong>NAS のフォルダどうしをまとめるときの注意</strong><br>
 同じかどうかは中身全体を読んで確かめるので、量によっては時間がかかります（分かるときは、読む量の最大とおよその時間を先に出します）。くらべ始めてから終わるまで、そのフォルダを変えないでください（ほかの Mac・NAS の同期やバックアップも含みます）。くらべたあとに変わったと分かったものは、動かさずに飛ばします。作ったり書き換えたりしてすぐのファイルは、NAS がしばらく移させないことがあります。移していないと確かめられたものは元の場所のまま残してお知らせし、ほかを続けます。動いたかどうか確かめられないときは、そこで止めてお知らせします。共有の設定によっては、まとめられないことがあります。</p>
 
+<p><strong>点検で「中身に食い違い」「最後まで読めなかった」と出た</strong><br>
+このアプリで中身を読んだときに、ファイルの中の確かめ用の値が合わなかったり、途中で読めなくなったりするなどしたファイルです。ほかのアプリでは開けることもあるので、行の「見る」で中身をのぞき、ふだんのアプリで開けるかを確かめてください。要らないと確かめられたものだけにチェックを入れて、ゴミ箱へ入れてください。</p>
+
+<p><strong>点検で「確かめられなかった」と出た</strong><br>
+鍵付きのもの・対応していない作りのもの・iCloud にだけあるもの・作ったり書き換えたりしてすぐ（10 分以内）のもの・大きすぎるものなど、このアプリでは中身を確かめられなかったファイルです。理由ごとの件数で出し、開くとその場所も見られます（場所の一覧は全体で先頭 5,000 件までです）。問題があるという意味ではありません。</p>
+
+<p><strong>iCloud Drive の中も点検できますか</strong><br>
+点検のあいだは、iCloud からのダウンロードを抑える設定を使って読み、終わったら元の設定に戻すようにしています。その設定が使えないときは、iCloud の中のものを読みません（前の点検の結果がそのまま使えるものは、それを出します）。iCloud にだけあって、この Mac に中身が無いファイルは「確かめられなかった」に入れます。なお、行の「見る」で中身をのぞくと、iCloud にだけあるファイルはダウンロードが始まることがあります。</p>
+
 <p><strong>重複で、どちらを残すかを変えたい</strong><br>
 ② の画面で、残したいファイルの行を右クリックして「こちらを残す」を選んでください。「同じパス内のファイルを残す」を選ぶと、同じフォルダにある候補をすべてのグループでまとめて残す側にできます。「残す方の決め方…」で、パスの長さや日付などの基準も変えられます。</p>
 
@@ -99,7 +118,7 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
 そのファイルやフォルダに書き込む権限がありません。Finder でその項目を選んで「情報を見る」を開き、「共有とアクセス権」でご自分に「読み／書き」があるか確認してください。</p>
 
 <p><strong>2 回目以降の「調べる」が早い</strong><br>
-前回の結果を覚えていて、変わったファイルだけを調べ直すためです。</p>
+前回の結果を覚えていて、変わったファイルだけを調べ直すためです。ファイルの点検も、条件が合えば、変わっていないファイルを読み直しません（NAS など、一部の場所を除きます）。「もう一度すべて確かめる」を押すと、前の点検の結果を使わずに調べ直します（iCloud にだけあるものなど、そのときも確かめられないものはあります）。</p>
 
 <p><strong>このアプリはどこまで見られますか</strong><br>
 あなたが選んだフォルダやディスクの中だけです。App Sandbox に対応していて、それ以外の場所にはアクセスできません。</p>
@@ -128,6 +147,7 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
   <li><strong>Sorting</strong>: moves scattered items into Work &amp; Documents / Music / Photos &amp; Video / Backups / Apps</li>
   <li><strong>ISO &amp; installer gathering</strong>: collects scattered installers into one place</li>
   <li><strong>Empty folders</strong></li>
+  <li><strong>File check</strong> (from version 1.3): files that may not open or may not be readable to the end. See “File check” below</li>
 </ul>
 
 <h3>Merge folders into one</h3>
@@ -136,6 +156,15 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
   <li>Folders on different disks: files are copied to the destination, and only the originals whose copies were verified are moved to the Trash</li>
   <li>Folders inside the same NAS share (an SMB share connected with Finder's “Connect to Server”) can also be merged (from version 1.2). See “What happens on a network disk (NAS)?” below</li>
   <li>Not yet supported: combining a folder on this Mac with one on a NAS, folders on different shares, and folders inside iCloud Drive (the reason is shown as soon as you add them)</li>
+</ul>
+
+<h3>File check (from version 1.3)</h3>
+<p>Reads the contents of photos, PDFs, music, videos, Office documents (the newer Word, Excel and PowerPoint formats: docx, xlsx, pptx), zip archives and more, and checks for parts that can't be read or contents that don't agree with themselves. Check “ファイルの点検” (File check) under “何を調べるか” (What to scan) and press Scan; a “ファイルの点検” tab appears in step 2. It starts unchecked (it reads file contents, so it can take time depending on the amount).</p>
+<ul>
+  <li>Findings are split into “中身に食い違い” (contents don't agree, for example a check value inside the file doesn't match) and “最後まで読めなかった” (couldn't be read to the end). Files that couldn't be checked are shown as counts by reason (open a reason to see where they are; the list of locations holds the first 5,000 overall)</li>
+  <li>The app never claims a file is “broken”. Other apps may still open it. Not every problem can be found</li>
+  <li>Only files you check one by one go to the Trash (none are checked at first). The app never repairs or rewrites files. On a NAS, instead of the Mac's Trash, files go to the “_スッキリポン ゴミ箱” folder (see “What happens on a network disk (NAS)?” below)</li>
+  <li>Files found to have changed since the check are skipped instead of going to the Trash. On a NAS, each file is checked again right before it is moved</li>
 </ul>
 
 <h3>Requirements</h3>
@@ -169,6 +198,15 @@ The Mac's Trash can't be used on network shares, so instead the app creates a fo
 <p><strong>Things to know when merging folders on a NAS</strong><br>
 To tell whether files are identical, the app reads their entire contents, so this can take time depending on the amount (when available, it first shows the maximum amount to read and a rough time estimate). Please don't change those folders from the start of the comparison until the merge finishes (including from other Macs, NAS sync, or backups). Items found to have changed since the comparison are skipped. A NAS may refuse to move a file for a while right after it was created or modified. Files confirmed not to have moved are left in place and reported, and the rest continues; if the app can't confirm whether a file moved, it stops there and tells you. Depending on the share's settings, merging may not be possible.</p>
 
+<p><strong>The file check says “中身に食い違い” or “最後まで読めなかった”</strong><br>
+When the app read these files, something went wrong, for example a check value inside the file didn't match, or reading stopped partway. Other apps may still open them, so use “見る” (View) on the row to peek inside, and try opening the file in the app you normally use. Check only the files you have confirmed you don't need, and then move them to the Trash.</p>
+
+<p><strong>The file check says “確かめられなかった” (couldn't be checked)</strong><br>
+These are files whose contents the app couldn't verify, such as locked (encrypted) files, structures it doesn't support, files that exist only in iCloud, files created or modified within the last 10 minutes, and files that are too large. They are shown as counts by reason; open a reason to see where they are (the list of locations holds the first 5,000 overall). This does not mean anything is wrong with them.</p>
+
+<p><strong>Can it check files in iCloud Drive?</strong><br>
+During the check, the app uses a setting that holds back downloads from iCloud, and tries to put the setting back afterwards. If that setting isn't available, it doesn't read the files in iCloud (where an earlier check result still applies, that result is shown). Files that exist only in iCloud, with no contents on this Mac, are listed under “確かめられなかった”. Note that peeking inside with “見る” (View) may start a download for a file that exists only in iCloud.</p>
+
 <p><strong>I want to change which duplicate is kept</strong><br>
 In the Review screen, right-click the file you want to keep and choose “Keep this one” (こちらを残す). “Keep files in the same path” (同じパス内のファイルを残す) makes candidates in that folder the kept copy across every group at once. You can also change the rules (path length, dates, and so on) from “How to choose the kept copy…” (残す方の決め方…).</p>
 
@@ -185,7 +223,7 @@ The file is labeled 24-bit/192 kHz or similar, but measurement shows its content
 You don't have write permission for that item. Select it in Finder, choose Get Info, and check under Sharing &amp; Permissions that you have Read &amp; Write access.</p>
 
 <p><strong>Why are later scans faster?</strong><br>
-The app remembers the previous results and re-examines only files that changed.</p>
+The app remembers the previous results and re-examines only files that changed. The file check, too, skips re-reading unchanged files when conditions allow (except on some locations such as a NAS). “もう一度すべて確かめる” (Check everything again) checks again without using earlier results (some files, such as those only in iCloud, still can't be checked).</p>
 
 <p><strong>What can the app see?</strong><br>
 Only the folders and disks you choose. The app runs in the App Sandbox and cannot reach anything else.</p>

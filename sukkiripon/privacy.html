@@ -20,13 +20,13 @@
 </head>
 <body>
 <h1>スッキリポン！ プライバシーポリシー</h1>
-<p class="date">最終更新: 2026年10月12日</p>
+<p class="date">最終更新: 2026年12月18日</p>
 <nav><a href="#en">English</a> · <a href="./">サポート</a> · <a href="../">Apps</a></nav>
 
 <p>スッキリポン！（以下「本アプリ」）は、半歩舎（Ryuuji Hara）が開発・配布する Mac 用アプリです。本アプリは、利用者の個人情報を収集・送信しません。</p>
 
 <h3>本アプリが扱う情報</h3>
-<p>本アプリは、利用者が選んだフォルダやディスクの中身（ファイルやフォルダの名前、パス、サイズ、日付、ファイルの中身から計算したハッシュ値、音楽ファイルのタグと音質の測定結果）を読み取って、片付けの提案を作ります。これらは提案を作って画面に表示するためだけに使われ、端末の外に出ることはありません。開発者を含む第三者に送信されることは一切ありません。</p>
+<p>本アプリは、利用者が選んだフォルダやディスクの中身（ファイルやフォルダの名前、パス、サイズ、日付、ファイルの中身から計算したハッシュ値、音楽ファイルのタグと音質の測定結果、ファイルの点検で中身を読んだ結果）を読み取って、片付けの提案を作ります。これらは提案を作って画面に表示するためだけに使われ、端末の外に出ることはありません。開発者を含む第三者に送信されることは一切ありません。</p>
 
 <h3>通信について</h3>
 <p><strong>本アプリ自身は通信を行いません。</strong>インターネットへの接続機能を持たず（App Sandbox のネットワーク接続の権限も持っていません）、外部サーバーへの送信も、外部からの取得もありません。アカウントの登録も不要です。</p>
@@ -38,7 +38,7 @@
 <ul>
   <li><strong>設定</strong>: 守るフォルダ、整理待ち扱いの場所、行き先フォルダの名前、しきい値などの設定値</li>
   <li><strong>場所の記憶</strong>: 利用者が選んだフォルダやディスクのパスと、次回も開けるようにするための macOS のブックマーク</li>
-  <li><strong>調べた結果</strong>: 2 回目以降を速くするための、ファイルの一覧（名前、パス、サイズ、日付）、ハッシュ値、音楽の情報</li>
+  <li><strong>調べた結果</strong>: 2 回目以降を速くするための、ファイルの一覧（名前、パス、サイズ、日付）、ハッシュ値、音楽の情報、ファイルの点検の結果（ファイルを見分けるための番号・大きさ・日付・種類と、点検の結果とその理由の文・点検した日時・macOS と点検の仕組みの版。ファイルの中身そのものは保存しません）</li>
   <li><strong>実行の記録</strong>: 元に戻すための、ゴミ箱に入れたファイルや移したファイルの元の場所と行き先</li>
   <li><strong>振り分けのルール</strong>: 利用者がルールのファイルを開いたときだけ作られます</li>
   <li>初回の案内を表示し終えたかどうか</li>
@@ -65,12 +65,12 @@
 <p>本ポリシーを変更する場合は、このページで公開します。</p>
 
 <h2 id="en">Sukkiripon! Privacy Policy</h2>
-<p class="date">Last updated: October 12, 2026</p>
+<p class="date">Last updated: December 18, 2026</p>
 
 <p>Sukkiripon! (“the app”) is a Mac app developed and distributed by 半歩舎 (Ryuuji Hara). The app does not collect or transmit any personal information.</p>
 
 <h3>Information the app handles</h3>
-<p>The app reads the contents of the folders and disks you choose — file and folder names, paths, sizes, dates, hash values computed from file contents, and music tags and measured audio quality — in order to build cleanup proposals. This information is used only to build proposals and show them on screen, and never leaves your Mac. It is never sent to the developer or to any third party.</p>
+<p>The app reads the contents of the folders and disks you choose — file and folder names, paths, sizes, dates, hash values computed from file contents, music tags and measured audio quality, and the results of reading file contents in the file check — in order to build cleanup proposals. This information is used only to build proposals and show them on screen, and never leaves your Mac. It is never sent to the developer or to any third party.</p>
 
 <h3>Network</h3>
 <p><strong>The app itself performs no network communication.</strong> It has no networking capability (it does not hold the App Sandbox network entitlement): nothing is uploaded, and nothing is fetched. No account is required.</p>
@@ -82,7 +82,7 @@
 <ul>
   <li><strong>Settings</strong>: protected folders, holding areas, destination folder names, thresholds, and similar values</li>
   <li><strong>Remembered locations</strong>: paths of the folders and disks you chose, with the macOS bookmarks needed to reopen them next time</li>
-  <li><strong>Scan results</strong>: a list of files (names, paths, sizes, dates), hash values, and music information, kept so later scans are faster</li>
+  <li><strong>Scan results</strong>: a list of files (names, paths, sizes, dates), hash values, music information, and file check results (numbers that identify each file, its size, dates and type, plus the check result with its explanation, when it was checked, and the macOS and checker versions; the file contents themselves are not stored), kept so later scans are faster</li>
   <li><strong>Run history</strong>: the original locations and destinations of items moved to the Trash or moved elsewhere, so they can be undone</li>
   <li><strong>Sorting rules</strong>: created only if you open the rules file</li>
   <li>Whether the first-launch welcome has been shown</li>
