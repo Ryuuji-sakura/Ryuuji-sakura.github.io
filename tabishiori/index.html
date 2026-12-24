@@ -40,6 +40,19 @@
 <p><strong>削除した旅行を戻せますか？</strong><br>
 削除はほかの端末にも同期されるため、戻せません。大事な旅行は、設定画面の「バックアップを書き出す」でファイルに残しておくと、「バックアップから読み込む」で戻せます。</p>
 
+<p><strong>出発やチェックインの前に知らせてもらえますか？</strong><br>
+はい（1.7 から）。設定画面の「予定の前のお知らせ」で「お知らせを出す（この端末）」をオンにしてください。はじめはオフです。最初の設定では、飛行機は2時間前、新幹線・電車・バス・船は30分前、宿のチェックイン・チェックアウトとレンタカーの受け取り・返却は60分前に知らせます。車・そのほかの移動と、観光などのそのほかの予定は、はじめはオフです。何分前かは同じ画面で種類ごとに選べます。前の日の夜20時に、翌日の時刻のある予定をまとめて知らせる（中身を載せるのは最大3件）「前日の夜のまとめ」もあり、時刻を変えたりオフにしたりできます。旅行ごとに止めるときは、旅行の「…」の「この旅行のお知らせを止める」を押してください。</p>
+
+<p><strong>予定の前のお知らせが出ません・音が鳴りません</strong><br>
+次のことを確かめてください。設定画面の「予定の前のお知らせ」の「お知らせを試す」を押すと、通知を許可してあれば、5秒後に見本のお知らせが出ます。</p>
+<ul>
+  <li>その予定に時刻が入っているか。時刻のない予定・終日の予定・メモ・日付未定の候補・見本の旅行では、お知らせは出ません。知らせる時刻を過ぎてから（または直前に）予定を入れたときは、その回のお知らせは出ません。</li>
+  <li>その種類やその旅行のお知らせが、オフになっていないか。</li>
+  <li>iOS の「設定」で、旅しおりの通知とサウンドが切られていないか。消音モードや集中モードになっていないか。</li>
+  <li>Apple Watch をお使いのときは、iPhone ではなく Apple Watch に届くことがあります。</li>
+  <li>ほかの端末で予定を直したときは、お知らせを出す端末で旅しおりを一度開いてください。お知らせのオン・オフは端末ごとの設定で、同期しません。</li>
+</ul>
+
 <p><strong>天気が出ません</strong><br>
 天気は、予定や行き先の場所が分かる日で、今日を含む10日間のものだけ出ます。一度取った天気は、電波がないときも取得から24時間までは表示します。Apple 天気の出典（ロゴ）が読み込めていないときは、天気を出しません。</p>
 
@@ -47,7 +60,7 @@
 今いる場所から車の予定の到着地までの所要時間を計算するために、位置情報（アプリの使用中のみ）を使います。許可したあとは、今日の画面にその車の予定が出ているときに自動で計算します。許可しなくても、ほかの機能はすべて使えます。あとから iOS の「設定」アプリで変えられます。</p>
 
 <p><strong>場所の住所や座標が入りません</strong><br>
-場所の名前から地図上の位置を調べますが、名前だけでは場所が1つに決まらないとき（同じ名前の場所がいくつもあるときなど）は入れません。住所を入れると決まりやすくなります。</p>
+場所の名前から地図上の位置を調べますが、名前だけでは場所が1つに決まらないとき（同じ名前の場所がいくつもあるときなど）は入れません。見つかった場所が旅行の行き先から大きく離れているときも、入れないことがあります。住所を入れると決まりやすくなります。</p>
 
 <p><strong>アプリのアイコンを変えたい</strong><br>
 設定画面の「アプリのアイコン」で、標準・夜空・さくら・海から選べます。変えると iOS から確認のお知らせが出ます。</p>
@@ -75,6 +88,19 @@ Trips, plans, attachments and packing lists sync automatically between devices s
 <p><strong>Can I restore a deleted trip?</strong><br>
 Deletions sync to your other devices, so they cannot be undone. Export a backup with “バックアップを書き出す” in Settings, and restore it with “バックアップから読み込む”.</p>
 
+<p><strong>Can the app notify me before departures and check-ins?</strong><br>
+Yes (from version 1.7). In Settings, open “予定の前のお知らせ” (notifications before plans) and turn on “お知らせを出す（この端末）”. It is off by default. The initial timing is 2 hours before flights, 30 minutes before trains, buses and ships, and 60 minutes before hotel check-in and check-out and rental car pickup and return. Cars and other transport, and other plans such as sightseeing, are off at first. You can choose the timing for each type on the same screen. “前日の夜のまとめ” sends a summary of the next day’s plans that have a time (up to 3 are listed) at 8 p.m. the evening before; you can change the time or turn it off. To stop notifications for one trip, choose “この旅行のお知らせを止める” from the trip’s “…” menu.</p>
+
+<p><strong>Notifications do not appear or make no sound</strong><br>
+Please check the following. Tapping “お知らせを試す” under “予定の前のお知らせ” in Settings shows a sample notification after 5 seconds, if notifications are allowed.</p>
+<ul>
+  <li>The plan has a time. There are no notifications for plans without a time, all-day plans, notes, undated candidates or the sample trip. If you add a plan after (or just before) a notification time, that notification is not sent.</li>
+  <li>Notifications are not turned off for that type of plan or that trip.</li>
+  <li>Notifications and sounds for TabiShiori are allowed in the iOS Settings app, and your iPhone is not in Silent mode or a Focus.</li>
+  <li>If you use an Apple Watch, notifications may arrive on the watch instead of the iPhone.</li>
+  <li>If you changed a plan on another device, open TabiShiori once on the device that should notify you. Notifications are turned on or off per device; this setting is not synced.</li>
+</ul>
+
 <p><strong>Weather is not shown</strong><br>
 Weather is shown for days within the next 10 days (including today) whose place is known. Weather already fetched is shown offline for up to 24 hours. It is not shown until the Apple Weather attribution (logo) has loaded.</p>
 
@@ -82,7 +108,7 @@ Weather is shown for days within the next 10 days (including today) whose place 
 Your location (while using the app) is used to calculate driving time from where you are to a car plan’s destination. Once allowed, it is calculated automatically while that plan is shown on the Today screen. Everything else works without it, and you can change it later in the iOS Settings app.</p>
 
 <p><strong>An address or map location is not filled in</strong><br>
-The app looks up the location from the place name, but does not fill it in when the name alone does not identify one place (for example, several places share the name). Entering the address helps.</p>
+The app looks up the location from the place name, but does not fill it in when the name alone does not identify one place (for example, several places share the name). It may also be left out when the place found is very far from the trip’s destination. Entering the address helps.</p>
 
 <p><strong>Can I change the app icon?</strong><br>
 Yes. Choose Standard, Night Sky, Sakura or Sea under “アプリのアイコン” in Settings. iOS shows a confirmation when it changes.</p>
