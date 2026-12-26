@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>旅しおり サポート / TabiShiori Support</title>
+<title>旅しおり サポート / Tabishiori Support</title>
 <style>
   :root { color-scheme: light dark; }
   body { margin: 0; padding: 2rem 1.25rem 4rem; max-width: 40rem; margin-inline: auto;
@@ -65,10 +65,14 @@
 <p><strong>アプリのアイコンを変えたい</strong><br>
 設定画面の「アプリのアイコン」で、標準・夜空・さくら・海から選べます。変えると iOS から確認のお知らせが出ます。</p>
 
+<p><strong>ほかの旅行アプリやカレンダーと受け渡しできますか？</strong><br>
+はい（1.8 から）。旅行の「＋」か、旅行の一覧の「…」の「カレンダーのファイル」で、ほかのアプリから書き出したカレンダーのファイル（.ics）の予定を選んで入れられます。旅行の「…」の「カレンダーに書き出す」では、旅行の予定を .ics にできます。どちらも1回ごとの写しで、自動では同期しません。書き出すアプリによっては、時刻や場所を直す必要があります。<br>
+読み込めるファイルは 5MB・2,000件までです。新しい旅行を作って入れるときは、選んだ予定の範囲が60日以内のときに作れます。今ある旅行に入れるとき、日程の外の予定があれば、旅行の日程を延ばすか、日付を決めない予定として入れるかを選べます（延びすぎるときは延ばせません）。繰り返しの予定は最初の1回だけ入ります。日付も時刻も決まっていない予定は書き出しません。</p>
+
 <p><strong>無料で使えますか？</strong><br>
 旅行は、過去の旅行も含めて2件まで無料で作れ、すべての機能を使えます。買い切りの購入で、作れる旅行の数が無制限になります。作った旅行は、購入しなくても見る・直す・書き出すことができます（同期やバックアップの読み込みで2件を超えた旅行も消えません）。</p>
 
-<h2 id="en">TabiShiori Support</h2>
+<h2 id="en">Tabishiori Support</h2>
 
 <div class="contact">
   <strong>Contact / bug reports</strong><br>
@@ -77,41 +81,57 @@
   Please include your device model, iOS version, and what you were doing when the problem happened.
 </div>
 
-<h3>About TabiShiori</h3>
-<p>TabiShiori is an iPhone app (Japanese interface) that turns your trip plans into a day-by-day itinerary. Add transport, stays, activities and notes, and attach booking screenshots or PDFs. While traveling, the Today screen and widgets show your next plan at a glance, even offline.</p>
+<h3>About Tabishiori</h3>
+<p>Tabishiori is an iPhone app that turns your plans for a trip to Japan into a day-by-day itinerary. The app is in English and Japanese (English from version 1.8). Add transport, stays, activities and notes, and attach booking screenshots or PDFs. While traveling, the Today screen and widgets show your next plan at a glance, even offline.</p>
 
 <h3>FAQ</h3>
 
+<p><strong>Is it only for trips to Japan?</strong><br>
+It is designed for traveling in Japan: in English, new trips start in Japan time, the map shows the 47 prefectures, and shared costs are settled in Japanese yen. You can use it for other countries, but costs are still settled in yen (you can record an amount in a local currency by typing in the exchange rate).</p>
+
+<p><strong>The app is in Japanese. How do I switch to English?</strong><br>
+Update to version 1.8 or later. The app follows your iPhone’s language. To change only this app, open its page in the iOS Settings app and choose Language. If Language is not there, first add English under Settings, General, Language &amp; Region.</p>
+
+<p><strong>Which bookings can the app read?</strong><br>
+It looks for dates, times, confirmation numbers, seats, places and check-in and check-out details in screenshots, photos, PDFs and shared web pages, in English and Japanese. Reading is done on your iPhone. Not every layout can be read, so check the suggestions before adding them. In English bookings, dates such as 10/11/2026 are not suggested, because the order of day and month is unclear.</p>
+
+<p><strong>Can I exchange plans with other travel apps or a calendar?</strong><br>
+Yes. Choose “Calendar File” from the “+” menu in a trip or the “…” menu in the trip list to pick events from a calendar file (.ics) exported by another app. “Export to Calendar” in a trip’s “…” menu saves the trip’s plans as an .ics file. Each is a one-time copy; nothing is kept in sync. Depending on the app that made the file, you may need to correct times or places.<br>
+Files can be up to 5 MB and 2,000 events. To create a new trip from a file, the events you pick must fall within 60 days. When you add to an existing trip, you can extend the trip to cover events outside its dates (unless that makes it too long) or add them without a date. For a repeating event, only the first occurrence is added. Plans with neither a date nor a time are not exported.</p>
+
+<p><strong>Can I paste any transit directions?</strong><br>
+“Paste Transit Route” reads Japanese text copied from Japanese transit apps and websites. Directions in English cannot be read.</p>
+
 <p><strong>Can I sync with my other devices?</strong><br>
-Trips, plans, attachments and packing lists sync automatically between devices signed in to the same Apple Account with iCloud. Your data is stored on each device and in your own private iCloud storage on Apple’s servers; nothing is sent to the developer. Check the status and last sync time under “iCloud 同期” in Settings.</p>
+Trips, plans, attachments and packing lists sync automatically between devices signed in to the same Apple Account with iCloud. Your data is stored on each device and in your own private iCloud storage on Apple’s servers; nothing is sent to the developer. Check the status and last sync time under “iCloud Sync” in Settings.</p>
 
 <p><strong>Can I restore a deleted trip?</strong><br>
-Deletions sync to your other devices, so they cannot be undone. Export a backup with “バックアップを書き出す” in Settings, and restore it with “バックアップから読み込む”.</p>
+Deletions sync to your other devices, so they cannot be undone. Export a backup with “Export Backup” in Settings, and restore it with “Import from Backup”.</p>
 
 <p><strong>Can the app notify me before departures and check-ins?</strong><br>
-Yes (from version 1.7). In Settings, open “予定の前のお知らせ” (notifications before plans) and turn on “お知らせを出す（この端末）”. It is off by default. The initial timing is 2 hours before flights, 30 minutes before trains, buses and ships, and 60 minutes before hotel check-in and check-out and rental car pickup and return. Cars and other transport, and other plans such as sightseeing, are off at first. You can choose the timing for each type on the same screen. “前日の夜のまとめ” sends a summary of the next day’s plans that have a time (up to 3 are listed) at 8 p.m. the evening before; you can change the time or turn it off. To stop notifications for one trip, choose “この旅行のお知らせを止める” from the trip’s “…” menu.</p>
+Yes (from version 1.7). In Settings, open “Plan Reminders” and turn on “Reminders on This Device”. It is off by default. The initial timing is 2 hours before flights, 30 minutes before trains, buses and ships, and 60 minutes before hotel check-in and check-out and rental car pickup and return. Cars and other transport, and other plans such as sightseeing, are off at first. You can choose the timing for each type on the same screen. “Evening-before summary” sends a summary of the next day’s plans that have a time (up to 3 are listed) at 8 p.m. the evening before; you can change the time or turn it off. To stop notifications for one trip, choose “Turn Off Reminders for This Trip” from the trip’s “…” menu.</p>
 
 <p><strong>Notifications do not appear or make no sound</strong><br>
-Please check the following. Tapping “お知らせを試す” under “予定の前のお知らせ” in Settings shows a sample notification after 5 seconds, if notifications are allowed.</p>
+Please check the following. Tapping “Send a Test Reminder” under “Plan Reminders” in Settings shows a sample notification after 5 seconds, if notifications are allowed.</p>
 <ul>
   <li>The plan has a time. There are no notifications for plans without a time, all-day plans, notes, undated candidates or the sample trip. If you add a plan after (or just before) a notification time, that notification is not sent.</li>
   <li>Notifications are not turned off for that type of plan or that trip.</li>
-  <li>Notifications and sounds for TabiShiori are allowed in the iOS Settings app, and your iPhone is not in Silent mode or a Focus.</li>
+  <li>Notifications and sounds for Tabishiori are allowed in the iOS Settings app, and your iPhone is not in Silent mode or a Focus.</li>
   <li>If you use an Apple Watch, notifications may arrive on the watch instead of the iPhone.</li>
-  <li>If you changed a plan on another device, open TabiShiori once on the device that should notify you. Notifications are turned on or off per device; this setting is not synced.</li>
+  <li>If you changed a plan on another device, open Tabishiori once on the device that should notify you. Notifications are turned on or off per device; this setting is not synced.</li>
 </ul>
 
 <p><strong>Weather is not shown</strong><br>
 Weather is shown for days within the next 10 days (including today) whose place is known. Weather already fetched is shown offline for up to 24 hours. It is not shown until the Apple Weather attribution (logo) has loaded.</p>
 
-<p><strong>I was asked for location access after tapping “所要時間を見る”</strong><br>
+<p><strong>I was asked for location access after tapping “Get Travel Time”</strong><br>
 Your location (while using the app) is used to calculate driving time from where you are to a car plan’s destination. Once allowed, it is calculated automatically while that plan is shown on the Today screen. Everything else works without it, and you can change it later in the iOS Settings app.</p>
 
 <p><strong>An address or map location is not filled in</strong><br>
 The app looks up the location from the place name, but does not fill it in when the name alone does not identify one place (for example, several places share the name). It may also be left out when the place found is very far from the trip’s destination. Entering the address helps.</p>
 
 <p><strong>Can I change the app icon?</strong><br>
-Yes. Choose Standard, Night Sky, Sakura or Sea under “アプリのアイコン” in Settings. iOS shows a confirmation when it changes.</p>
+Yes. Choose Standard, Night Sky, Sakura or Sea under “App Icon” in Settings. iOS shows a confirmation when it changes.</p>
 
 <p><strong>Is it free?</strong><br>
 You can create up to 2 trips for free (past trips included), with every feature. A one-time purchase removes the limit. Trips you have already created can always be viewed, edited and exported without purchasing (trips beyond 2 that arrive by sync or backup are kept).</p>
