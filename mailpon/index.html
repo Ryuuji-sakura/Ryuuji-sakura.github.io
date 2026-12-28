@@ -3,38 +3,125 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>スパムポン！ サポート / SpamPon! Support</title>
+<title>スパムポン！ — 迷惑メールを自動で片付ける Mac アプリ（紹介とサポート） / SpamPon! Support</title>
+<meta name="description" content="スパムポン！は、教えたメールから学習して、届いた迷惑メールを自動で迷惑メールフォルダへ移す Mac のアプリです。サーバー側で移すので iPhone の受信箱もきれいに。判定は Mac の中だけ。使い方・よくある質問・お問い合わせ先もこのページにあります。">
+<meta property="og:title" content="スパムポン！ — 迷惑メールを自動で片付ける Mac アプリ">
+<meta property="og:description" content="教えたメールから学習して、届いた迷惑メールを自動で迷惑メールフォルダへ。サーバー側で移すので iPhone の受信箱もきれいに。判定は Mac の中だけ。">
+<meta property="og:image" content="https://ryuuji-sakura.github.io/mailpon/img/01_auto_og.jpg">
+<meta property="og:type" content="website">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; padding: 2rem 1.25rem 4rem; max-width: 40rem; margin-inline: auto;
-         font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
-  h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid rgba(128,128,128,.35); }
-  h3 { font-size: 1rem; margin: 1.4rem 0 .25rem; }
-  p, li { margin: .4rem 0; }
-  nav { font-size: .9rem; margin-bottom: 1.5rem; }
-  .contact { padding: 1rem 1.2rem; border: 1px solid rgba(128,128,128,.35); border-radius: .75rem; margin: 1rem 0; }
-  footer { margin-top: 3rem; font-size: .85rem; opacity: .7; }
+  :root { color-scheme: light dark;
+          --bg: #fffaf0; --card: #ffffff; --text: #1c2b44; --muted: #55657f; --head: #0b2f58; --gold: #b56f00;
+          --line: rgba(11,47,88,.16); --btn: #0b2f58; --btn-text: #ffffff; --shadow: rgba(11,47,88,.16); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0c1727; --card: #14243a; --text: #e6edf7; --muted: #a8b6ca; --head: #f2f6fb; --gold: #f0b040;
+            --line: rgba(255,255,255,.16); --btn: #f0b040; --btn-text: #0c1727; --shadow: rgba(0,0,0,.4); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 1.25rem 4rem; background: var(--bg); color: var(--text);
+         font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main, header, footer { max-width: 60rem; margin-inline: auto; }
+  .text { max-width: 44rem; margin-inline: auto; }
+  a { color: inherit; text-underline-offset: .15em; overflow-wrap: anywhere; }
+  img { max-width: 100%; height: auto; display: block; border-radius: 1rem; box-shadow: 0 .6rem 2rem var(--shadow); }
+  nav { font-size: .9rem; padding: 1rem 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; justify-content: center; }
+  .hero { text-align: center; padding: 1.5rem 0 2rem; }
+  .hero .icon { width: 6rem; height: 6rem; margin: 0 auto .5rem; border-radius: 0; box-shadow: none; }
+  .hero .name { font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--muted); }
+  h1 { font-size: clamp(1.6rem, 6vw, 3.2rem); line-height: 1.25; margin: .4rem 0 .8rem; color: var(--head); font-weight: 800;
+       letter-spacing: -.02em; }
+  h1 b, h2 b { color: var(--gold); }
+  h1 span, h2 span { display: inline-block; }
+  .lead { max-width: 40rem; margin: 0 auto 1.4rem; }
+  .btn { display: inline-block; background: var(--btn); color: var(--btn-text); font-weight: 700; text-decoration: none;
+         padding: .8rem 1.8rem; border-radius: 999px; }
+  .small { font-size: .85rem; color: var(--muted); margin: .7rem 0 2rem; }
+  h2 { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.35; margin: 4rem 0 1rem; color: var(--head); font-weight: 800;
+       text-align: center; }
+  h3 { font-size: 1.1rem; margin: 2rem 0 .4rem; color: var(--head); }
+  p, li { margin: .5rem 0; }
+  .feature { display: grid; gap: 1rem 2rem; grid-template-columns: 1fr; align-items: center; margin: 3.5rem 0; }
+  .feature h2 { text-align: left; margin: 0 0 .6rem; }
+  @media (min-width: 52rem) {
+    .feature { grid-template-columns: 3fr 2fr; }
+    .feature.flip { grid-template-columns: 2fr 3fr; }
+    .feature.flip > img { order: 2; }
+  }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin: 1.5rem 0; padding: 0; list-style: none; }
+  .cards li { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.2rem; margin: 0; }
+  .cards strong { display: block; color: var(--head); font-size: 1.05rem; margin-bottom: .2rem; }
+  .cards strong::before { content: "✓"; color: var(--gold); margin-right: .4rem; }
+  .gallery { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); margin: 1.5rem 0; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { font-size: .9rem; color: var(--muted); margin-top: .7rem; }
+  .gallery figcaption strong { color: var(--head); font-size: 1rem; }
+  .contact { background: var(--card); padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 1rem; margin: 1rem 0; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; padding: .8rem 0; color: var(--head); }
+  details p { margin: 0 0 1rem; }
+  code { font-size: .92em; }
+  #en { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  #en h2 { text-align: left; margin-top: 0; }
+  footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
-<h1>スパムポン！ サポート</h1>
-<p>（1.1 で「メールポン！」から名前が変わりました）</p>
-<nav><a href="#en">English</a> · <a href="privacy.html">プライバシーポリシー</a> · <a href="../">Apps</a></nav>
+<nav><a href="#features">できること</a> <a href="#start">使い始め方</a> <a href="#faq">よくある質問</a> <a href="#contact">お問い合わせ</a> <a href="#en">English</a> <a href="privacy.html">プライバシーポリシー</a> <a href="../">Apps</a></nav>
 
-<div class="contact">
-  <strong>お問い合わせ・不具合の報告</strong><br>
-  GitHub の Issues にお書きください（GitHub アカウントが必要です）。<br>
-  <a href="https://github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues/new">github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues</a><br>
-  書いていただきたいこと: お使いの macOS のバージョン、メールのサービス（Gmail・iCloud・プロバイダなど）、何をしたときに何が起きたか。<br>
-  <strong>公開の場所なので、メールアドレス・パスワード・メールの内容は書かないでください。</strong>
-</div>
+<header class="hero">
+  <img class="icon" src="img/icon.png" width="256" height="256" alt="スパムポン！のアイコン（封筒と盾）">
+  <p class="name">スパムポン！ <span style="font-weight:400">（旧名 メールポン！）</span></p>
+  <h1><span>届いた迷惑メールを、</span><span><b>自動で片付け</b></span></h1>
+  <p class="lead">スパムポン！は、あなたが「迷惑」「普通」と教えたメールから学習して、届いた迷惑メールを自動で迷惑メールフォルダへ移す Mac のアプリです。メールサーバーの側で移すので、iPhone など他の端末の受信箱もきれいになります。メールを削除することはありません。</p>
+  <a class="btn" href="https://apps.apple.com/jp/app/id6823430933">Mac App Store で見る</a>
+  <p class="small">macOS 15 以降 ・ 30 日間の無料試用 ・ 続けるなら買い切り（月額なし）<br>お使いの方へ: <a href="#faq">よくある質問</a> ・ <a href="#contact">お問い合わせ</a></p>
+  <img src="img/01_auto.jpg" width="1600" height="778" alt="スパムポン！の判定ログ。届いたメールが「正常」「迷惑」「要確認」に分けられている">
+</header>
 
-<h3>スパムポン！とは</h3>
-<p>あなたが「迷惑」「普通」と教えたメールから学習して、届いたメールを自動で迷惑メールフォルダへ振り分ける Mac のアプリです。メニューバーに常駐し、メールサーバー（IMAP）を数分ごとに確認し、サーバーが対応していれば新しいメールが届いたときにも、通常はすぐに判定します。サーバー側で振り分けるので、iPhone など他の端末の受信箱もきれいになります。Mac のメールの機能拡張としても動きます。</p>
+<main>
+<section id="features">
+  <div class="feature">
+    <img src="img/02_sent.jpg" width="1600" height="778" alt="設定の「メールを送った相手からのメールは迷惑メールにしない」と、ログの「送ったことのある相手」の行" loading="lazy">
+    <div>
+      <h2><span>メールを送った相手は、</span><span><b>迷惑にしない</b></span></h2>
+      <p>メールを送ったことのある相手を Mac の中に覚えておき、その相手から届いたメールが、メールサーバーの差出人の確認に合格していれば迷惑メールにしません（「常に迷惑」のルールと、迷惑として学習したメールが優先です）。連絡先に登録した相手を守る設定もあります（最初はオフ）。<a href="#faq-sent">くわしい条件</a></p>
+    </div>
+  </div>
+  <div class="feature flip">
+    <img src="img/03_brand.jpg" width="1600" height="778" alt="設定の「有名な会社をよそおったメール（なりすましの疑い）」と、ログの「要確認」の行" loading="lazy">
+    <div>
+      <h2><span>なりすましの疑いは、</span><span><b>要確認フォルダへ</b></span></h2>
+      <p>差出人の名前に有名な会社の名前があるのに、その会社のものではないドメインから届いたメールを、なりすましの疑いとして、最初の設定では「要確認」フォルダへ分けます（迷惑メールフォルダへ移す・何もしない、に変えられます）。内蔵の一覧にある会社の名前だけを見る簡単な確認で、すべての詐欺メールを見分けるものではありません。<a href="#faq-brand">くわしい条件</a></p>
+    </div>
+  </div>
+  <div class="feature">
+    <img src="img/04_learn.jpg" width="1600" height="778" alt="設定の「メールアプリでの迷惑メール操作から学習する」と、学習したメールの数" loading="lazy">
+    <div>
+      <h2><span>迷惑メールボタンで、</span><span><b>教えるだけ</b></span></h2>
+      <p>Mac のメールなどで迷惑メールボタンを押してサーバーの迷惑メールフォルダへ移すと迷惑として、迷惑メールフォルダから受信箱へ戻すと普通のメールとして、次の確認のときに学習します（すでに正しく判定できているメールは学習し直しません）。教えるほど、あなたに届くメールに合わせて賢くなります。<a href="#faq-junk">対象のメールと設定のしかた</a></p>
+    </div>
+  </div>
+</section>
 
-<h3>使い始め方</h3>
-<ol>
+<section>
+  <h2><span>安心して</span><span>使える理由</span></h2>
+  <ul class="cards">
+    <li><strong>削除しません</strong>迷惑メールは、サーバーの迷惑メールフォルダへ移すだけです。まちがっていたら受信箱へ戻せます。</li>
+    <li><strong>外に送りません</strong>判定と学習は Mac の中だけ。メールのために通信するのは、あなたが登録したメールサーバーだけです。</li>
+    <li><strong>登録なし・広告なし</strong>会員登録は要りません。メールのパスワードは、macOS のキーチェーンに保存します。</li>
+    <li><strong>月額なし</strong>30 日間の無料試用のあとは買い切りです。自動で料金がかかることはありません。</li>
+  </ul>
+  <div class="gallery">
+    <figure><img src="img/05_private.jpg" width="1600" height="778" alt="統計の画面。学習したメールの数と、判定の集計" loading="lazy"><figcaption><strong>判定は、Mac の中だけ</strong><br>メールの内容を、開発者にも第三者にも送りません。</figcaption></figure>
+    <figure><img src="img/06_accounts.jpg" width="1600" height="778" alt="アカウントの画面。仕事用と個人用の 2 つを登録している" loading="lazy"><figcaption><strong>Gmail・iCloud・プロバイダのメールに</strong><br>IMAP のアカウントを登録するだけです。</figcaption></figure>
+    <figure><img src="img/07_past.jpg" width="1600" height="778" alt="過去のメールを判定する画面" loading="lazy"><figcaption><strong>たまった迷惑メールも、まとめて片付け</strong><br>過去のメールを調べて、候補フォルダへまとめます（削除はしません）。</figcaption></figure>
+  </div>
+</section>
+
+<section id="start" class="text">
+  <h2>使い始め方</h2>
+  <p>スパムポン！はメニューバーに常駐し、メールサーバー（IMAP）を数分ごとに確認し、サーバーが対応していれば新しいメールが届いたときにも、通常はすぐに判定します。Mac のメールの機能拡張としても動きます。</p>
+  <ol>
   <li>メニューバーのアイコン（封筒と盾） →「設定…」→「購入」で「30 日間の無料試用を開始」を押します（無料です）。</li>
   <li>「設定…」→「アカウント」で、メールアカウント（IMAP のサーバー名・ユーザー名・パスワード）を追加します。</li>
   <li>「初期学習…」を押すと、サーバーの迷惑メールフォルダと受信箱から一度に学習します（メールは動かしません）。迷惑・普通それぞれ 20 通以上学習すると、判定が始まります。</li>
@@ -42,57 +129,87 @@
   <li>（任意）Mac のメールでも振り分けたい場合は、メールの「設定」→「機能拡張」でスパムポン！をオンにします。</li>
 </ol>
 
-<h3>必要な環境</h3>
-<p>macOS 15（Sequoia）以降。IMAP に対応したメールアカウント。</p>
+  <h3>必要な環境</h3>
+  <p>macOS 15（Sequoia）以降。IMAP に対応したメールアカウント。</p>
 
-<h3>料金</h3>
-<p>App Store から無料でダウンロードできます。アプリ内で「30 日間の無料試用」を開始すると、30 日間すべての機能を使えます。試用が終わると、サーバーの確認（迷惑メールの振り分け、学習用フォルダや迷惑メールボタンからの学習）と「過去のメール…」、Mac のメールでの振り分けが止まります（学習データや設定は残ります）。続けて使うには、アプリ内で買い切り（1 回のお支払い）をご購入ください。自動で料金がかかることはありません。購入の復元は「設定」→「購入」からできます。</p>
+  <h3>料金</h3>
+  <p>App Store から無料でダウンロードできます。アプリ内で「30 日間の無料試用」を開始すると、30 日間すべての機能を使えます。試用が終わると、サーバーの確認（迷惑メールの振り分け、学習用フォルダや迷惑メールボタンからの学習）と「過去のメール…」、Mac のメールでの振り分けが止まります（学習データや設定は残ります）。続けて使うには、アプリ内で買い切り（1 回のお支払い）をご購入ください。自動で料金がかかることはありません。購入の復元は「設定」→「購入」からできます。</p>
+  <p><a class="btn" href="https://apps.apple.com/jp/app/id6823430933">Mac App Store で見る</a></p>
+</section>
 
-<h3>よくある質問</h3>
+<section id="contact" class="text">
+  <h2>お問い合わせ</h2>
+  <div class="contact">
+  <strong>お問い合わせ・不具合の報告</strong><br>
+  GitHub の Issues にお書きください（GitHub アカウントが必要です）。<br>
+  <a href="https://github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues/new">github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues</a><br>
+  書いていただきたいこと: お使いの macOS のバージョン、メールのサービス（Gmail・iCloud・プロバイダなど）、何をしたときに何が起きたか。<br>
+  <strong>公開の場所なので、メールアドレス・パスワード・メールの内容は書かないでください。</strong>
+</div>
+</section>
 
-<p><strong>Gmail・iCloud のパスワードが通らない</strong><br>
-Gmail は Google アカウントで発行する「アプリ パスワード」（2 段階認証が必要）、iCloud は Apple アカウントで発行する「App 用パスワード」を使ってください。サーバー名は Gmail が <code>imap.gmail.com</code>、iCloud が <code>imap.mail.me.com</code> です。</p>
+<section id="faq" class="text">
+  <h2>よくある質問</h2>
+<details>
+<summary>普通のメールが迷惑メールフォルダに入ってしまった</summary>
+<p>いちばん確実なのは「MailPon / 正常として学習」フォルダへ移すことです（学習して受信箱へ戻します）。受信箱へ戻すだけでも、多くの場合は次の確認のときに普通のメールとして学習します。差出人ごとに普通として扱いたいときは、「設定」→「ルール」で「常に正常」のルールを作るか、連絡先に登録して「設定」→「一般」の「連絡先に登録された相手からのメールは迷惑メールにしない」をオンにしてください（連絡先のアドレスはこの Mac の中だけで使い、送信しません）（ただし、そのメール自体を迷惑として学習済みの場合は学習が優先されるので、「正常として学習」フォルダで教え直してください）。</p>
+</details>
+<details>
+<summary>Gmail・iCloud のパスワードが通らない</summary>
+<p>Gmail は Google アカウントで発行する「アプリ パスワード」（2 段階認証が必要）、iCloud は Apple アカウントで発行する「App 用パスワード」を使ってください。サーバー名は Gmail が <code>imap.gmail.com</code>、iCloud が <code>imap.mail.me.com</code> です。</p>
+</details>
+<details id="faq-junk">
+<summary>Mac のメールの迷惑メールボタンで学習させるには</summary>
+<p>Mac のメールの「設定」→「迷惑メール」で、迷惑メールを「迷惑メール」メールボックスへ移動する設定にし、そのアカウントの迷惑メールボックスがサーバーの迷惑メールフォルダになっていることを確かめてください。スパムポン！の「設定」→「一般」の「メールアプリでの迷惑メール操作から学習する」がオン（最初からオン）なら、次の確認のときに学習します。対象は、スパムポン！がそれまでに受信箱で確認したメール（数日以上前のメールは確認の有無を問いません）です。すでに正しく判定できているメールは、学習し直しません。確実に教えたいときは、次の学習用フォルダを使ってください。</p>
+</details>
+<details>
+<summary>確実に教えたいときは</summary>
+<p>サーバーに自動で作られる「MailPon / 迷惑として学習」フォルダに迷惑メールを、「MailPon / 正常として学習」フォルダに普通のメールを入れてください。次の確認のときに学習し、それぞれ迷惑メールフォルダ・受信箱へ移します。</p>
+</details>
+<details>
+<summary>前から受信箱にある迷惑メールも片付けたい</summary>
+<p>「設定」→「アカウント」→「過去のメール…」で、受信箱の過去のメールを新しい順に調べられます。迷惑の可能性がとても高いものだけを「MailPon / 過去メールの迷惑候補」フォルダへ移します。削除はせず、自動で削除されることがある迷惑メールフォルダへも直接は移さないので、誤って判定されたメールは候補フォルダから受信箱へ戻せます。メールの移動（MOVE または UIDPLUS）に対応したサーバーで使えます。</p>
+</details>
+<details>
+<summary>メールの内容はどこかへ送られますか</summary>
+<p>送られません。判定と学習はお使いの Mac の中で行い、メールのために通信するのは、あなたが登録したメールサーバーだけです（購入状態の確認などには Apple の App Store の仕組みを使います）。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</details>
+<details>
+<summary>新しいメールがすぐに振り分けられない</summary>
+<p>「設定」→「一般」の「新着メールをすぐ確認する」がオン（最初からオン）なら、メールサーバーが対応していれば（IMAP IDLE）、通常は届いてすぐに判定します。対応していないサーバーや、接続が切れて再接続を待っているあいだは、「チェック間隔」ごとの確認になります。オンのあいだは、有効なアカウントごとにメールサーバーへの接続が 1 本増えます。</p>
+</details>
+<details>
+<summary>迷惑か普通か微妙なメールを分けておきたい</summary>
+<p>「設定」→「一般」で「迷惑か判断がつかないメールを『MailPon/要確認』フォルダへ移す」をオンにすると（最初はオフ）、受信箱に届いた新しいメールのうち、学習した内容だけで判定して、迷惑の可能性が「要確認の下限」以上・しきい値未満だったものを「MailPon / 要確認」フォルダへ移します（ルール・連絡先・学習済みのメール、学習がまだ足りないとき、「過去のメール…」、Mac のメールの機能拡張は対象外です）。受信箱から消えるので、iPhone などでも「要確認」フォルダを見るようにしてください。要確認から受信箱へ戻したメールは、まだ迷惑寄りと判定されるものなら普通として、迷惑メールフォルダへ移したメールは「メールアプリでの迷惑メール操作から学習する」がオンなら迷惑として（すでに迷惑と判定できるものを除く）学習します。確実に教えたいときは、学習用フォルダを使ってください。</p>
+</details>
+<details>
+<summary>ルールで振り分けたメールも学習してほしい</summary>
+<p>「設定」→「一般」の「ルールや連絡先で振り分けたメールから自動で学習する」がオン（最初からオン）なら、受信箱に届いた新しいメールのうち、「常に正常」のルールや連絡先で普通と判定したメールを普通として、「常に迷惑」のルールで迷惑と判定したメールを迷惑として学習します。学習するのは、ルールや連絡先がなければ判定を誤ったり迷ったりしたメールだけです（Mac のメールの機能拡張での判定は対象外です）。差出人をよそおったメールを学ばないよう、普通としての学習は、メールサーバーが差出人の確認（DMARC・DKIM・SPF）に合格と記録したメールに限ります。1 日に普通・迷惑それぞれ 50 通、同じ差出人からは 3 通までです。</p>
+</details>
+<details>
+<summary>ログに出たメールを、その場で教えたい</summary>
+<p>「設定」→「ログ」で行を右クリックし、「迷惑として学習」「正常として学習」を選ぶと、サーバーでそのメールを探し、見つかれば学習用フォルダへ移して、すぐに確認して学習します（見つからないときや、接続できないときは知らせます）。同じメニューから、その差出人やドメインを「常に正常」「常に迷惑」にするルールも作れます。ログの上の欄で差出人・件名を検索し、判定で絞り込めます（以前の版のログの行や、Mac のメールの機能拡張で判定した行からは学習できません）。</p>
+</details>
+<details id="faq-brand">
+<summary>有名な会社をよそおったメール（なりすまし）は</summary>
+<p>差出人の名前に Amazon・楽天・三井住友カード・Apple・国税庁などの名前があるのに、その会社のものではないドメインから届いたメール（迷惑メールとは判定されなかったもの）を、なりすましの疑いとして扱います。最初は「MailPon / 要確認」フォルダへ移します（「設定」→「一般」で、迷惑メールフォルダへ移す・何もしない、に変えられます）。内蔵の一覧にある会社の名前だけを見る簡単な確認で、すべての詐欺メールを見分けるものではありません。本物のメールが移ってしまったときは受信箱へ戻すと、その会社名と差出人のドメインの組は以後対象外になります。ルール・連絡先・正常として学習したメール、Mac のメールの機能拡張と「過去のメール…」は対象外です。</p>
+</details>
+<details id="faq-sent">
+<summary>自分がメールを送った相手からのメールを迷惑にしたくない</summary>
+<p>「設定」→「一般」の「メールを送った相手からのメールは迷惑メールにしない」がオン（最初からオン）なら、各アカウントの送信済みフォルダの宛先をこの Mac の中に覚え（最初は新しい送信から 300 通分。その後は新しく送ったメールから。送った日から 2 年間）、その相手から届いたメールが、メールサーバーの差出人の確認（送信元の認証）に合格していれば迷惑メールにしません。確認の結果を記録しないメールサーバーでは働きません。自動返信・メーリングリスト・大勢への一斉送信・noreply などの宛先は覚えません。差出人の確認に合格したその相手のメールを「MailPon / 迷惑として学習」フォルダへ入れると（「メールアプリでの迷惑メール操作から学習する」がオンなら、受信箱から迷惑メールフォルダへ移しても）、その相手は外れます（その後にまたメールを送ると戻ります）。「常に迷惑」のルールや、迷惑として学習したメールが優先です。送った相手でも、なりすましの疑いの確認はかかります。Mac のメールの機能拡張では使いません。</p>
+</details>
+<details>
+<summary>メニューバーのアイコンに「!」が出ている</summary>
+<p>メールサーバーへの接続に失敗したなど、確かめてほしいことがあるしるしです。アイコンを押すと、メニューに内容が出ます。盾がなく封筒だけのときは、振り分けが止まっています（有効なアカウントがない、または無料試用の開始前・試用が終わって未購入）。</p>
+</details>
+<details>
+<summary>しばらく起動していなかったら Mac のメールでの振り分けが止まった</summary>
+<p>購入済みの場合も、Mac のメールでの振り分けは、本体を起動するたびに 30 日ずつ延びる仕組みです。スパムポン！を起動すれば再開します（ログイン時に自動で起動する設定にしておくと安心です）。</p>
+</details>
+</section>
 
-<p><strong>Mac のメールの迷惑メールボタンで学習させるには</strong><br>
-Mac のメールの「設定」→「迷惑メール」で、迷惑メールを「迷惑メール」メールボックスへ移動する設定にし、そのアカウントの迷惑メールボックスがサーバーの迷惑メールフォルダになっていることを確かめてください。スパムポン！の「設定」→「一般」の「メールアプリでの迷惑メール操作から学習する」がオン（最初からオン）なら、次の確認のときに学習します。対象は、スパムポン！がそれまでに受信箱で確認したメール（数日以上前のメールは確認の有無を問いません）です。すでに正しく判定できているメールは、学習し直しません。確実に教えたいときは、次の学習用フォルダを使ってください。</p>
-
-<p><strong>確実に教えたいときは</strong><br>
-サーバーに自動で作られる「MailPon / 迷惑として学習」フォルダに迷惑メールを、「MailPon / 正常として学習」フォルダに普通のメールを入れてください。次の確認のときに学習し、それぞれ迷惑メールフォルダ・受信箱へ移します。</p>
-
-<p><strong>普通のメールが迷惑メールフォルダに入ってしまった</strong><br>
-いちばん確実なのは「MailPon / 正常として学習」フォルダへ移すことです（学習して受信箱へ戻します）。受信箱へ戻すだけでも、多くの場合は次の確認のときに普通のメールとして学習します。差出人ごとに普通として扱いたいときは、「設定」→「ルール」で「常に正常」のルールを作るか、連絡先に登録して「設定」→「一般」の「連絡先に登録された相手からのメールは迷惑メールにしない」をオンにしてください（連絡先のアドレスはこの Mac の中だけで使い、送信しません）（ただし、そのメール自体を迷惑として学習済みの場合は学習が優先されるので、「正常として学習」フォルダで教え直してください）。</p>
-
-<p><strong>前から受信箱にある迷惑メールも片付けたい</strong><br>
-「設定」→「アカウント」→「過去のメール…」で、受信箱の過去のメールを新しい順に調べられます。迷惑の可能性がとても高いものだけを「MailPon / 過去メールの迷惑候補」フォルダへ移します。削除はせず、自動で削除されることがある迷惑メールフォルダへも直接は移さないので、誤って判定されたメールは候補フォルダから受信箱へ戻せます。メールの移動（MOVE または UIDPLUS）に対応したサーバーで使えます。</p>
-
-<p><strong>メールの内容はどこかへ送られますか</strong><br>
-送られません。判定と学習はお使いの Mac の中で行い、メールのために通信するのは、あなたが登録したメールサーバーだけです（購入状態の確認などには Apple の App Store の仕組みを使います）。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
-
-<p><strong>新しいメールがすぐに振り分けられない</strong><br>
-「設定」→「一般」の「新着メールをすぐ確認する」がオン（最初からオン）なら、メールサーバーが対応していれば（IMAP IDLE）、通常は届いてすぐに判定します。対応していないサーバーや、接続が切れて再接続を待っているあいだは、「チェック間隔」ごとの確認になります。オンのあいだは、有効なアカウントごとにメールサーバーへの接続が 1 本増えます。</p>
-
-<p><strong>迷惑か普通か微妙なメールを分けておきたい</strong><br>
-「設定」→「一般」で「迷惑か判断がつかないメールを『MailPon/要確認』フォルダへ移す」をオンにすると（最初はオフ）、受信箱に届いた新しいメールのうち、学習した内容だけで判定して、迷惑の可能性が「要確認の下限」以上・しきい値未満だったものを「MailPon / 要確認」フォルダへ移します（ルール・連絡先・学習済みのメール、学習がまだ足りないとき、「過去のメール…」、Mac のメールの機能拡張は対象外です）。受信箱から消えるので、iPhone などでも「要確認」フォルダを見るようにしてください。要確認から受信箱へ戻したメールは、まだ迷惑寄りと判定されるものなら普通として、迷惑メールフォルダへ移したメールは「メールアプリでの迷惑メール操作から学習する」がオンなら迷惑として（すでに迷惑と判定できるものを除く）学習します。確実に教えたいときは、学習用フォルダを使ってください。</p>
-
-<p><strong>ルールで振り分けたメールも学習してほしい</strong><br>
-「設定」→「一般」の「ルールや連絡先で振り分けたメールから自動で学習する」がオン（最初からオン）なら、受信箱に届いた新しいメールのうち、「常に正常」のルールや連絡先で普通と判定したメールを普通として、「常に迷惑」のルールで迷惑と判定したメールを迷惑として学習します。学習するのは、ルールや連絡先がなければ判定を誤ったり迷ったりしたメールだけです（Mac のメールの機能拡張での判定は対象外です）。差出人をよそおったメールを学ばないよう、普通としての学習は、メールサーバーが差出人の確認（DMARC・DKIM・SPF）に合格と記録したメールに限ります。1 日に普通・迷惑それぞれ 50 通、同じ差出人からは 3 通までです。</p>
-
-<p><strong>ログに出たメールを、その場で教えたい</strong><br>
-「設定」→「ログ」で行を右クリックし、「迷惑として学習」「正常として学習」を選ぶと、サーバーでそのメールを探し、見つかれば学習用フォルダへ移して、すぐに確認して学習します（見つからないときや、接続できないときは知らせます）。同じメニューから、その差出人やドメインを「常に正常」「常に迷惑」にするルールも作れます。ログの上の欄で差出人・件名を検索し、判定で絞り込めます（以前の版のログの行や、Mac のメールの機能拡張で判定した行からは学習できません）。</p>
-
-<p><strong>有名な会社をよそおったメール（なりすまし）は</strong><br>
-差出人の名前に Amazon・楽天・三井住友カード・Apple・国税庁などの名前があるのに、その会社のものではないドメインから届いたメール（迷惑メールとは判定されなかったもの）を、なりすましの疑いとして扱います。最初は「MailPon / 要確認」フォルダへ移します（「設定」→「一般」で、迷惑メールフォルダへ移す・何もしない、に変えられます）。内蔵の一覧にある会社の名前だけを見る簡単な確認で、すべての詐欺メールを見分けるものではありません。本物のメールが移ってしまったときは受信箱へ戻すと、その会社名と差出人のドメインの組は以後対象外になります。ルール・連絡先・正常として学習したメール、Mac のメールの機能拡張と「過去のメール…」は対象外です。</p>
-
-<p><strong>自分がメールを送った相手からのメールを迷惑にしたくない</strong><br>
-「設定」→「一般」の「メールを送った相手からのメールは迷惑メールにしない」がオン（最初からオン）なら、各アカウントの送信済みフォルダの宛先をこの Mac の中に覚え（最初は新しい送信から 300 通分。その後は新しく送ったメールから。送った日から 2 年間）、その相手から届いたメールが、メールサーバーの差出人の確認（送信元の認証）に合格していれば迷惑メールにしません。確認の結果を記録しないメールサーバーでは働きません。自動返信・メーリングリスト・大勢への一斉送信・noreply などの宛先は覚えません。差出人の確認に合格したその相手のメールを「MailPon / 迷惑として学習」フォルダへ入れると（「メールアプリでの迷惑メール操作から学習する」がオンなら、受信箱から迷惑メールフォルダへ移しても）、その相手は外れます（その後にまたメールを送ると戻ります）。「常に迷惑」のルールや、迷惑として学習したメールが優先です。送った相手でも、なりすましの疑いの確認はかかります。Mac のメールの機能拡張では使いません。</p>
-
-<p><strong>メニューバーのアイコンに「!」が出ている</strong><br>
-メールサーバーへの接続に失敗したなど、確かめてほしいことがあるしるしです。アイコンを押すと、メニューに内容が出ます。盾がなく封筒だけのときは、振り分けが止まっています（有効なアカウントがない、または無料試用の開始前・試用が終わって未購入）。</p>
-
-<p><strong>しばらく起動していなかったら Mac のメールでの振り分けが止まった</strong><br>
-購入済みの場合も、Mac のメールでの振り分けは、本体を起動するたびに 30 日ずつ延びる仕組みです。スパムポン！を起動すれば再開します（ログイン時に自動で起動する設定にしておくと安心です）。</p>
-
-<h2 id="en">SpamPon! Support</h2>
+<section id="en" class="text" lang="en">
+<h2>SpamPon! Support</h2>
 <p>(Renamed from “MailPon!” in version 1.1.)</p>
 
 <div class="contact">
@@ -108,18 +225,18 @@ Mac のメールの「設定」→「迷惑メール」で、迷惑メールを�
   <li>Menu bar icon (envelope and shield) → Settings… → Purchase: press “Start 30-day free trial” (free).</li>
   <li>Settings… → Accounts: add your mail account (IMAP server, user name, password).</li>
   <li>Press “Initial training…” to learn from the server’s junk folder and inbox at once (no messages are moved). Classification starts after at least 20 spam and 20 good messages have been learned.</li>
-  <li>Then just use your mail as usual. When a message the app has already seen in the inbox is moved to the server’s junk folder (for example with Apple Mail’s Junk button), it is learned as spam at the next check; moving it back from the junk folder to the inbox teaches it as good (the app must be running). For certain corrections, use the “MailPon / 迷惑として学習” (spam) and “MailPon / 正常として学習” (good) folders.</li>
+  <li>Then just use your mail as usual. When a message the app has already seen in the inbox is moved to the server’s junk folder (for example with Apple Mail’s Junk button), it is learned as spam at the next check; moving it back from the junk folder to the inbox teaches it as good (the app must be running). For certain corrections, use the “MailPon / <span lang="ja">迷惑として学習</span>” (spam) and “MailPon / <span lang="ja">正常として学習</span>” (good) folders.</li>
   <li>(Optional) To filter in Apple Mail too, turn SpamPon! on in Mail → Settings → Extensions.</li>
 </ol>
 
 <h3>More features</h3>
 <ul>
-  <li><strong>Instant check</strong>: with Settings → General → “新着メールをすぐ確認する” on (default), new mail is usually classified as soon as it arrives on servers that support IMAP IDLE (otherwise, and while reconnecting, at the regular check interval). This uses one extra connection per enabled account.</li>
-  <li><strong>Unsure folder</strong>: turn on “迷惑か判断がつかないメールを『MailPon/要確認』フォルダへ移す” (off by default) to move new inbox messages that the learned data alone rates between the lower bound and the threshold to “MailPon / 要確認” (not rules, contacts, already-trained messages, “Past mail…” or the Mail extension). They leave the inbox, so check that folder on your iPhone too. A message moved back to the inbox is learned as good if it still leans toward spam; one moved to the junk folder is learned as spam if “メールアプリでの迷惑メール操作から学習する” is on (unless it is already rated as spam). Use the training folders for certain corrections.</li>
-  <li><strong>Auto-training</strong>: with “ルールや連絡先で振り分けたメールから自動で学習する” on (default), new inbox messages decided by your rules or contacts are learned when the learned data alone would have got them wrong or been unsure (not in the Mail extension). Learning as good is limited to mail that your mail server recorded as passing sender authentication (DMARC, DKIM or SPF). Up to 50 messages per direction and 3 per sender a day.</li>
-  <li><strong>Train from the Log</strong>: right-click a row in Settings → Log and choose “迷惑として学習” (learn as spam) or “正常として学習” (learn as good). The app looks for that message on the server and, if found, moves it to the training folder and checks right away to learn it (it tells you if the message can’t be found or the server can’t be reached). The same menu creates “always good / always spam” rules for the sender or domain. Search the Log by sender or subject and filter by verdict (rows from earlier versions or from the Mail extension can’t be trained).</li>
-  <li><strong>Suspected impersonation</strong>: mail whose sender name contains a well-known company (Amazon, Rakuten, Apple, the National Tax Agency and others in a built-in list) but comes from a domain that isn’t that company’s (and was not already rated as spam) is moved to “MailPon / 要確認” by default (Settings → General can move it to junk or do nothing). It is a simple name check, not a complete fraud filter. Move a genuine message back to the inbox and that company–domain pair is excluded from then on. Not applied to rules, contacts, mail trained as good, “Past mail…” or the Mail extension.</li>
-  <li><strong>People you have emailed</strong>: with “メールを送った相手からのメールは迷惑メールにしない” on (default), the recipients in each account’s Sent folder are remembered on this Mac for 2 years (at first from your newest 300 sent messages, then from what you send), and mail from them is not marked as spam when your mail server records that it passed sender authentication (servers that don’t record this get the normal check). Auto-replies, mailing lists, mass mailings and noreply addresses are skipped. Put their mail that passed sender authentication in “MailPon / 迷惑として学習” (or, with junk-button learning on, move it from the inbox to junk) to remove them until you write to them again. “Always spam” rules and mail trained as spam take priority, the impersonation check still applies, and the Mail extension does not use this.</li>
+  <li><strong>Instant check</strong>: with Settings → General → “<span lang="ja">新着メールをすぐ確認する</span>” on (default), new mail is usually classified as soon as it arrives on servers that support IMAP IDLE (otherwise, and while reconnecting, at the regular check interval). This uses one extra connection per enabled account.</li>
+  <li><strong>Unsure folder</strong>: turn on “<span lang="ja">迷惑か判断がつかないメールを『</span>MailPon/<span lang="ja">要確認』フォルダへ移す</span>” (off by default) to move new inbox messages that the learned data alone rates between the lower bound and the threshold to “MailPon / <span lang="ja">要確認</span>” (not rules, contacts, already-trained messages, “Past mail…” or the Mail extension). They leave the inbox, so check that folder on your iPhone too. A message moved back to the inbox is learned as good if it still leans toward spam; one moved to the junk folder is learned as spam if “<span lang="ja">メールアプリでの迷惑メール操作から学習する</span>” is on (unless it is already rated as spam). Use the training folders for certain corrections.</li>
+  <li><strong>Auto-training</strong>: with “<span lang="ja">ルールや連絡先で振り分けたメールから自動で学習する</span>” on (default), new inbox messages decided by your rules or contacts are learned when the learned data alone would have got them wrong or been unsure (not in the Mail extension). Learning as good is limited to mail that your mail server recorded as passing sender authentication (DMARC, DKIM or SPF). Up to 50 messages per direction and 3 per sender a day.</li>
+  <li><strong>Train from the Log</strong>: right-click a row in Settings → Log and choose “<span lang="ja">迷惑として学習</span>” (learn as spam) or “<span lang="ja">正常として学習</span>” (learn as good). The app looks for that message on the server and, if found, moves it to the training folder and checks right away to learn it (it tells you if the message can’t be found or the server can’t be reached). The same menu creates “always good / always spam” rules for the sender or domain. Search the Log by sender or subject and filter by verdict (rows from earlier versions or from the Mail extension can’t be trained).</li>
+  <li><strong>Suspected impersonation</strong>: mail whose sender name contains a well-known company (Amazon, Rakuten, Apple, the National Tax Agency and others in a built-in list) but comes from a domain that isn’t that company’s (and was not already rated as spam) is moved to “MailPon / <span lang="ja">要確認</span>” by default (Settings → General can move it to junk or do nothing). It is a simple name check, not a complete fraud filter. Move a genuine message back to the inbox and that company–domain pair is excluded from then on. Not applied to rules, contacts, mail trained as good, “Past mail…” or the Mail extension.</li>
+  <li><strong>People you have emailed</strong>: with “<span lang="ja">メールを送った相手からのメールは迷惑メールにしない</span>” on (default), the recipients in each account’s Sent folder are remembered on this Mac for 2 years (at first from your newest 300 sent messages, then from what you send), and mail from them is not marked as spam when your mail server records that it passed sender authentication (servers that don’t record this get the normal check). Auto-replies, mailing lists, mass mailings and noreply addresses are skipped. Put their mail that passed sender authentication in “MailPon / <span lang="ja">迷惑として学習</span>” (or, with junk-button learning on, move it from the inbox to junk) to remove them until you write to them again. “Always spam” rules and mail trained as spam take priority, the impersonation check still applies, and the Mail extension does not use this.</li>
   <li><strong>Menu bar icon</strong>: “!” means something needs your attention (see the menu). An envelope without the shield means filtering is stopped (no enabled account, or before the free trial or after it ends without a purchase).</li>
 </ul>
 
@@ -131,7 +248,18 @@ Mac のメールの「設定」→「迷惑メール」で、迷惑メールを�
 
 <h3>Privacy</h3>
 <p>Your mail is never sent anywhere. Classification happens on your Mac; for mail, the app talks only to the mail servers you register (purchase status is checked through Apple’s App Store). See the <a href="privacy.html#en">Privacy Policy</a>.</p>
+</section>
+</main>
 
 <footer>© 2026 半歩舎</footer>
+<script>
+  // 「くわしい条件」などで飛んだ先の質問を、開いた状態にする
+  function openTarget() {
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (el && el.tagName === "DETAILS") { el.open = true; }
+  }
+  addEventListener("hashchange", openTarget);
+  openTarget();
+</script>
 </body>
 </html>
