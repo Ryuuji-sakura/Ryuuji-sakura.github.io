@@ -3,250 +3,634 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ひらめき サポート / Hirameki Support</title>
+<title>ひらめき — 話して預けるメモアプリ（紹介とサポート） / Hirameki: Voice to Text Notes &amp; Lists</title>
+<meta name="description" content="ひらめきは、思いついたことを猫・犬・フクロウの相棒に話して預ける iPhone のメモアプリです。話した言葉を文字にして、自動で分類。買い物リストやカレンダーへの追加、写真の文字での検索も。30件まで無料、会員登録なし。使い方・よくある質問・お問い合わせ先もこのページにあります。">
+<meta property="og:title" content="ひらめき — 話して預けるメモアプリ">
+<meta property="og:description" content="思いついたことを、猫・犬・フクロウの相棒に話して預ける。話した言葉を文字にして、自動で分類。30件まで無料、会員登録なし。">
+<meta property="og:image" content="https://ryuuji-sakura.github.io/hirameki/img/og.jpg">
+<meta property="og:url" content="https://ryuuji-sakura.github.io/hirameki/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; padding: 2rem 1.25rem 4rem; max-width: 40rem; margin-inline: auto;
-         font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
-  h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid rgba(128,128,128,.35); }
-  h3 { font-size: 1rem; margin: 1.4rem 0 .25rem; }
-  p, li { margin: .4rem 0; }
-  nav { font-size: .9rem; margin-bottom: 1.5rem; }
-  .contact { padding: 1rem 1.2rem; border: 1px solid rgba(128,128,128,.35); border-radius: .75rem; margin: 1rem 0; }
-  footer { margin-top: 3rem; font-size: .85rem; opacity: .7; }
+  :root { color-scheme: light dark;
+          --bg: #f7f5ed; --card: #ffffff; --text: #26332f; --muted: #586863; --head: #1c3a35; --accent: #2f6f66;
+          --line: rgba(28,58,53,.17); --btn: #2f6f66; --btn-text: #ffffff; --shadow: rgba(28,58,53,.16); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #101b19; --card: #182825; --text: #e4eeea; --muted: #a6b8b2; --head: #f1f7f4; --accent: #8fd0c4;
+            --line: rgba(255,255,255,.16); --btn: #8fd0c4; --btn-text: #101b19; --shadow: rgba(0,0,0,.4); }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; padding: 0 1.25rem 4rem; background: var(--bg); color: var(--text);
+         font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main, footer { max-width: 60rem; margin-inline: auto; }
+  .text, body > div[lang] { max-width: 44rem; margin-inline: auto; }
+  a { color: inherit; text-underline-offset: .15em; overflow-wrap: anywhere; }
+  img { max-width: 100%; height: auto; display: block; }
+  p, li { margin: .5rem 0; }
+
+  .top { font-size: .9rem; padding: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; justify-content: center; }
+  .langs { font-size: .9rem; text-align: center; border: 0; max-width: 44rem; margin: 0 auto; }
+  .langs summary { display: inline-block; padding: .5rem; font-weight: 400; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+  .langs nav { line-height: 2.1; }
+
+  .hero { display: grid; gap: 2rem 3rem; align-items: center; padding: 1.5rem 0 1rem; text-align: center; scroll-margin-top: 1rem; }
+  .hero .icon { width: 5rem; height: 5rem; margin: 0 auto .6rem; border-radius: 1.15rem; }
+  .hero .name { font-weight: 700; margin: 0; color: var(--muted); }
+  .hero h1, .hero h2 { font-size: clamp(1.8rem, 7.4vw, 3rem); line-height: 1.28; margin: .4rem 0 .9rem; color: var(--head); font-weight: 800; letter-spacing: -.02em; text-align: inherit; }
+  h1 b, h2 b { color: var(--accent); }
+  h1 span, h2 span { display: inline-block; }
+  .lead { max-width: 36rem; margin: 0 auto 1.4rem; }
+  .btn { display: inline-block; background: var(--btn); color: var(--btn-text); font-weight: 700; text-decoration: none; padding: .8rem 1.8rem; border-radius: 999px; }
+  .small { font-size: .85rem; color: var(--muted); margin-block: .8rem 0; }
+  .phone { width: min(17rem, 76vw); margin: 0 auto; border-radius: 2.3rem; border: .45rem solid #1d2523; box-shadow: 0 .8rem 2.4rem var(--shadow); background: #1d2523; }
+  @media (min-width: 52rem) {
+    .hero { grid-template-columns: 3fr 2fr; text-align: left; }
+    .hero .icon, .hero .lead { margin-left: 0; }
+  }
+
+  h2 { font-size: clamp(1.4rem, 4.6vw, 2rem); line-height: 1.35; margin: 4rem 0 1rem; color: var(--head); font-weight: 800; text-align: center; }
+  h3 { font-size: 1.1rem; margin: 2rem 0 .4rem; color: var(--head); }
+
+  .buddy { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.5rem, 2vw, 1.25rem); margin: 1.5rem 0; padding: 0; list-style: none; }
+  .buddy li { margin: 0; font-size: .9rem; line-height: 1.6; }
+  .buddy img { width: 100%; border-radius: 1rem; margin-bottom: .6rem; border: 1px solid var(--line); }
+  .buddy strong { display: block; color: var(--head); font-size: 1.05rem; }
+
+  .feature { display: grid; gap: 1.2rem 3rem; align-items: center; margin: 3.5rem 0; }
+  .feature h2 { text-align: left; margin: 0 0 .6rem; }
+  .shot { width: min(24rem, 100%); margin: 0 auto; }
+  .shot img { border-radius: 1.2rem; border: 1px solid var(--line); box-shadow: 0 .6rem 2rem var(--shadow); }
+  .shot img + img { margin-top: .8rem; }
+  .feature p a, .cards a { display: inline-block; }
+  @media (min-width: 52rem) {
+    .feature { grid-template-columns: 1fr 1fr; }
+    .feature:not(.flip) > .shot { order: -1; }
+  }
+
+  .cards, .videos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); margin: 1.5rem 0; padding: 0; list-style: none; }
+  .cards li { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.2rem; margin: 0; }
+  .cards strong { display: block; color: var(--head); font-size: 1.05rem; margin-bottom: .2rem; }
+  .cards.four { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); }
+  .videos li { margin: 0; }
+  .videos a { font-weight: 700; color: var(--head); }
+  .videos img { border-radius: .8rem; border: 1px solid var(--line); margin-bottom: .5rem; }
+
+  .contact { background: var(--card); padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 1rem; margin: 1rem 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .5rem 0; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  th[scope=row] { font-weight: 600; }
+  @media (max-width: 30rem) { table { font-size: .88rem; } th, td { padding: .45rem .5rem; } }
+
+  details { border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+  summary { cursor: pointer; font-weight: 700; padding: .8rem 0; color: var(--head); }
+  details p { margin: 0 0 1rem; }
+
+  #en { margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  body > div[lang] > h2 { margin-top: 5rem; padding-top: 2rem; border-top: 1px solid var(--line); text-align: left; }
+  footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
-<h1 id="ja">ひらめき サポート</h1>
+<nav class="top" aria-label="ページ内の案内"><a href="#features">できること</a> <a href="#price">料金</a> <a href="#videos">動画</a> <a href="#faq">よくある質問</a> <a href="#contact">お問い合わせ</a> <a href="#en" lang="en">English</a> <a href="privacy.html">プライバシーポリシー</a></nav>
+<details class="langs"><summary lang="en">Other languages</summary>
 <!-- nav:start --><nav><a href="#ja">日本語</a> · <a href="#en">English</a> · <a href="#ko" lang="ko">한국어</a> · <a href="#zh-Hans" lang="zh-Hans">简体中文</a> · <a href="#zh-Hant" lang="zh-Hant">繁體中文</a> · <a href="#de" lang="de">Deutsch</a> · <a href="#es" lang="es">Español</a> · <a href="#fr" lang="fr">Français</a> · <a href="#it" lang="it">Italiano</a> · <a href="#pt-BR" lang="pt-BR">Português (Brasil)</a> · <a href="#ru" lang="ru">Русский</a> · <a href="#tr" lang="tr">Türkçe</a> · <a href="#nl" lang="nl">Nederlands</a> · <a href="#da" lang="da">Dansk</a> · <a href="#th" lang="th">ไทย</a> · <a href="#vi" lang="vi">Tiếng Việt</a> · <a href="#ms" lang="ms">Bahasa Melayu</a><br><a href="privacy.html">Privacy / プライバシー</a> · <a href="../">Apps</a></nav><!-- nav:end -->
+</details>
 
+<main>
+<header class="hero" id="ja">
+  <div>
+    <img class="icon" src="img/icon.png" width="256" height="256" alt="ひらめきのアイコン（カードを抱えて笑う猫）">
+    <p class="name">ひらめき — 話して預けるメモ</p>
+    <h1><span>思いついたことを、</span><span><b>相棒に話して預ける</b></span></h1>
+    <p class="lead">ひらめきは、猫・犬・フクロウの相棒が、思いついたことを聞いて預かってくれる iPhone のメモアプリです。話した言葉は文字になり、「預ける」を押すと、自動で分類して箱にしまってくれます。</p>
+    <a class="btn" href="https://apps.apple.com/jp/app/id6826321796">App Store で見る</a>
+    <p class="small">iOS 17 以降（iPad でも使えます） ・ 30件まで無料 ・ 会員登録なし・広告なし<br>お使いの方へ: <a href="#faq">よくある質問</a> ・ <a href="#contact">お問い合わせ</a></p>
+  </div>
+  <img class="phone" src="img/listen_ja.jpg" width="660" height="1434" alt="聞き取り中の画面。「うんうん、聞いているよ。」と言う猫の下に、話した言葉「明日15時 歯医者」が文字で出て、「預ける」のボタンがある">
+</header>
+
+<section>
+  <h2><span>預けると、相棒が</span><span><b>箱にしまってくれます</b></span></h2>
+  <ol class="buddy">
+    <li><img src="img/buddy1.jpg" width="480" height="480" alt="カードを持って、こちらを見る猫の相棒" loading="lazy"><strong>聞く</strong>話した言葉を、文字にします。</li>
+    <li><img src="img/buddy2.jpg" width="480" height="480" alt="カードを持って、後ろを向く猫の相棒" loading="lazy"><strong>受け取る</strong>「預ける」で、くるっと後ろへ。</li>
+    <li><img src="img/buddy3.jpg" width="480" height="480" alt="後ろを向いて、カードを箱に入れる猫の相棒" loading="lazy"><strong>しまう</strong>箱に入れて「預かったよ！」</li>
+  </ol>
+  <p class="text">言葉を選んで間が空いても、それまでの言葉は消えません。声を出せない場所では、文字でも預けられます。</p>
+</section>
+
+<section id="features">
+  <div class="feature">
+    <div>
+      <h2><span>分類は、</span><span><b>相棒におまかせ</b></span></h2>
+      <p>「作りたいもの」「行きたい場所」「やりたいこと」などに、自動で分けて並べます。分類は手で変えたり、名前を変えたりもできます。</p>
+      <p>大事なものはピン留め、終わったものは「やった」、すぐにはやらないものは「あとで」へ。<a href="#faq-later">「あとで」とは</a></p>
+    </div>
+    <div class="shot"><img src="img/list_ja.jpg" width="840" height="1349" alt="預けたひらめきの一覧。「ひらめきの種」「やりたいこと」「確認したいこと」に分かれたカードが並んでいる" loading="lazy"></div>
+  </div>
+  <div class="feature flip">
+    <div>
+      <h2><span>「買い物に入れて」で、</span><span><b>買い物リストに</b></span></h2>
+      <p>「買い物に入れて。牛乳と卵」と話して預けると、品物ごとに分かれたチェックリストになります。買ったものは、タップで印を付けるだけ。</p>
+      <p>ホーム画面のウィジェットからも印を付けられます。買い物リストは、無料の30件に数えません。<a href="#faq-shopping">入れ方</a> ・ <a href="#faq-shopping-widget">ウィジェット</a></p>
+    </div>
+    <div class="shot"><img src="img/shopping_ja.jpg" width="840" height="993" alt="買い物リストの画面。牛乳に「買った」の印が付き、卵と食パンが残っている" loading="lazy"></div>
+  </div>
+  <div class="feature">
+    <div>
+      <h2><span>「明日15時 歯医者」を、</span><span><b>カレンダーへ</b></span></h2>
+      <p>これからの日時が入ったメモには、「カレンダーに追加」が出ます（買い物リストなどを除く）。押すと、題名と日時の入った予定の画面が開くので、確かめて保存するだけです。</p>
+      <p>アプリがカレンダーの中身を読むことはありません。<a href="#faq-calendar">くわしく</a></p>
+    </div>
+    <div class="shot"><img src="img/cal_ja.jpg" width="840" height="484" alt="「明日15時 歯医者」のカード。「カレンダーに追加 12月26日(土) 15:00」のボタンが出ている" loading="lazy"><img src="img/pinned_ja.jpg" width="840" height="455" alt="カレンダーの方を向いた猫の相棒と、カードがピンで留められたカレンダー" loading="lazy"></div>
+  </div>
+  <div class="feature flip">
+    <div>
+      <h2><span>レシートの写真も、</span><span><b>写った文字で探せる</b></span></h2>
+      <p>ひらめきには写真を4枚まで添えられます。写真の文字は端末の中で読み取るので、メモに書いていない言葉でも、写真の文字から探せます。</p>
+      <p>小さい字やかすれた字は、読み違えることがあります。<a href="#faq-photo-search">くわしく</a></p>
+    </div>
+    <div class="shot"><img src="img/photo_ja.jpg" width="840" height="974" alt="「チーズケーキ」で探した画面。「川沿いのカフェ、また行きたい」のカードに「写真の文字に一致」と出て、レシートの写真が添えられている" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <h2>こんなこともできます</h2>
+  <ul class="cards">
+    <li><strong>すぐに話し始める</strong>Siri、ロック画面のウィジェット、コントロールセンター（iOS 18 以降）から、聞き取りを始められます。<a href="#faq-siri">「Hey Siri、ひらめいた」にするには</a></li>
+    <li><strong>撮って預ける</strong>紙のお知らせなどを撮ると、文字を読み取ってメモにします。預ける前に、読み違いを直せます。<a href="#faq-snap">くわしく</a></li>
+    <li><strong>意味で探す</strong>「旅行」で「温泉に行きたい」のように、言葉が違っても探せます。最初に約93MBのデータを取り込みます。<a href="#faq-meaning">くわしく</a></li>
+    <li><strong>声で続きを足す</strong>前に預けたひらめきを長押しして、話した言葉を最後に書き足せます。<a href="#faq-voice-more">くわしく</a></li>
+    <li><strong>通知で思い出す</strong>「今夜」「明日の朝」などから選ぶと、相棒が知らせます。週に一度のふりかえりも。<a href="#faq-remind">通知</a> ・ <a href="#faq-weekly">ふりかえり</a></li>
+    <li><strong>ほかのアプリから預ける</strong>Safari や写真アプリなどの共有ボタンから、文・アドレス・写真を預けられます。<a href="#faq-share">くわしく</a></li>
+  </ul>
+
+  <h2><span>安心して</span><span>預けられる理由</span></h2>
+  <ul class="cards four">
+    <li><strong>声は端末の中で文字に</strong>「相棒に話す」の声は、端末の中だけで文字にします。録音ファイルは保存しません。</li>
+    <li><strong>開発者に届きません</strong>ひらめきは端末の中に保存します。同期を使うときも、保存先はあなた自身の iCloud です。</li>
+    <li><strong>登録も広告もなし</strong>会員登録は要りません。広告や、利用状況の分析もありません。</li>
+    <li><strong>うっかり消しても安心</strong>「完全に削除」するまでは、「最近削除したひらめき」から戻せます。文章やデータでの書き出しもできます。</li>
+  </ul>
+  <p class="small text">Siri やキーボードの音声入力で話した言葉は、Apple の仕組みで文字になります。くわしくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</section>
+
+<section id="price" class="text">
+  <h2>料金</h2>
+  <p>無料のまま使い続けられます。たくさん預けたい方、3匹とも相棒にしたい方には「ひらめきプラス」があります。</p>
+  <div class="scroll">
+  <table>
+    <tr><td></td><th scope="col">無料</th><th scope="col">ひらめきプラス</th></tr>
+    <tr><th scope="row">預けられるひらめき</th><td>30件まで</td><td>いくつでも</td></tr>
+    <tr><th scope="row">買い物リスト・写真・検索・書き出し</th><td>使える</td><td>使える</td></tr>
+    <tr><th scope="row">相棒</th><td>最初に選んだ1匹</td><td>猫・犬・フクロウの3匹</td></tr>
+    <tr><th scope="row">iPhone と iPad の同期（iCloud）</th><td>—</td><td>使える</td></tr>
+    <tr><th scope="row">端末内AIの見出し・分類・要約</th><td>言葉から簡単に分類</td><td><a href="#faq-ai">対応する端末</a>で使える</td></tr>
+    <tr><th scope="row">価格</th><td>0円</td><td>月額120円<br>年額1,200円<br>買い切り2,400円</td></tr>
+  </table>
+  </div>
+  <p class="small">価格は日本の App Store のものです。月額・年額は自動更新で、いつでも解約できます。解約しても、預けたひらめきは消えません。<a href="#faq-price">くわしく</a></p>
+  <p><a class="btn" href="https://apps.apple.com/jp/app/id6826321796">App Store で見る</a></p>
+</section>
+
+<section id="videos">
+  <h2>動画で見る使い方</h2>
+  <ul class="videos">
+    <li><a href="https://youtu.be/DelwWe2ssHo"><img src="img/video1_ja.jpg" width="640" height="360" alt="" loading="lazy">① 話して預ける・買い物・カレンダー</a></li>
+    <li><a href="https://youtu.be/qbAlKPRFAy8"><img src="img/video2_ja.jpg" width="640" height="360" alt="" loading="lazy">② たまったひらめきを片付ける</a></li>
+    <li><a href="https://youtu.be/81VoiHaRLis"><img src="img/video3_ja.jpg" width="640" height="360" alt="" loading="lazy">③ 意味で探す・写真</a></li>
+  </ul>
+  <p class="small" style="text-align:center">押すと YouTube が開きます。</p>
+</section>
+
+<section id="faq" class="text">
+  <h2>よくある質問</h2>
+  <p>「Hey Siri、ひらめいた」で相棒（猫・犬・フクロウ）が出てきて、思いついたことを聞いてくれる iPhone アプリです。話した言葉はそのまま保存され、分類されます。買い物リストにもなります。日本語・英語を含む17の言語で使えます（買い物の声の命令とカレンダーへの追加は、日本語と英語だけです）。</p>
+  <h3>話して預ける</h3>
+<details id="faq-siri">
+<summary>「Hey Siri、ひらめいた」にするには？</summary>
+<p>Apple の「ショートカット」アプリで新しいショートカットを作り、ひらめきの「相棒に話す」を追加して、ショートカット名を「ひらめいた」にします。Siri に「ひらめいた」と話すと、相棒が聞き取りを始めます。アプリの設定画面にも手順があります。</p>
+</details>
+<details id="faq-mic">
+<summary>マイクや音声認識が使えません</summary>
+<p>初めて話すときに、マイクと音声認識の許可を求めます。許可しなかったときは、iOS の「設定」→ ひらめき から変えられます。本アプリは端末の中の音声認識だけを使うため、端末や言語が対応していないときは聞き取りを止めます。その場合も、文字で入力して預けられます。</p>
+</details>
+<details>
+<summary>話している途中で、聞き取りが止まりました</summary>
+<p>言葉を選んで間が空いても、それまでの言葉は消えません。20秒ほど黙っていると聞き取りをいったん止めますが、言葉はそのまま残ります。「続きを話す」を押すと、続けて話せます。</p>
+</details>
+<details>
+<summary>「預ける」の前にアプリを閉じてしまいました</summary>
+<p>「相棒に話す」の画面の文字（話した言葉も、手で直した文字も）は、端末の中に下書きとして残ります。最後に残してから7日以内に「相棒に話す」を開くと戻ります。7日を過ぎた下書きは、次に開いたときに戻さずに消します。いらないときは「戻した言葉を消す」を押してください。</p>
+</details>
+<details id="faq-voice-more">
+<summary>ひらめきの続きを、声で足すには？</summary>
+<p>ひらめきを長押しして「声で続きを足す」を選ぶと、相棒が聞き取りを始めます。話し終えて「預ける」を押すと、話した言葉が「【追記 日時】」の見出しの下に、そのひらめきの最後に書き足されます。買い物リストでは「声で品物を足す」になり、話した品物がそのリストに加わります。「やった」にしたひらめきには出ません。</p>
+</details>
+<details id="faq-control">
+<summary>コントロールセンターやアクションボタンで話せますか？</summary>
+<p>iOS 18 以降で、コントロールセンターを長押し →「コントロールを追加」→「相棒に話す」。アクションボタンは、設定の「アクションボタン」→「コントロール」で選べます。</p>
+</details>
+  <h3>買い物リストとカレンダー</h3>
+<details id="faq-shopping">
+<summary>買い物リストに入れるには？</summary>
+<p>相棒が「聞き取り中」になってから「買い物に入れて。牛乳と卵」のように話し、「預ける」を押してください。品物ごとに分かれて買い物リストに入ります。買った品物はタップでチェックでき、「購入済みを片付ける」でまとめて消せます。</p>
+</details>
+<details id="faq-shopping-widget">
+<summary>買い物リストをウィジェットからチェックできますか？</summary>
+<p>はい。ホーム画面を長押し →「＋」→「ひらめき」で「買い物リスト」（小・中、無料）を置いてください。品物の行（丸や名前）をタップすると、アプリを開かずに「買った」の印が付きます。印は、次にアプリを開いたときに本体の買い物リストに反映され、ひらめきプラスで iCloud 同期を使っていれば iCloud にも同期されます。品物の行の外をタップすると、アプリの買い物リストが開きます。</p>
+</details>
+<details id="faq-calendar">
+<summary>カレンダーに予定を入れるには？</summary>
+<p>日時の入ったメモ（例: 明日15時 歯医者）のカードに出る「カレンダーに追加」を押すと、題名と日時の入った予定の画面が開きます。保存先のカレンダーを選んで右上の✓で保存してください。アプリがカレンダーの中身を読むことはなく、アクセス許可も求めません。日時がもう過ぎたメモ、買い物リスト、何日も前の「金曜」「来週」には出ません。</p>
+</details>
+<details>
+<summary>自動でカレンダーに入れるには？</summary>
+<p>設定の「日時のあるメモを自動でカレンダーに入れる」をオンにし、カレンダーへの追加を許可してください。新しく預けたメモに日時がひとつだけあり、それがまだ過ぎていないとき、題名と日時をいつものカレンダーに入れます（予定のメモ欄に本文は入れません）。入れた予定はカレンダーアプリで消せます。</p>
+</details>
+  <h3>整理する・見返す</h3>
+<details id="faq-ai">
+<summary>自動で整理されません</summary>
+<p>端末内AIの整理は「ひらめきプラス」の機能で、iOS 26 以降の Apple Intelligence に対応した端末で、Apple Intelligence をオンにしていると使えます。それ以外では、言葉から簡単に分類して保存します。分類は、カードの分類名をタップするといつでも変えられます。</p>
+</details>
+<details>
+<summary>終わったメモに印を付けるには？</summary>
+<p>メモの左の丸をタップするか、カードを右にずらすと「やった」の印が付き、一覧の下の「済み」にまとまります。もう一度丸をタップすると、まだに戻ります。カードを左にずらすと削除でき（「最近削除したひらめき」から戻せます）、どちらも直後に出る「元に戻す」で取り消せます。iCloud で同期している場合は、すべての端末を 1.4 以降にしてください。古い版で編集すると、「やった」の印と通知の日時が消えることがあります。</p>
+</details>
+<details id="faq-later">
+<summary>「あとで」とは？</summary>
+<p>すぐにはやらないひらめきを、一覧の下の「あとで」にしまっておけます。ひらめきを右へずらして「あとで」を押すか、長押しして「あとで」を選びます。「あとで（○件）」を押すと、中身を開いたり閉じたりできます。ピン留めしていたひらめきは、ピン留めが外れます。戻すときは、同じように右へずらすか長押しして「一覧に戻す」を選びます。「あとで」にしたものは、ウィジェットには出ません。「週に一度のふりかえり」をオンにしていれば、「今週のふりかえり」にも、「あとで」に入れたのが早いものから3件まで出て、そこからも「一覧に戻す」で戻せます。買い物リストと、「やった」にしたひらめきは、「あとで」にできません。</p>
+</details>
+<details id="faq-remind">
+<summary>メモを通知で思い出させるには？</summary>
+<p>カードのベルのボタンを押し、出てきた「今夜」「明日の朝」「週末」「来週」から選ぶか（時刻によって出ないものがあります）、「日時を選ぶ…」で日時を決めます。初めてのときに、通知の許可を求めます。通知をタップすると、そのメモが開きます。やめるときは、ベルのボタンから「通知をやめる」を選びます。「やった」にしたメモや削除したメモの通知は鳴りません（通知の日時は残るので、その日時より前に「まだ」に戻したり、削除したメモを戻したりすると、また知らせます）。</p>
+</details>
+<details id="faq-weekly">
+<summary>週に一度のふりかえりを使うには？</summary>
+<p>設定画面の「週に一度のふりかえり」で、「週に一度、まだのひらめきを知らせる」をオンにします。初めてのときに、通知の許可を求めます。そのあと、曜日と時刻を選びます（最初は日曜の19時）。その時刻に相棒が通知を出し、通知をタップすると「今週のふりかえり」が開きます。ピン留めのひらめきと、1週間以上前のまだのひらめきを見返して、そのまま「やった」を付けられます。通知に出るのは件数（まだのひらめきの数とピン留めの数）だけで、メモの本文は出ません。見返すものがない週は、その週の通知を出しません。通知は端末ごとに設定し、最大4週間先まで予約して、ひらめきを開くたびに予約し直します。ときどきアプリを開いてください。</p>
+</details>
+<details>
+<summary>1つのメモを分けるには？</summary>
+<p>カードのはさみの印を押し、切りたい所をタップしてカーソルを置き、「ここで切る」を押します。切れ目はいくつでも入れられます。「N件に分ける」を押すと分かれます。分けたあとでメモが変わっていなければ、直後に出る「元に戻す」で取り消せます。買い物リストと「やった」にしたメモは分けられません。無料の状態で30件を超える場合は、ひらめきプラスが必要です。</p>
+</details>
+<details>
+<summary>預けたひらめきの一覧へ、すぐ移るには？</summary>
+<p>最初の画面の右上の一覧のボタンを押すと、「預けたひらめき」のところへ移ります（ひらめきが1つもないときは出ません）。「相棒に預ける」で預けたあとは、知らせの横に出る「見る」を押すと、いま預けたひらめきのところへ移ります。</p>
+</details>
+<details>
+<summary>メモの中のウェブのアドレスを開けますか？</summary>
+<p>はい。メモに書かれたウェブのアドレス（http・https）は、カードの下に並びます（最初の3件と、残りは「すべてのアドレス」の中）。タップするとブラウザで開きます。先に読み込んだり調べたりはせず、タップしたときだけ開きます。</p>
+</details>
+  <h3>探す・写真</h3>
+<details id="faq-meaning">
+<summary>言葉が違っても探せますか？（意味で探す）</summary>
+<p>はい（無料）。一覧の検索欄に言葉を入れ、「言葉が違っても、意味で探せるようにする」→「取り込む」を押すと、約93MBのデータを App Store から受け取ります。そのあとは、意味の近いひらめきが「意味が近いひらめき」に出ます（例：「旅行」で「温泉に行きたい」）。探すのは端末の中だけで、メモの本文を外に送りません。データは設定の「意味で探すのデータを削除する」で消せます（メモは残ります）。検索は、ひらがなとカタカナ、全角と半角、大文字と小文字、アクセント記号の違いも気にせず探します。</p>
+</details>
+<details>
+<summary>「近いひらめき」とは？</summary>
+<p>「意味で探す」のデータを取り込んでいると、ひらめきを開いた画面に、言葉が違っても意味が近いと判断したひらめきを最大3件並べます。条件に合うものが無いとき、ひらめきがまだ少ないとき、編集している間は出ません（買い物リストにも出ません）。探すのは端末の中だけで、そのための通信はしません。</p>
+</details>
+<details id="faq-photo">
+<summary>ひらめきに写真を添えるには？</summary>
+<p>編集画面の「写真を添える」で写真を選ぶか、「撮る」でカメラで撮ります。「撮る」では、「書類として撮る」（レシートや紙をまっすぐ切り取り、何ページか続けて撮れます）か「そのまま撮る」を選べます（端末によっては、どちらか一方だけが出ます）。1つのひらめきに4枚まで添えられ、カードの下の小さな写真を押すと大きく見られます。大きく見る画面のごみ箱のボタンで、ひらめきから外せます。写真を選ぶときは、選んだ写真だけを使うので、写真ライブラリへのアクセス許可は要りません。カメラは、初めて撮るときに許可を求めます（断ったときは、iOS の「設定」→ ひらめき → カメラ で変えられます。スクリーンタイムなどでカメラが制限されているときは、ひらめきからは変えられません）。撮った写真は写真ライブラリには保存しません。写真は小さくして（長い辺が最大1600ピクセル）保存し、撮った場所などの情報は残しません。文字の向きが分かったときは、横や逆さに撮った写真もまっすぐに直します。ひらめきプラスの iCloud 同期を使っていれば、写真もほかの端末に届きます。書き出した JSON には写真は入りません。</p>
+</details>
+<details id="faq-snap">
+<summary>撮った写真の文字を、そのままメモにできますか？</summary>
+<p>はい。最初の画面の「撮って預ける」で撮ると、写真の文字を端末の中で読み取り、「読み取った文字」の画面に出します。読み違いを直して「預ける」を押すと新しいひらめきになり、写真も一緒に添えられます。文字を読み取るために外へ送ることはありません。預けた文字は、ほかのひらめきと同じく本文として保存され、ひらめきプラスの iCloud 同期を使っていれば同期されます。小さい字やかすれた字は読み違えることがあるので、預ける前に確かめてください。日付が書かれていても、カレンダーには自動で入れません。無料の状態では、30件の中に数えます。</p>
+</details>
+<details id="faq-photo-search">
+<summary>写真に写った文字でも探せますか？</summary>
+<p>はい。添えた写真の文字を端末の中で読み取り、一覧の検索で見つけます。探した言葉の一部が、本文ではなく写真の文字で見つかったカードには「写真の文字に一致」と出ます。3〜12文字の言葉なら、写真の文字に読み違いがあっても見つかることがあり（3文字の言葉は1文字の置き換わりだけ、4〜8文字は1文字、9〜12文字は2文字まで）、そのときは「写真の文字にほぼ一致」と出ます。対応する端末では、写真を大きく見る画面で写真の文字を選んでコピーできます。検索のために読み取った文字は端末の中だけに置き、iCloud 同期やバックアップには入りません（端末ごとに読み取ります）。オランダ語・デンマーク語・トルコ語・マレー語の文字は、読み取れないことがあります。</p>
+</details>
+  <h3>ウィジェット・ほかのアプリ</h3>
+<details id="faq-widget">
+<summary>ウィジェットはどう置くの？</summary>
+<p>ホーム画面を長押し →「＋」→「ひらめき」で、小さいか中くらいの相棒を選んでください。ロック画面は、ロック画面を長押し →「カスタマイズ」から、丸か四角の「ひらめき」を選びます。タップするとすぐ聞き取りが始まります。中サイズは「ひらめきプラス」です。</p>
+</details>
+<details>
+<summary>ウィジェットに、ひらめきの題名は出ますか？</summary>
+<p>設定の「ホーム画面のウィジェットにひらめきの題名を出す」をオンにすると、ホーム画面のウィジェットに出ます（最初はオフ）。ロック画面のウィジェットには出ません。買い物リストのウィジェットには、品物の名前が出ます。</p>
+</details>
+<details id="faq-share">
+<summary>ほかのアプリから、ひらめきに預けるには？</summary>
+<p>Safari などの共有ボタンを押し、「ひらめき」を選び、文を確かめて「預ける」を押します。ひらめきを次に開いたときに、相棒がメモとして受け取ります（買い物の頼みに読める文は、写真がなければ買い物リストに入ります）。ウェブページからは、題名とページのアドレスが最初から入ります。写真アプリなどからは、写真も4枚まで預けられます（ほかのファイルは受け取りません）。3,000字を超える文は、最初の3,000字だけを預けます。無料の状態で、すでに30件ある場合は、空くまで待ちます。共有の一覧に「ひらめき」が出ないときは、アプリの列の右端の「その他」を押して、「ひらめき」をオンにしてください。</p>
+</details>
+  <h3>料金・データ</h3>
+<details id="faq-price">
+<summary>無料で使えますか？ ひらめきプラスとは？</summary>
+<p>無料で、Siri で呼んで話して保存、買い物リスト、書き出しが使えます。保存できるひらめきは30件まで（買い物リストは数えません）、相棒は最初に選んだ1匹です。「ひらめきプラス」（月額・年額・買い切り）にすると、ひらめきを何件でも預けられ、3匹の相棒すべて、iCloud 同期、端末内AIの整理が使えます。</p>
+</details>
+<details>
+<summary>ひらめきプラスをやめたら、ひらめきは消えますか？</summary>
+<p>消えません。預けたひらめきは、すべて見る・直す・書き出すことができます。ひらめきが30件以上あれば、新しく預けることだけができなくなります。iCloud 同期は止まりますが、iCloud のデータも消えません。月額・年額の解約は、iOS の「設定」→ 利用者の名前 →「サブスクリプション」からできます。</p>
+</details>
+<details>
+<summary>機種を変えたら、購入やひらめきはどうなりますか？</summary>
+<p>ひらめきプラスを利用中なら、同じ Apple アカウントでサインインするとひらめきが iCloud から戻ります。購入は、アプリの「ひらめきプラス」画面の「購入を復元」で戻せます。念のため、設定画面の「データを書き出す（JSON）」でファイルに残しておくと、「書き出したJSONを読み込む」で戻せます（無料の状態で読み込んで30件を超える場合は、ひらめきプラスが必要です）。</p>
+</details>
+<details id="faq-restore">
+<summary>削除したひらめきを戻せますか？</summary>
+<p>削除したひらめきは、設定画面の「最近削除したひらめき」から戻せます。自動では消えません。「完全に削除」したものは戻せません。</p>
+</details>
+<details>
+<summary>アプリのレビューを書くには？</summary>
+<p>設定画面の「App Storeでレビューを書く」を押すと、App Store のひらめきのページが開きます。また、ある程度使っていただいたあと、iOS の評価をお願いする小さな画面が出ることがあります（90日に1回まで）。閉じても、使い方は何も変わりません。</p>
+</details>
+</section>
+
+<section id="contact" class="text">
+  <h2>お問い合わせ</h2>
 <div class="contact">
   <strong>お問い合わせ・不具合の報告</strong><br>
   GitHub の Issues にお書きください（GitHub アカウントが必要です。公開の場所なので、ひらめきの内容などの個人情報は書かないでください）。<br>
   <a href="https://github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues/new">github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues</a><br>
   書いていただきたいこと: お使いの機種と iOS のバージョン、何をしたときに何が起きたか。
 </div>
-
-<h3>ひらめきとは</h3>
-<p>「Hey Siri、ひらめいた」で相棒（猫・犬・フクロウ）が出てきて、思いついたことを聞いてくれる iPhone アプリです。話した言葉はそのまま保存され、分類されます。買い物リストにもなります。日本語・英語を含む17の言語で使えます（買い物の声の命令とカレンダーへの追加は、日本語と英語だけです）。</p>
-
-<h3>よくある質問</h3>
-
-<p><strong>「Hey Siri、ひらめいた」にするには？</strong><br>
-Apple の「ショートカット」アプリで新しいショートカットを作り、ひらめきの「相棒に話す」を追加して、ショートカット名を「ひらめいた」にします。Siri に「ひらめいた」と話すと、相棒が聞き取りを始めます。アプリの設定画面にも手順があります。</p>
-
-<p><strong>マイクや音声認識が使えません</strong><br>
-初めて話すときに、マイクと音声認識の許可を求めます。許可しなかったときは、iOS の「設定」→ ひらめき から変えられます。本アプリは端末の中の音声認識だけを使うため、端末や言語が対応していないときは聞き取りを止めます。その場合も、文字で入力して預けられます。</p>
-
-<p><strong>買い物リストに入れるには？</strong><br>
-相棒が「聞き取り中」になってから「買い物に入れて。牛乳と卵」のように話し、「預ける」を押してください。品物ごとに分かれて買い物リストに入ります。買った品物はタップでチェックでき、「購入済みを片付ける」でまとめて消せます。</p>
-
-<p><strong>カレンダーに予定を入れるには？</strong><br>
-日時の入ったメモ（例: 明日15時 歯医者）のカードに出る「カレンダーに追加」を押すと、題名と日時の入った予定の画面が開きます。保存先のカレンダーを選んで右上の✓で保存してください。アプリがカレンダーの中身を読むことはなく、アクセス許可も求めません。日時がもう過ぎたメモ、買い物リスト、何日も前の「金曜」「来週」には出ません。</p>
-
-<p><strong>自動でカレンダーに入れるには？</strong><br>
-設定の「日時のあるメモを自動でカレンダーに入れる」をオンにし、カレンダーへの追加を許可してください。新しく預けたメモに日時がひとつだけあり、それがまだ過ぎていないとき、題名と日時をいつものカレンダーに入れます（予定のメモ欄に本文は入れません）。入れた予定はカレンダーアプリで消せます。</p>
-
-<p><strong>ウィジェットはどう置くの？</strong><br>
-ホーム画面を長押し →「＋」→「ひらめき」で、小さいか中くらいの相棒を選んでください。ロック画面は、ロック画面を長押し →「カスタマイズ」から、丸か四角の「ひらめき」を選びます。タップするとすぐ聞き取りが始まります。中サイズは「ひらめきプラス」です。</p>
-
-<p><strong>コントロールセンターやアクションボタンで話せますか？</strong><br>
-iOS 18 以降で、コントロールセンターを長押し →「コントロールを追加」→「相棒に話す」。アクションボタンは、設定の「アクションボタン」→「コントロール」で選べます。</p>
-
-<p><strong>ウィジェットに、ひらめきの題名は出ますか？</strong><br>
-設定の「ホーム画面のウィジェットにひらめきの題名を出す」をオンにすると、ホーム画面のウィジェットに出ます（最初はオフ）。ロック画面のウィジェットには出ません。買い物リストのウィジェットには、品物の名前が出ます。</p>
-
-<p><strong>買い物リストをウィジェットからチェックできますか？</strong><br>
-はい。ホーム画面を長押し →「＋」→「ひらめき」で「買い物リスト」（小・中、無料）を置いてください。品物の行（丸や名前）をタップすると、アプリを開かずに「買った」の印が付きます。印は、次にアプリを開いたときに本体の買い物リストに反映され、ひらめきプラスで iCloud 同期を使っていれば iCloud にも同期されます。品物の行の外をタップすると、アプリの買い物リストが開きます。</p>
-
-<p><strong>自動で整理されません</strong><br>
-端末内AIの整理は「ひらめきプラス」の機能で、iOS 26 以降の Apple Intelligence に対応した端末で、Apple Intelligence をオンにしていると使えます。それ以外では、言葉から簡単に分類して保存します。分類は、カードの分類名をタップするといつでも変えられます。</p>
-
-<p><strong>無料で使えますか？ ひらめきプラスとは？</strong><br>
-無料で、Siri で呼んで話して保存、買い物リスト、書き出しが使えます。保存できるひらめきは30件まで（買い物リストは数えません）、相棒は最初に選んだ1匹です。「ひらめきプラス」（月額・年額・買い切り）にすると、ひらめきを何件でも預けられ、3匹の相棒すべて、iCloud 同期、端末内AIの整理が使えます。</p>
-
-<p><strong>ひらめきプラスをやめたら、ひらめきは消えますか？</strong><br>
-消えません。預けたひらめきは、すべて見る・直す・書き出すことができます。ひらめきが30件以上あれば、新しく預けることだけができなくなります。iCloud 同期は止まりますが、iCloud のデータも消えません。月額・年額の解約は、iOS の「設定」→ 利用者の名前 →「サブスクリプション」からできます。</p>
-
-<p><strong>機種を変えたら、購入やひらめきはどうなりますか？</strong><br>
-ひらめきプラスを利用中なら、同じ Apple アカウントでサインインするとひらめきが iCloud から戻ります。購入は、アプリの「ひらめきプラス」画面の「購入を復元」で戻せます。念のため、設定画面の「データを書き出す（JSON）」でファイルに残しておくと、「書き出したJSONを読み込む」で戻せます（無料の状態で読み込んで30件を超える場合は、ひらめきプラスが必要です）。</p>
-
-<p><strong>削除したひらめきを戻せますか？</strong><br>
-削除したひらめきは、設定画面の「最近削除したひらめき」から戻せます。自動では消えません。「完全に削除」したものは戻せません。</p>
-
-<!-- v1.5 -->
-<p><strong>終わったメモに印を付けるには？</strong><br>
-メモの左の丸をタップするか、カードを右にずらすと「やった」の印が付き、一覧の下の「済み」にまとまります。もう一度丸をタップすると、まだに戻ります。カードを左にずらすと削除でき（「最近削除したひらめき」から戻せます）、どちらも直後に出る「元に戻す」で取り消せます。iCloud で同期している場合は、すべての端末を 1.4 以降にしてください。古い版で編集すると、「やった」の印と通知の日時が消えることがあります。</p>
-
-<p><strong>メモを通知で思い出させるには？</strong><br>
-カードのベルのボタンを押し、出てきた「今夜」「明日の朝」「週末」「来週」から選ぶか（時刻によって出ないものがあります）、「日時を選ぶ…」で日時を決めます。初めてのときに、通知の許可を求めます。通知をタップすると、そのメモが開きます。やめるときは、ベルのボタンから「通知をやめる」を選びます。「やった」にしたメモや削除したメモの通知は鳴りません（通知の日時は残るので、その日時より前に「まだ」に戻したり、削除したメモを戻したりすると、また知らせます）。</p>
-
-<p><strong>話している途中で、聞き取りが止まりました</strong><br>
-言葉を選んで間が空いても、それまでの言葉は消えません。20秒ほど黙っていると聞き取りをいったん止めますが、言葉はそのまま残ります。「続きを話す」を押すと、続けて話せます。</p>
-
-<p><strong>「預ける」の前にアプリを閉じてしまいました</strong><br>
-「相棒に話す」の画面の文字（話した言葉も、手で直した文字も）は、端末の中に下書きとして残ります。最後に残してから7日以内に「相棒に話す」を開くと戻ります。7日を過ぎた下書きは、次に開いたときに戻さずに消します。いらないときは「戻した言葉を消す」を押してください。</p>
-
-<p><strong>言葉が違っても探せますか？（意味で探す）</strong><br>
-はい（無料）。一覧の検索欄に言葉を入れ、「言葉が違っても、意味で探せるようにする」→「取り込む」を押すと、約93MBのデータを App Store から受け取ります。そのあとは、意味の近いひらめきが「意味が近いひらめき」に出ます（例：「旅行」で「温泉に行きたい」）。探すのは端末の中だけで、メモの本文を外に送りません。データは設定の「意味で探すのデータを削除する」で消せます（メモは残ります）。検索は、ひらがなとカタカナ、全角と半角、大文字と小文字、アクセント記号の違いも気にせず探します。</p>
-
-<p><strong>1つのメモを分けるには？</strong><br>
-カードのはさみの印を押し、切りたい所をタップしてカーソルを置き、「ここで切る」を押します。切れ目はいくつでも入れられます。「N件に分ける」を押すと分かれます。分けたあとでメモが変わっていなければ、直後に出る「元に戻す」で取り消せます。買い物リストと「やった」にしたメモは分けられません。無料の状態で30件を超える場合は、ひらめきプラスが必要です。</p>
-
-<!-- v1.6 -->
-<p><strong>ほかのアプリから、ひらめきに預けるには？</strong><br>
-Safari などの共有ボタンを押し、「ひらめき」を選び、文を確かめて「預ける」を押します。ひらめきを次に開いたときに、相棒がメモとして受け取ります（買い物の頼みに読める文は、写真がなければ買い物リストに入ります）。ウェブページからは、題名とページのアドレスが最初から入ります。写真アプリなどからは、写真も4枚まで預けられます（ほかのファイルは受け取りません）。3,000字を超える文は、最初の3,000字だけを預けます。無料の状態で、すでに30件ある場合は、空くまで待ちます。共有の一覧に「ひらめき」が出ないときは、アプリの列の右端の「その他」を押して、「ひらめき」をオンにしてください。</p>
-
-<p><strong>週に一度のふりかえりを使うには？</strong><br>
-設定画面の「週に一度のふりかえり」で、「週に一度、まだのひらめきを知らせる」をオンにします。初めてのときに、通知の許可を求めます。そのあと、曜日と時刻を選びます（最初は日曜の19時）。その時刻に相棒が通知を出し、通知をタップすると「今週のふりかえり」が開きます。ピン留めのひらめきと、1週間以上前のまだのひらめきを見返して、そのまま「やった」を付けられます。通知に出るのは件数（まだのひらめきの数とピン留めの数）だけで、メモの本文は出ません。見返すものがない週は、その週の通知を出しません。通知は端末ごとに設定し、最大4週間先まで予約して、ひらめきを開くたびに予約し直します。ときどきアプリを開いてください。</p>
-
-<p><strong>メモの中のウェブのアドレスを開けますか？</strong><br>
-はい。メモに書かれたウェブのアドレス（http・https）は、カードの下に並びます（最初の3件と、残りは「すべてのアドレス」の中）。タップするとブラウザで開きます。先に読み込んだり調べたりはせず、タップしたときだけ開きます。</p>
-
-<!-- v1.9 -->
-<p><strong>ひらめきに写真を添えるには？</strong><br>
-編集画面の「写真を添える」で写真を選ぶか、「撮る」でカメラで撮ります。「撮る」では、「書類として撮る」（レシートや紙をまっすぐ切り取り、何ページか続けて撮れます）か「そのまま撮る」を選べます（端末によっては、どちらか一方だけが出ます）。1つのひらめきに4枚まで添えられ、カードの下の小さな写真を押すと大きく見られます。大きく見る画面のごみ箱のボタンで、ひらめきから外せます。写真を選ぶときは、選んだ写真だけを使うので、写真ライブラリへのアクセス許可は要りません。カメラは、初めて撮るときに許可を求めます（断ったときは、iOS の「設定」→ ひらめき → カメラ で変えられます。スクリーンタイムなどでカメラが制限されているときは、ひらめきからは変えられません）。撮った写真は写真ライブラリには保存しません。写真は小さくして（長い辺が最大1600ピクセル）保存し、撮った場所などの情報は残しません。文字の向きが分かったときは、横や逆さに撮った写真もまっすぐに直します。ひらめきプラスの iCloud 同期を使っていれば、写真もほかの端末に届きます。書き出した JSON には写真は入りません。</p>
-
-<p><strong>撮った写真の文字を、そのままメモにできますか？</strong><br>
-はい。最初の画面の「撮って預ける」で撮ると、写真の文字を端末の中で読み取り、「読み取った文字」の画面に出します。読み違いを直して「預ける」を押すと新しいひらめきになり、写真も一緒に添えられます。文字を読み取るために外へ送ることはありません。預けた文字は、ほかのひらめきと同じく本文として保存され、ひらめきプラスの iCloud 同期を使っていれば同期されます。小さい字やかすれた字は読み違えることがあるので、預ける前に確かめてください。日付が書かれていても、カレンダーには自動で入れません。無料の状態では、30件の中に数えます。</p>
-
-<p><strong>写真に写った文字でも探せますか？</strong><br>
-はい。添えた写真の文字を端末の中で読み取り、一覧の検索で見つけます。探した言葉の一部が、本文ではなく写真の文字で見つかったカードには「写真の文字に一致」と出ます。3〜12文字の言葉なら、写真の文字に読み違いがあっても見つかることがあり（3文字の言葉は1文字の置き換わりだけ、4〜8文字は1文字、9〜12文字は2文字まで）、そのときは「写真の文字にほぼ一致」と出ます。対応する端末では、写真を大きく見る画面で写真の文字を選んでコピーできます。検索のために読み取った文字は端末の中だけに置き、iCloud 同期やバックアップには入りません（端末ごとに読み取ります）。オランダ語・デンマーク語・トルコ語・マレー語の文字は、読み取れないことがあります。</p>
-
-<p><strong>「近いひらめき」とは？</strong><br>
-「意味で探す」のデータを取り込んでいると、ひらめきを開いた画面に、言葉が違っても意味が近いと判断したひらめきを最大3件並べます。条件に合うものが無いとき、ひらめきがまだ少ないとき、編集している間は出ません（買い物リストにも出ません）。探すのは端末の中だけで、そのための通信はしません。</p>
-
-<!-- v1.10 -->
-<p><strong>預けたひらめきの一覧へ、すぐ移るには？</strong><br>
-最初の画面の右上の一覧のボタンを押すと、「預けたひらめき」のところへ移ります（ひらめきが1つもないときは出ません）。「相棒に預ける」で預けたあとは、知らせの横に出る「見る」を押すと、いま預けたひらめきのところへ移ります。</p>
-
-<p><strong>アプリのレビューを書くには？</strong><br>
-設定画面の「App Storeでレビューを書く」を押すと、App Store のひらめきのページが開きます。また、ある程度使っていただいたあと、iOS の評価をお願いする小さな画面が出ることがあります（90日に1回まで）。閉じても、使い方は何も変わりません。</p>
-
-<!-- v1.11 -->
-<p><strong>「あとで」とは？</strong><br>
-すぐにはやらないひらめきを、一覧の下の「あとで」にしまっておけます。ひらめきを右へずらして「あとで」を押すか、長押しして「あとで」を選びます。「あとで（○件）」を押すと、中身を開いたり閉じたりできます。ピン留めしていたひらめきは、ピン留めが外れます。戻すときは、同じように右へずらすか長押しして「一覧に戻す」を選びます。「あとで」にしたものは、ウィジェットには出ません。「週に一度のふりかえり」をオンにしていれば、「今週のふりかえり」にも、「あとで」に入れたのが早いものから3件まで出て、そこからも「一覧に戻す」で戻せます。買い物リストと、「やった」にしたひらめきは、「あとで」にできません。</p>
-
-<p><strong>ひらめきの続きを、声で足すには？</strong><br>
-ひらめきを長押しして「声で続きを足す」を選ぶと、相棒が聞き取りを始めます。話し終えて「預ける」を押すと、話した言葉が「【追記 日時】」の見出しの下に、そのひらめきの最後に書き足されます。買い物リストでは「声で品物を足す」になり、話した品物がそのリストに加わります。「やった」にしたひらめきには出ません。</p>
+</section>
 
 <div lang="en">
-<h2 id="en">Hirameki Support</h2>
+<header class="hero" id="en">
+  <div>
+    <p class="name">Hirameki — Voice to Text Notes &amp; Lists</p>
+    <h2><span>Speak an idea.</span> <span><b>Give it to your buddy.</b></span></h2>
+    <p class="lead">Hirameki is a notes app for iPhone. Speak an idea, check the text, and tap “Give”: a cat, dog or owl sorts it and tucks it into a box for you.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6826321796">View on the App Store</a>
+    <p class="small">iOS 17 or later (works on iPad too) · Up to 30 ideas free · No app account, no ads<br>Already using it? <a href="#en-faq">FAQ</a> · <a href="#en-contact">Contact</a></p>
+  </div>
+  <img class="phone" src="img/listen_en.jpg" width="660" height="1434" alt="The listening screen: the cat says “Mm-hm, I’m listening.” and the spoken words “Dentist tomorrow at 3 pm” appear as text above the Give button" loading="lazy">
+</header>
 
+<section id="en-features">
+  <div class="feature">
+    <div>
+      <h2><span>Sorted</span> <span><b>for you</b></span></h2>
+      <p>Ideas are sorted into Things to make, Places to go, Things to do and more. You can change, rename or merge categories yourself.</p>
+      <p>Pin what matters, mark finished ideas “Done”, and move ideas you won’t get to right away to “Later”. <a href="#en-faq-later">What is “Later”?</a></p>
+    </div>
+    <div class="shot"><img src="img/list_en.jpg" width="840" height="1349" alt="Your Ideas: cards sorted into Idea seeds, Things to do and Things to check" loading="lazy"></div>
+  </div>
+  <div class="feature flip">
+    <div>
+      <h2><span>Make a shopping list</span> <span><b>by voice</b></span></h2>
+      <p>Say “Add milk and eggs to my shopping list”, tap “Give”, and each item goes on a checklist. Tap an item when you’ve bought it, in the app or on the Home Screen widget.</p>
+      <p>Shopping lists don’t count toward the 30 free ideas. <a href="#en-faq-shopping">How it works</a></p>
+    </div>
+    <div class="shot"><img src="img/shopping_en.jpg" width="840" height="993" alt="The shopping list with milk checked off, and eggs and bread left" loading="lazy"></div>
+  </div>
+  <div class="feature">
+    <div>
+      <h2><span>From a few words</span> <span><b>to your calendar</b></span></h2>
+      <p>When an idea mentions an upcoming date or time, its card can show “Add to Calendar” (not on shopping lists). Tap it to open a new event with the title and time filled in, then save.</p>
+      <p>The app never reads your calendar. <a href="#en-faq-calendar">More</a></p>
+    </div>
+    <div class="shot"><img src="img/cal_en.jpg" width="840" height="465" alt="A card reading “Dentist tomorrow at 3 pm” with the button “Add to Calendar, Sat, Dec 26 at 3:00 PM”" loading="lazy"><img src="img/pinned_en.jpg" width="840" height="455" alt="The cat facing a calendar with a card pinned to it" loading="lazy"></div>
+  </div>
+  <div class="feature flip">
+    <div>
+      <h2><span>Find a word</span> <span><b>inside a photo</b></span></h2>
+      <p>Attach up to 4 photos to an idea. The text in them is read on your device, so you can also search for words you never typed.</p>
+      <p>Small or faint print may be misread. <a href="#en-faq-photo-search">More</a></p>
+    </div>
+    <div class="shot"><img src="img/photo_en.jpg" width="840" height="1005" alt="Searching for “cheesecake” finds “Go back to the café by the river”, marked “Matches text in a photo”, with a receipt attached" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <h2>There’s more</h2>
+  <ul class="cards">
+    <li><strong>Start talking right away</strong>From Siri, a Lock Screen widget or Control Center (iOS 18 or later). <a href="#en-faq-siri">Set up “Hey Siri, Eureka”</a></li>
+    <li><strong>Snap it</strong>Take a photo of a flyer or note, check the text, and save it as an idea. <a href="#en-faq-snap">More</a></li>
+    <li><strong>Search by meaning</strong>“Travel” can find “I want to go to a hot spring”. Needs a one-time download of about 93 MB. <a href="#en-faq-meaning">More</a></li>
+    <li><strong>Add more by voice</strong>Touch and hold an idea to add what you say to the end of it. <a href="#en-faq-voice-more">More</a></li>
+    <li><strong>Reminders</strong>Pick “Tonight”, “Tomorrow Morning” or your own time, or turn on a weekly look back. <a href="#en-faq-remind">Reminders</a> · <a href="#en-faq-weekly">Weekly Look Back</a></li>
+    <li><strong>Save from other apps</strong>Share text, web addresses and photos to Hirameki. <a href="#en-faq-share">More</a></li>
+  </ul>
+  <h2>Private by design</h2>
+  <ul class="cards four">
+    <li><strong>Speech stays on your device</strong>“Talk to My Buddy” turns speech into text on your device only. No recording is kept.</li>
+    <li><strong>Not sent to the developer</strong>Ideas are stored on your device and, if you use sync, in your own iCloud.</li>
+    <li><strong>No account, no ads</strong>Nothing to sign up for, and no usage analytics.</li>
+    <li><strong>Deleted by mistake?</strong>Restore ideas from “Recently Deleted” until you delete them forever. You can also export your ideas as text or data.</li>
+  </ul>
+  <p class="small text">Words you say to Siri or keyboard dictation are handled by Apple. See the <a href="privacy.html#en">Privacy Policy</a>.</p>
+</section>
+
+<section id="en-price" class="text">
+  <h2>Free and Hirameki Plus</h2>
+  <div class="scroll">
+  <table>
+    <tr><td></td><th scope="col">Free</th><th scope="col">Hirameki Plus</th></tr>
+    <tr><th scope="row">Ideas you can keep</th><td>Up to 30</td><td>Unlimited</td></tr>
+    <tr><th scope="row">Shopping list, photos, search, export</th><td>Yes</td><td>Yes</td></tr>
+    <tr><th scope="row">Buddies</th><td>The first one you choose</td><td>Cat, dog and owl</td></tr>
+    <tr><th scope="row">iPhone and iPad sync (iCloud)</th><td>—</td><td>Yes</td></tr>
+    <tr><th scope="row">On-device AI titles, categories and summaries</th><td>Simple sorting only</td><td>On <a href="#en-faq-ai">supported devices</a></td></tr>
+  </table>
+  </div>
+  <p class="small">Hirameki Plus is available monthly, yearly (both renew automatically until cancelled) or as a one-time purchase. The app shows the price for your region. <a href="#en-faq-price">More</a></p>
+  <p><a class="btn" href="https://apps.apple.com/app/id6826321796">View on the App Store</a></p>
+</section>
+
+<section id="en-videos">
+  <h2>Watch how it works</h2>
+  <ul class="videos">
+    <li><a href="https://youtu.be/Ibsq1LUHfzM"><img src="img/video1_en.jpg" width="640" height="360" alt="" loading="lazy">1. Talk to save, shopping lists and calendar</a></li>
+    <li><a href="https://youtu.be/FhW-0FsYBmM"><img src="img/video2_en.jpg" width="640" height="360" alt="" loading="lazy">2. Tidy up with Done, Later and pins</a></li>
+    <li><a href="https://youtu.be/3Z_dAlWwYKw"><img src="img/video3_en.jpg" width="640" height="360" alt="" loading="lazy">3. Search by meaning, photos and sharing</a></li>
+  </ul>
+  <p class="small" style="text-align:center">Links open YouTube.</p>
+</section>
+
+<section id="en-faq" class="text">
+  <h2>FAQ</h2>
+  <p>Hirameki is an iPhone app where saying “Hey Siri, Eureka” brings out your buddy — a cat, dog or owl — to listen to whatever just came to mind. Your words are saved as they are and sorted into categories. It also keeps a shopping list. It is available in 17 languages, including English and Japanese (spoken shopping commands and adding to your calendar work in English and Japanese only).</p>
+  <h3>Talking and saving</h3>
+<details id="en-faq-siri">
+<summary>How do I set up “Hey Siri, Eureka”?</summary>
+<p>In Apple’s Shortcuts app, create a shortcut, add Hirameki’s “Talk to My Buddy” action and name the shortcut “Eureka”. Say “Eureka” to Siri and your buddy starts listening. The steps are also in the app’s settings.</p>
+</details>
+<details id="en-faq-mic">
+<summary>The microphone or speech recognition doesn’t work</summary>
+<p>The app asks for microphone and speech recognition access the first time you talk. If you declined, change it in the iOS Settings app → Hirameki. The app uses on-device speech recognition only, so it stops listening when your device or language does not support it. You can always type instead.</p>
+</details>
+<details>
+<summary>Listening stopped while I was talking</summary>
+<p>Pausing to find the right words no longer erases what you already said. After about 20 seconds of silence, listening pauses, but your words stay. Tap “Keep Talking” to go on.</p>
+</details>
+<details>
+<summary>I closed the app before tapping “Give”</summary>
+<p>The text on the “Talk to My Buddy” screen (what you said and anything you typed or edited) is kept on the device as a draft. Open “Talk to My Buddy” within 7 days of when it was last kept to get it back. A draft older than 7 days is dropped, not restored, the next time you open it. If you don’t need it, tap “Clear Those Words”.</p>
+</details>
+<details id="en-faq-voice-more">
+<summary>How do I add more to an idea by voice?</summary>
+<p>Touch and hold an idea and choose “Add More by Voice”, and your buddy starts listening. When you finish and tap “Give”, what you said is added to the end of that idea under an “[Added date and time]” heading. On a shopping list the choice is “Add Items by Voice”, and the items you say are added to that list. It isn’t shown for ideas marked done.</p>
+</details>
+<details id="en-faq-control">
+<summary>Can I talk from Control Center or the Action Button?</summary>
+<p>On iOS 18 and later: touch and hold Control Center, tap Add a Control and choose Talk to my buddy. For the Action Button, pick Controls in Settings &gt; Action Button.</p>
+</details>
+  <h3>Shopping list and calendar</h3>
+<details id="en-faq-shopping">
+<summary>How do I add to the shopping list?</summary>
+<p>Once your buddy is listening, say something like “Add milk and eggs to my shopping list”, then tap “Give”. Each item goes on the list. Tap an item to mark it bought, and use “Clear Bought Items” to remove bought items together.</p>
+</details>
+<details id="en-faq-shopping-widget">
+<summary>Can I check off shopping items from a widget?</summary>
+<p>Yes. Touch and hold the Home Screen, tap +, choose Hirameki and add the Shopping List widget (small or medium, free). Tap an item’s row (its circle or name) to mark it bought without opening the app. The check reaches the shopping list in the app the next time you open Hirameki, and syncs to iCloud if you use iCloud sync with Hirameki Plus. Tapping outside the item rows opens the shopping list in the app.</p>
+</details>
+<details id="en-faq-calendar">
+<summary>How do I add an event to my calendar?</summary>
+<p>When an idea mentions a date or time (for example “dentist tomorrow at 3pm”), its card shows “Add to Calendar”. Tap it to open a new event with the title and time filled in, choose a calendar and tap ✓ to save. The app never reads your calendar and asks for no calendar access. It isn’t shown for times that have passed, shopping lists, or “Friday” / “next week” in older ideas.</p>
+</details>
+<details>
+<summary>Can events be added automatically?</summary>
+<p>Turn on “Add ideas with a date to my calendar automatically” in settings and allow adding to your calendar. When a new idea has exactly one date or time that hasn’t passed, its title and time go into your default calendar (the idea’s text isn’t put in the event notes). You can delete those events in the Calendar app.</p>
+</details>
+  <h3>Organizing and looking back</h3>
+<details id="en-faq-ai">
+<summary>My ideas aren’t organized automatically</summary>
+<p>Organizing with on-device AI is part of Hirameki Plus and works on Apple Intelligence devices with iOS 26 or later when Apple Intelligence is turned on. Otherwise, ideas are sorted with simple rules. You can change any idea’s category by tapping the category name on its card.</p>
+</details>
+<details>
+<summary>How do I mark an idea as done?</summary>
+<p>Tap the circle to the left of an idea, or swipe its card to the right. It is marked “Done” and moves to “Done” at the bottom of the list. Tap the circle again to mark it not done. Swipe a card to the left to delete it (you can restore it from “Recently Deleted”); either can be undone with the “Undo” that appears right after. If you sync with iCloud, please update all your devices to 1.4 or later. Editing with an older version can remove done marks and reminder times.</p>
+</details>
+<details id="en-faq-later">
+<summary>What is “Later”?</summary>
+<p>You can tuck ideas you won’t get to right away into “Later” at the bottom of the list. Swipe an idea to the right and tap “Later”, or touch and hold it and choose “Later”. Tap the “Later (…)” heading to show or hide what’s inside. A pinned idea is unpinned when you move it to Later. To bring one back, swipe it to the right or touch and hold it, and choose “Back to List”. Ideas in Later don’t appear in the widget. If “Weekly Look Back” is on, up to 3 ideas that have been in Later the longest also appear in “This Week’s Look Back”, where “Back to List” brings them back too. Shopping lists and ideas marked done can’t be moved to Later.</p>
+</details>
+<details id="en-faq-remind">
+<summary>How do I get a reminder about an idea?</summary>
+<p>Tap the bell on the card and pick one of the options shown — “Tonight”, “Tomorrow Morning”, “This Weekend” or “Next Week” (some are not shown at certain times of day) — or tap “Choose Date and Time…”. The app asks for notification permission the first time. Tap the notification to open the idea. To stop it, tap the bell and choose “Remove Reminder”. Ideas marked done or deleted don’t send reminders (the reminder time is kept, so if you mark the idea not done or restore it before that time, it reminds you again).</p>
+</details>
+<details id="en-faq-weekly">
+<summary>How do I get a weekly look back?</summary>
+<p>In Settings, turn on “Weekly Look Back” (“Remind me of open ideas once a week”). The first time, the app asks for notification permission. Then choose the day and the time (Sunday at 19:00 at first). At that time your buddy sends a notification; tap it to open “This Week’s Look Back”, where you can go over pinned ideas and open ideas from a week or more ago and mark them done. The notification shows only numbers (how many ideas are open, how many are pinned), not the text of your ideas. If there is nothing to look back on, that week’s reminder is skipped. The reminders are set on each device separately and are scheduled up to 4 weeks ahead, then refreshed whenever you open Hirameki, so open the app now and then.</p>
+</details>
+<details>
+<summary>How do I split one idea into several?</summary>
+<p>Tap the scissors on the card, tap where you want to cut to place the cursor, and tap “Cut Here”. You can add as many cuts as you like. Tap “Split into N” to split it. If the ideas haven’t changed since, the “Undo” that appears right after takes it back. Shopping lists and ideas marked done can’t be split. Going over 30 ideas on the free plan needs Hirameki Plus.</p>
+</details>
+<details>
+<summary>How do I jump to my saved ideas?</summary>
+<p>Tap the list button at the top right of the main screen to jump to “Your Ideas” (it isn’t shown while you have no ideas). After you save an idea with “Give It to My Buddy”, tap “View” next to the message to go straight to that idea.</p>
+</details>
+<details>
+<summary>Can I open the web addresses written in my ideas?</summary>
+<p>Yes. Web addresses (http and https) written in an idea are listed under its card (the first 3, and the rest under “Show All”). Tap one to open it in your browser. Nothing is fetched or checked beforehand; an address opens only when you tap it.</p>
+</details>
+  <h3>Search and photos</h3>
+<details id="en-faq-meaning">
+<summary>Can I find ideas even with different words? (Search by Meaning)</summary>
+<p>Yes, for free. Type a word in the search field above your ideas, tap “Find ideas by meaning, even with different words”, then “Download”: about 93 MB of data comes from the App Store. After that, ideas close in meaning appear under “Similar Ideas” (for example, “travel” finds “I want to go to a hot spring”). Searching happens only on your device, and your ideas are never sent anywhere for it. You can delete the data with “Delete Search by Meaning Data” in settings (your ideas stay). Search also ignores differences between upper and lower case, accents, full-width and half-width characters, and hiragana and katakana.</p>
+</details>
+<details>
+<summary>What are “Related Ideas”?</summary>
+<p>If you have downloaded the Search by Meaning data, opening an idea shows up to 3 ideas judged close in meaning, even when the words differ. Nothing is shown when no idea is close enough, while you have only a few ideas, or while you are editing (and not for the shopping list). This runs on the device, with no network use for it.</p>
+</details>
+<details id="en-faq-photo">
+<summary>How do I attach photos to an idea?</summary>
+<p>In the idea editor, tap “Attach Photos” to choose photos, or “Take Photo” to use the camera. “Take Photo” offers “Scan as Document” (crops receipts and paper neatly; you can scan several pages in a row) or “Take a Regular Photo” (some devices offer only one of them). You can attach up to 4 photos to an idea; tap a small photo under the card to see it larger, and use the trash button there to remove it from the idea. When you choose photos, only the ones you pick are used, so no photo library permission is needed. The camera asks for permission the first time you take a photo (if you declined, change it in the iOS Settings app → Hirameki → Camera; if the camera is restricted, for example by Screen Time, it cannot be changed from Hirameki). Photos you take are not saved to your photo library. Photos are kept small (long side up to 1600 pixels), without the place they were taken or other extra details. When the direction of the text in a photo can be read, a photo taken sideways or upside down is turned upright. With Hirameki Plus iCloud sync, photos also reach your other devices. Exported JSON files do not include photos.</p>
+</details>
+<details id="en-faq-snap">
+<summary>Can I turn the text in a photo straight into a memo?</summary>
+<p>Yes. On the main screen, tap “Snap It for My Buddy” and take a photo. The text in it is read on your device and shown on the “Text from Photos” screen. Fix any misreadings and tap “Give”: it becomes a new idea with the photo attached. Nothing is sent out to read the text. The text you give is saved as the idea’s text like any other idea, and synced if you use Hirameki Plus iCloud sync. Small or faint characters can be misread, so check the text before you give it. Dates in it are never added to your calendar automatically. On the free plan, it counts toward the 30 ideas.</p>
+</details>
+<details id="en-faq-photo-search">
+<summary>Can I search the words in my photos?</summary>
+<p>Yes. The text in attached photos is read on your device and found by the search in the list. A card where some of the words you searched for are found in the text of a photo, rather than in the idea itself, shows “Matches text in a photo”. For words of 3 to 12 characters, a card can also be found when the photo’s text was slightly misread (1 character for words of 3 to 8 characters, where a 3-character word allows only a different character; 2 for words of 9 to 12); it then shows “Nearly matches text in a photo”. On supported devices, you can select and copy the text when you view a photo full screen. The text read from photos for search stays on the device and is not included in iCloud sync or backups (each device reads its own photos). Text in Dutch, Danish, Turkish and Malay may not be read.</p>
+</details>
+  <h3>Widgets and other apps</h3>
+<details id="en-faq-widget">
+<summary>How do I add the widget?</summary>
+<p>Touch and hold the Home Screen, tap +, choose Hirameki and pick small or medium. For the Lock Screen, touch and hold it, tap Customize and choose the circular or rectangular Hirameki widget. Tapping starts listening right away. Medium comes with Hirameki Plus.</p>
+</details>
+<details>
+<summary>Do widgets show my idea titles?</summary>
+<p>Turn on “Show idea titles in the Home Screen widget” in settings and the Home Screen widget shows them (off by default). Lock Screen widgets never show them. The Shopping List widget shows your item names.</p>
+</details>
+<details id="en-faq-share">
+<summary>How do I give ideas to Hirameki from other apps?</summary>
+<p>In Safari or another app, tap Share, choose “Hirameki”, check the text and tap “Give”. Your buddy takes it in as a memo the next time you open Hirameki (it goes to the shopping list if it reads as a shopping request and no photos come with it). From a web page, the title and web address are filled in for you. From Photos and other apps you can also give up to 4 photos (other files are not accepted), and text over 3,000 characters is cut to the first 3,000. On the free plan, if you already have 30 ideas, it waits until there is room. If Hirameki is not in the share list, tap “More” at the end of the row of apps and turn on “Hirameki”.</p>
+</details>
+  <h3>Pricing and your data</h3>
+<details id="en-faq-price">
+<summary>Is it free? What is Hirameki Plus?</summary>
+<p>For free you can call your buddy with Siri and save by voice, use the shopping list, and export. The free plan holds up to 30 ideas (the shopping list doesn’t count) and the one buddy you chose first. Hirameki Plus (monthly, yearly or lifetime) gives you unlimited ideas, all three buddies, iCloud sync and on-device AI organizing.</p>
+</details>
+<details>
+<summary>If I stop Hirameki Plus, are my ideas deleted?</summary>
+<p>No. You can still read, edit and export every idea. If you have 30 or more, only saving new ones stops. iCloud sync pauses, but your iCloud data is not deleted. Cancel a monthly or yearly plan in the iOS Settings app → your name → Subscriptions.</p>
+</details>
+<details>
+<summary>What happens when I get a new phone?</summary>
+<p>With Hirameki Plus, your ideas come back from iCloud when you sign in with the same Apple Account. Restore your purchase with “Restore Purchases” on the Hirameki Plus screen. To be safe, you can also save a file with “Export Data (JSON)” in Settings and bring it back with “Import Exported JSON” (importing beyond 30 ideas on the free plan needs Hirameki Plus).</p>
+</details>
+<details id="en-faq-restore">
+<summary>Can I restore a deleted idea?</summary>
+<p>Yes, from “Recently Deleted” in Settings. Nothing is deleted from there automatically. Ideas you “Delete Forever” cannot be restored.</p>
+</details>
+<details>
+<summary>How do I write a review of the app?</summary>
+<p>In Settings, tap “Write a Review on the App Store” to open Hirameki’s App Store page. After you have used the app for a while, the iOS rating prompt may also appear (at most once every 90 days). Closing it changes nothing.</p>
+</details>
+<p>See the <a href="privacy.html#en">Privacy Policy</a> for how your data is handled.</p>
+</section>
+
+<section id="en-contact" class="text">
+  <h2>Contact</h2>
 <div class="contact">
   <strong>Contact / bug reports</strong><br>
   Please open a GitHub Issue (a GitHub account is required; it is public, so please do not include the content of your ideas or other personal information).<br>
   <a href="https://github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues/new">github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues</a><br>
   Please include your device model, iOS version, and what you were doing when the problem happened.
 </div>
-
-<h3>About Hirameki</h3>
-<p>Hirameki is an iPhone app where saying “Hey Siri, Eureka” brings out your buddy — a cat, dog or owl — to listen to whatever just came to mind. Your words are saved as they are and sorted into categories. It also keeps a shopping list. It is available in 17 languages, including English and Japanese (spoken shopping commands and adding to your calendar work in English and Japanese only).</p>
-
-<h3>FAQ</h3>
-
-<p><strong>How do I set up “Hey Siri, Eureka”?</strong><br>
-In Apple’s Shortcuts app, create a shortcut, add Hirameki’s “Talk to My Buddy” action and name the shortcut “Eureka”. Say “Eureka” to Siri and your buddy starts listening. The steps are also in the app’s settings.</p>
-
-<p><strong>The microphone or speech recognition doesn’t work</strong><br>
-The app asks for microphone and speech recognition access the first time you talk. If you declined, change it in the iOS Settings app → Hirameki. The app uses on-device speech recognition only, so it stops listening when your device or language does not support it. You can always type instead.</p>
-
-<p><strong>How do I add to the shopping list?</strong><br>
-Once your buddy is listening, say something like “Add milk and eggs to my shopping list”, then tap “Give”. Each item goes on the list. Tap an item to mark it bought, and use “Clear Bought Items” to remove bought items together.</p>
-
-<p><strong>How do I add an event to my calendar?</strong><br>
-When an idea mentions a date or time (for example “dentist tomorrow at 3pm”), its card shows “Add to Calendar”. Tap it to open a new event with the title and time filled in, choose a calendar and tap ✓ to save. The app never reads your calendar and asks for no calendar access. It isn’t shown for times that have passed, shopping lists, or “Friday” / “next week” in older ideas.</p>
-
-<p><strong>Can events be added automatically?</strong><br>
-Turn on “Add ideas with a date to my calendar automatically” in settings and allow adding to your calendar. When a new idea has exactly one date or time that hasn’t passed, its title and time go into your default calendar (the idea’s text isn’t put in the event notes). You can delete those events in the Calendar app.</p>
-
-<p><strong>How do I add the widget?</strong><br>
-Touch and hold the Home Screen, tap +, choose Hirameki and pick small or medium. For the Lock Screen, touch and hold it, tap Customize and choose the circular or rectangular Hirameki widget. Tapping starts listening right away. Medium comes with Hirameki Plus.</p>
-
-<p><strong>Can I talk from Control Center or the Action Button?</strong><br>
-On iOS 18 and later: touch and hold Control Center, tap Add a Control and choose Talk to my buddy. For the Action Button, pick Controls in Settings &gt; Action Button.</p>
-
-<p><strong>Do widgets show my idea titles?</strong><br>
-Turn on “Show idea titles in the Home Screen widget” in settings and the Home Screen widget shows them (off by default). Lock Screen widgets never show them. The Shopping List widget shows your item names.</p>
-
-<p><strong>Can I check off shopping items from a widget?</strong><br>
-Yes. Touch and hold the Home Screen, tap +, choose Hirameki and add the Shopping List widget (small or medium, free). Tap an item’s row (its circle or name) to mark it bought without opening the app. The check reaches the shopping list in the app the next time you open Hirameki, and syncs to iCloud if you use iCloud sync with Hirameki Plus. Tapping outside the item rows opens the shopping list in the app.</p>
-
-<p><strong>My ideas aren’t organized automatically</strong><br>
-Organizing with on-device AI is part of Hirameki Plus and works on Apple Intelligence devices with iOS 26 or later when Apple Intelligence is turned on. Otherwise, ideas are sorted with simple rules. You can change any idea’s category by tapping the category name on its card.</p>
-
-<p><strong>Is it free? What is Hirameki Plus?</strong><br>
-For free you can call your buddy with Siri and save by voice, use the shopping list, and export. The free plan holds up to 30 ideas (the shopping list doesn’t count) and the one buddy you chose first. Hirameki Plus (monthly, yearly or lifetime) gives you unlimited ideas, all three buddies, iCloud sync and on-device AI organizing.</p>
-
-<p><strong>If I stop Hirameki Plus, are my ideas deleted?</strong><br>
-No. You can still read, edit and export every idea. If you have 30 or more, only saving new ones stops. iCloud sync pauses, but your iCloud data is not deleted. Cancel a monthly or yearly plan in the iOS Settings app → your name → Subscriptions.</p>
-
-<p><strong>What happens when I get a new phone?</strong><br>
-With Hirameki Plus, your ideas come back from iCloud when you sign in with the same Apple Account. Restore your purchase with “Restore Purchases” on the Hirameki Plus screen. To be safe, you can also save a file with “Export Data (JSON)” in Settings and bring it back with “Import Exported JSON” (importing beyond 30 ideas on the free plan needs Hirameki Plus).</p>
-
-<p><strong>Can I restore a deleted idea?</strong><br>
-Yes, from “Recently Deleted” in Settings. Nothing is deleted from there automatically. Ideas you “Delete Forever” cannot be restored.</p>
-
-<!-- v1.5 -->
-<p><strong>How do I mark an idea as done?</strong><br>
-Tap the circle to the left of an idea, or swipe its card to the right. It is marked “Done” and moves to “Done” at the bottom of the list. Tap the circle again to mark it not done. Swipe a card to the left to delete it (you can restore it from “Recently Deleted”); either can be undone with the “Undo” that appears right after. If you sync with iCloud, please update all your devices to 1.4 or later. Editing with an older version can remove done marks and reminder times.</p>
-
-<p><strong>How do I get a reminder about an idea?</strong><br>
-Tap the bell on the card and pick one of the options shown — “Tonight”, “Tomorrow Morning”, “This Weekend” or “Next Week” (some are not shown at certain times of day) — or tap “Choose Date and Time…”. The app asks for notification permission the first time. Tap the notification to open the idea. To stop it, tap the bell and choose “Remove Reminder”. Ideas marked done or deleted don’t send reminders (the reminder time is kept, so if you mark the idea not done or restore it before that time, it reminds you again).</p>
-
-<p><strong>Listening stopped while I was talking</strong><br>
-Pausing to find the right words no longer erases what you already said. After about 20 seconds of silence, listening pauses, but your words stay. Tap “Keep Talking” to go on.</p>
-
-<p><strong>I closed the app before tapping “Give”</strong><br>
-The text on the “Talk to My Buddy” screen (what you said and anything you typed or edited) is kept on the device as a draft. Open “Talk to My Buddy” within 7 days of when it was last kept to get it back. A draft older than 7 days is dropped, not restored, the next time you open it. If you don’t need it, tap “Clear Those Words”.</p>
-
-<p><strong>Can I find ideas even with different words? (Search by Meaning)</strong><br>
-Yes, for free. Type a word in the search field above your ideas, tap “Find ideas by meaning, even with different words”, then “Download”: about 93 MB of data comes from the App Store. After that, ideas close in meaning appear under “Similar Ideas” (for example, “travel” finds “I want to go to a hot spring”). Searching happens only on your device, and your ideas are never sent anywhere for it. You can delete the data with “Delete Search by Meaning Data” in settings (your ideas stay). Search also ignores differences between upper and lower case, accents, full-width and half-width characters, and hiragana and katakana.</p>
-
-<p><strong>How do I split one idea into several?</strong><br>
-Tap the scissors on the card, tap where you want to cut to place the cursor, and tap “Cut Here”. You can add as many cuts as you like. Tap “Split into N” to split it. If the ideas haven’t changed since, the “Undo” that appears right after takes it back. Shopping lists and ideas marked done can’t be split. Going over 30 ideas on the free plan needs Hirameki Plus.</p>
-
-<!-- v1.6 -->
-<p><strong>How do I give ideas to Hirameki from other apps?</strong><br>
-In Safari or another app, tap Share, choose “Hirameki”, check the text and tap “Give”. Your buddy takes it in as a memo the next time you open Hirameki (it goes to the shopping list if it reads as a shopping request and no photos come with it). From a web page, the title and web address are filled in for you. From Photos and other apps you can also give up to 4 photos (other files are not accepted), and text over 3,000 characters is cut to the first 3,000. On the free plan, if you already have 30 ideas, it waits until there is room. If Hirameki is not in the share list, tap “More” at the end of the row of apps and turn on “Hirameki”.</p>
-
-<p><strong>How do I get a weekly look back?</strong><br>
-In Settings, turn on “Weekly Look Back” (“Remind me of open ideas once a week”). The first time, the app asks for notification permission. Then choose the day and the time (Sunday at 19:00 at first). At that time your buddy sends a notification; tap it to open “This Week’s Look Back”, where you can go over pinned ideas and open ideas from a week or more ago and mark them done. The notification shows only numbers (how many ideas are open, how many are pinned), not the text of your ideas. If there is nothing to look back on, that week’s reminder is skipped. The reminders are set on each device separately and are scheduled up to 4 weeks ahead, then refreshed whenever you open Hirameki, so open the app now and then.</p>
-
-<p><strong>Can I open the web addresses written in my ideas?</strong><br>
-Yes. Web addresses (http and https) written in an idea are listed under its card (the first 3, and the rest under “Show All”). Tap one to open it in your browser. Nothing is fetched or checked beforehand; an address opens only when you tap it.</p>
-
-<!-- v1.9 -->
-<p><strong>How do I attach photos to an idea?</strong><br>
-In the idea editor, tap “Attach Photos” to choose photos, or “Take Photo” to use the camera. “Take Photo” offers “Scan as Document” (crops receipts and paper neatly; you can scan several pages in a row) or “Take a Regular Photo” (some devices offer only one of them). You can attach up to 4 photos to an idea; tap a small photo under the card to see it larger, and use the trash button there to remove it from the idea. When you choose photos, only the ones you pick are used, so no photo library permission is needed. The camera asks for permission the first time you take a photo (if you declined, change it in the iOS Settings app → Hirameki → Camera; if the camera is restricted, for example by Screen Time, it cannot be changed from Hirameki). Photos you take are not saved to your photo library. Photos are kept small (long side up to 1600 pixels), without the place they were taken or other extra details. When the direction of the text in a photo can be read, a photo taken sideways or upside down is turned upright. With Hirameki Plus iCloud sync, photos also reach your other devices. Exported JSON files do not include photos.</p>
-
-<p><strong>Can I turn the text in a photo straight into a memo?</strong><br>
-Yes. On the main screen, tap “Snap It for My Buddy” and take a photo. The text in it is read on your device and shown on the “Text from Photos” screen. Fix any misreadings and tap “Give”: it becomes a new idea with the photo attached. Nothing is sent out to read the text. The text you give is saved as the idea’s text like any other idea, and synced if you use Hirameki Plus iCloud sync. Small or faint characters can be misread, so check the text before you give it. Dates in it are never added to your calendar automatically. On the free plan, it counts toward the 30 ideas.</p>
-
-<p><strong>Can I search the words in my photos?</strong><br>
-Yes. The text in attached photos is read on your device and found by the search in the list. A card where some of the words you searched for are found in the text of a photo, rather than in the idea itself, shows “Matches text in a photo”. For words of 3 to 12 characters, a card can also be found when the photo’s text was slightly misread (1 character for words of 3 to 8 characters, where a 3-character word allows only a different character; 2 for words of 9 to 12); it then shows “Nearly matches text in a photo”. On supported devices, you can select and copy the text when you view a photo full screen. The text read from photos for search stays on the device and is not included in iCloud sync or backups (each device reads its own photos). Text in Dutch, Danish, Turkish and Malay may not be read.</p>
-
-<p><strong>What are “Related Ideas”?</strong><br>
-If you have downloaded the Search by Meaning data, opening an idea shows up to 3 ideas judged close in meaning, even when the words differ. Nothing is shown when no idea is close enough, while you have only a few ideas, or while you are editing (and not for the shopping list). This runs on the device, with no network use for it.</p>
-
-<!-- v1.10 -->
-<p><strong>How do I jump to my saved ideas?</strong><br>
-Tap the list button at the top right of the main screen to jump to “Your Ideas” (it isn’t shown while you have no ideas). After you save an idea with “Give It to My Buddy”, tap “View” next to the message to go straight to that idea.</p>
-
-<p><strong>How do I write a review of the app?</strong><br>
-In Settings, tap “Write a Review on the App Store” to open Hirameki’s App Store page. After you have used the app for a while, the iOS rating prompt may also appear (at most once every 90 days). Closing it changes nothing.</p>
-
-<!-- v1.11 -->
-<p><strong>What is “Later”?</strong><br>
-You can tuck ideas you won’t get to right away into “Later” at the bottom of the list. Swipe an idea to the right and tap “Later”, or touch and hold it and choose “Later”. Tap the “Later (…)” heading to show or hide what’s inside. A pinned idea is unpinned when you move it to Later. To bring one back, swipe it to the right or touch and hold it, and choose “Back to List”. Ideas in Later don’t appear in the widget. If “Weekly Look Back” is on, up to 3 ideas that have been in Later the longest also appear in “This Week’s Look Back”, where “Back to List” brings them back too. Shopping lists and ideas marked done can’t be moved to Later.</p>
-
-<p><strong>How do I add more to an idea by voice?</strong><br>
-Touch and hold an idea and choose “Add More by Voice”, and your buddy starts listening. When you finish and tap “Give”, what you said is added to the end of that idea under an “[Added date and time]” heading. On a shopping list the choice is “Add Items by Voice”, and the items you say are added to that list. It isn’t shown for ideas marked done.</p>
-
-<p>See the <a href="privacy.html#en">Privacy Policy</a> for how your data is handled.</p>
-
+</section>
 </div>
+</main>
+
+<script>
+// ほかの15言語の節の質問を開閉式にし、App Store への入口を足す（端末の中だけで動き、何も送らない）。
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("body > div[lang]").forEach(function (block) {
+    block.querySelectorAll("p > strong:first-child + br").forEach(function (br) {
+      var p = br.parentNode, q = br.previousSibling;
+      var details = document.createElement("details"), summary = document.createElement("summary");
+      while (q.firstChild) summary.appendChild(q.firstChild);
+      q.remove(); br.remove();
+      p.replaceWith(details);
+      details.append(summary, p);
+    });
+    var title = block.querySelector("h2");
+    if (title) {
+      var store = document.createElement("p"), a = document.createElement("a");
+      a.className = "btn"; a.href = "https://apps.apple.com/app/id6826321796"; a.textContent = "App Store";
+      store.appendChild(a); title.after(store);
+    }
+  });
+  // 飛び先が質問なら開き、折りたたみで位置がずれた分を合わせ直す。
+  function go(scroll) {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    var target = id && document.getElementById(id);
+    if (!target) return;
+    if (target.tagName === "DETAILS") target.open = true;
+    if (scroll) target.scrollIntoView();
+  }
+  // 再読み込みや「戻る」のときは、ブラウザが戻す位置を邪魔しない。
+  var entry = performance.getEntriesByType("navigation")[0];
+  go(!entry || entry.type === "navigate");
+  // ページ内のリンクを押したとき（同じ質問をもう一度押したときも含む）は、質問を開く。
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    var target = link && document.getElementById(link.getAttribute("href").slice(1));
+    if (target && target.tagName === "DETAILS") target.open = true;
+  });
+  window.addEventListener("hashchange", function () { go(false); });
+});
+</script>
 
 <!-- langs:start -->
 <div lang="ko">
@@ -1919,6 +2303,6 @@ Sentuh dan tahan idea dan pilih “Tambah Lagi dengan Suara”, lalu teman anda 
 </script>
 <!-- langs:end -->
 
-<footer>© 2026 半歩舎</footer>
+<footer>© 2026 半歩舎 ・ <a href="privacy.html">プライバシーポリシー</a> ・ <a href="../">Apps</a></footer>
 </body>
 </html>
