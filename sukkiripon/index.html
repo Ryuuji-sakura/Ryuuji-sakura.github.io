@@ -3,38 +3,140 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>スッキリポン！ サポート / Sukkiripon! Support</title>
+<title>スッキリポン！ — ディスクの片付けを提案する Mac アプリ（紹介とサポート） / Sukkiripon! Support</title>
+<meta name="description" content="スッキリポン！は、ディスクが一杯になったときに、何を片付ければいいかを一緒に考える Mac のアプリです。中身を調べて「残す・ゴミ箱へ・移す」を提案。削除はせず、ゴミ箱へ入れるだけ。調べる・提案を見るは、ずっと無料。使い方・よくある質問・お問い合わせ先もこのページにあります。">
+<meta property="og:title" content="スッキリポン！ — ディスクの片付けを提案する Mac アプリ">
+<meta property="og:description" content="中身を調べて「残す・ゴミ箱へ・移す」を提案。消したくないものはチェックを外すだけ。削除はせず、ゴミ箱へ入れるだけ。調べる・提案を見るは、ずっと無料。">
+<meta property="og:image" content="https://ryuuji-sakura.github.io/sukkiripon/img/01_propose_og.jpg">
+<meta property="og:type" content="website">
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; padding: 2rem 1.25rem 4rem; max-width: 40rem; margin-inline: auto;
-         font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; }
-  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
-  h2 { font-size: 1.25rem; margin: 2.5rem 0 .75rem; padding-top: 1.5rem; border-top: 1px solid rgba(128,128,128,.35); }
-  h3 { font-size: 1rem; margin: 1.4rem 0 .25rem; }
-  p, li { margin: .4rem 0; }
-  nav { font-size: .9rem; margin-bottom: 1.5rem; }
-  .contact { padding: 1rem 1.2rem; border: 1px solid rgba(128,128,128,.35); border-radius: .75rem; margin: 1rem 0; }
-  table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .5rem 0; }
-  th, td { border: 1px solid rgba(128,128,128,.35); padding: .35rem .6rem; text-align: left; vertical-align: top; }
-  footer { margin-top: 3rem; font-size: .85rem; opacity: .7; }
+  :root { color-scheme: light dark;
+          --bg: #fffaf0; --card: #ffffff; --text: #1f2f29; --muted: #55685f; --head: #0f4a38; --accent: #c94f0e;
+          --line: rgba(15,74,56,.18); --btn: #0f4a38; --btn-text: #ffffff; --shadow: rgba(15,74,56,.16); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1a16; --card: #172a23; --text: #e6f0ea; --muted: #a8bab0; --head: #f2f8f4; --accent: #ffa45c;
+            --line: rgba(255,255,255,.16); --btn: #ffa45c; --btn-text: #0f1a16; --shadow: rgba(0,0,0,.4); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 1.25rem 4rem; background: var(--bg); color: var(--text);
+         font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main, header, footer { max-width: 60rem; margin-inline: auto; }
+  .text { max-width: 44rem; margin-inline: auto; }
+  a { color: inherit; text-underline-offset: .15em; overflow-wrap: anywhere; }
+  img { max-width: 100%; height: auto; display: block; border-radius: 1rem; box-shadow: 0 .6rem 2rem var(--shadow); }
+  nav { font-size: .9rem; padding: 1rem 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; justify-content: center; }
+  .hero { text-align: center; padding: 1.5rem 0 2rem; }
+  .hero .icon { width: 6rem; height: 6rem; margin: 0 auto .5rem; border-radius: 0; box-shadow: none; }
+  .hero .name { font-size: 1.1rem; font-weight: 700; margin: 0; color: var(--muted); }
+  h1 { font-size: clamp(1.6rem, 6vw, 3.2rem); line-height: 1.25; margin: .4rem 0 .8rem; color: var(--head); font-weight: 800;
+       letter-spacing: -.02em; }
+  h1 b, h2 b { color: var(--accent); }
+  h1 span, h2 span { display: inline-block; }
+  .lead { max-width: 40rem; margin: 0 auto 1.4rem; }
+  .btn { display: inline-block; background: var(--btn); color: var(--btn-text); font-weight: 700; text-decoration: none;
+         padding: .8rem 1.8rem; border-radius: 999px; }
+  .small { font-size: .85rem; color: var(--muted); margin: .7rem 0 2rem; }
+  h2 { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.35; margin: 4rem 0 1rem; color: var(--head); font-weight: 800;
+       text-align: center; }
+  h3 { font-size: 1.1rem; margin: 2rem 0 .4rem; color: var(--head); }
+  p, li { margin: .5rem 0; }
+  .steps { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin: 1.5rem 0; padding: 0;
+           list-style: none; counter-reset: step; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.2rem; margin: 0;
+              counter-increment: step; }
+  .steps strong { display: block; color: var(--head); font-size: 1.05rem; margin-bottom: .2rem; }
+  .steps strong::before { content: counter(step); display: inline-grid; place-items: center; width: 1.7em; height: 1.7em;
+                          margin-right: .5rem; border-radius: 50%; background: var(--btn); color: var(--btn-text); font-size: .9em; }
+  .feature { display: grid; gap: 1rem 2rem; grid-template-columns: 1fr; align-items: center; margin: 3.5rem 0; }
+  .feature h2 { text-align: left; margin: 0 0 .6rem; }
+  @media (min-width: 52rem) {
+    .feature { grid-template-columns: 3fr 2fr; }
+    .feature.flip { grid-template-columns: 2fr 3fr; }
+    .feature.flip > img { order: 2; }
+  }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); margin: 1.5rem 0; padding: 0; list-style: none; }
+  .cards li { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1rem 1.2rem; margin: 0; }
+  .cards strong { display: block; color: var(--head); font-size: 1.05rem; margin-bottom: .2rem; }
+  .cards strong::before { content: "✓"; color: var(--accent); margin-right: .4rem; }
+  .gallery { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); margin: 1.5rem 0; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { font-size: .9rem; color: var(--muted); margin-top: .7rem; }
+  .gallery figcaption strong { color: var(--head); font-size: 1rem; }
+  .contact { background: var(--card); padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 1rem; margin: 1rem 0; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .5rem 0; background: var(--card); }
+  th, td { border: 1px solid var(--line); padding: .45rem .7rem; text-align: left; vertical-align: top; }
+  th[scope=row] { font-weight: 600; }
+  details { border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+  summary { cursor: pointer; font-weight: 700; padding: .8rem 0; color: var(--head); }
+  details p { margin: 0 0 1rem; }
+  #en { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  #en h2 { text-align: left; margin-top: 0; }
+  footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
-<h1>スッキリポン！ サポート</h1>
-<nav><a href="#en">English</a> · <a href="privacy.html">プライバシーポリシー</a> · <a href="../">Apps</a></nav>
+<nav><a href="#features">できること</a> <a href="#start">使い方</a> <a href="#price">料金</a> <a href="#faq">よくある質問</a> <a href="#contact">お問い合わせ</a> <a href="#en">English</a> <a href="privacy.html">プライバシーポリシー</a> <a href="../">Apps</a></nav>
 
-<div class="contact">
-  <strong>お問い合わせ・不具合の報告</strong><br>
-  GitHub の Issues にお書きください（GitHub アカウントが必要です）。<br>
-  <a href="https://github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues/new">github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues</a><br>
-  書いていただきたいこと: お使いの Mac と macOS のバージョン、調べた場所（内蔵・外付け・ネットワーク）、何をしたときに何が起きたか。
-</div>
+<header class="hero">
+  <img class="icon" src="img/icon.png" width="256" height="256" alt="スッキリポン！のアイコン（緑の丸にチェックの印と、「ポン！」の吹き出し）">
+  <p class="name">スッキリポン！</p>
+  <h1><span>ディスクの片付けは、</span><span><b>提案から選ぶだけ</b></span></h1>
+  <p class="lead">スッキリポン！は、ディスクが一杯になったときに、何を片付ければいいかを一緒に考える Mac アプリです。フォルダやディスクを選んで「調べる」を押すと、中身を調べて「残す・ゴミ箱へ・移す」の提案を並べます。消したくないものは、チェックを外すだけです。</p>
+  <a class="btn" href="https://apps.apple.com/jp/app/id6823907437">Mac App Store で見る</a>
+  <p class="small">macOS 14 以降 ・ 調べる・提案を見るは、ずっと無料 ・ 実行は合計 5GB まで無料、続けるなら買い切り（月額なし）<br>お使いの方へ: <a href="#faq">よくある質問</a> ・ <a href="#contact">お問い合わせ</a></p>
+  <img src="img/01_propose.jpg" width="1600" height="778" alt="スッキリポン！の重複の画面。中身が同じファイルの組ごとに、残す方と、ゴミ箱へ入れる方が並んでいる">
+</header>
 
-<h3>スッキリポン！とは</h3>
-<p>ディスクが一杯になったときに、何を片付ければいいかを一緒に考える Mac アプリです。フォルダやディスクを選んで「調べる」を押すと、中身を調べて「残す・ゴミ箱へ・移す」の提案を並べます。</p>
-<p>① 調べる → ② 確認する（消したくないものはチェックを外すだけ）→ ③ 実行する、の 3 ステップです。</p>
+<main>
+<section id="features">
+  <div class="feature">
+    <img src="img/02_undo.jpg" width="1600" height="778" alt="実行のあとの「片付きました」の表示と、履歴の画面。どちらにも「元に戻す…」のボタンがある" loading="lazy">
+    <div>
+      <h2><span>削除はしません。</span><span><b>ゴミ箱へ入れるだけ</b></span></h2>
+      <p>このアプリは、あなたのファイルを直接は削除しません。「ゴミ箱へ」はゴミ箱に入れるだけで、ゴミ箱を空にするまでは、条件が合えば「履歴」から元に戻せます。元の場所に別のものができたときなど、戻せないものは戻さずにお知らせします。ネットワーク上のディスク（NAS）では、ゴミ箱の代わりに専用のフォルダへ移します。<a href="#faq-delete">くわしい条件</a> ・ <a href="#faq-nas">NAS では</a></p>
+    </div>
+  </div>
+  <div class="feature flip">
+    <img src="img/03_merge.jpg" width="1600" height="778" alt="「フォルダの中を 1 つにまとめる」のくらべた結果。両方に同じ中身がある 5 件、空にする側にだけある 4 件、などの内訳" loading="lazy">
+    <div>
+      <h2><span>分かれたフォルダを、</span><span><b>1 つにまとめる</b></span></h2>
+      <p>『書類』と『書類のコピー』のように分かれてしまったフォルダを、1 つに集めます。集め先に同じものがあるファイルはゴミ箱へ、集め先に無いものは集め先へ移す提案が出ます。同じ名前で中身が違うものは、両方残すか、どちらを残すかを選べます。<a href="#merge">まとめられる組み合わせ</a></p>
+    </div>
+  </div>
+  <div class="feature">
+    <img src="img/04_music.jpg" width="1600" height="778" alt="音楽の品質比較の画面。同じ曲の別ファイルが並び、高い音がどこまで入っているかを測った結果の小窓が出ている" loading="lazy">
+    <div>
+      <h2><span>同じ曲は、</span><span><b>音のよい方を残す</b></span></h2>
+      <p>同じ曲の別ファイルから、音のよい方を残す提案をします。高い音がどこまで入っているかを実際に測るので、24bit/192kHz などの表記なのに、中身は CD と同じくらいのファイルも分かります。根拠のボタンから、測った結果を見られます。<a href="#faq-hires">「ハイレゾ表記」とは</a></p>
+    </div>
+  </div>
+</section>
 
-<h3>見つけるもの</h3>
+<section>
+  <h2><span>安心して</span><span>使える理由</span></h2>
+  <ul class="cards">
+    <li><strong>削除しません</strong>ゴミ箱（NAS では専用のフォルダ）へ入れるだけです。条件が合えば、履歴から元に戻せます。</li>
+    <li><strong>外に送りません</strong>ファイルの中身や使い方を、開発者や外部のサーバーへ送りません。</li>
+    <li><strong>見るのは選んだ場所だけ</strong>App Sandbox に対応していて、あなたが選んだフォルダやディスクの中だけを見ます。</li>
+    <li><strong>月額なし</strong>調べる・提案を見るは、ずっと無料。実行を続けるなら買い切りです。自動で料金がかかることはありません。</li>
+  </ul>
+  <div class="gallery">
+    <figure><img src="img/05_check.jpg" width="1600" height="778" alt="ファイルの点検の結果。「中身に食い違い」2 件と「最後まで読めなかった」1 件が、チェックの入っていない状態で並んでいる" loading="lazy"><figcaption><strong>開けないかもしれないファイルを、点検</strong><br>写真・PDF・音楽・動画・Office の書類・zip などの中身を読みます。すべての問題を見つけられるわけではありません。</figcaption></figure>
+    <figure><img src="img/06_ranking.jpg" width="1600" height="778" alt="容量ランキングの画面。フォルダごとの大きさが、棒の長さと数字で並んでいる" loading="lazy"><figcaption><strong>何が場所を取っているか、ひと目で</strong><br>どのフォルダが大きいかを、まず確かめられます。振り分け・空フォルダ・インストーラの収集も。</figcaption></figure>
+    <figure><img src="img/07_private.jpg" width="1600" height="778" alt="「触らない場所」の小窓。カーナビなど、片付けの対象から外すフォルダの名前が並んでいる" loading="lazy"><figcaption><strong>触ってほしくない場所は、外しておける</strong><br>「触らない場所」に入れた名前のフォルダの中は、丸ごと提案の対象から外れます。</figcaption></figure>
+  </div>
+</section>
+
+<section id="start" class="text">
+  <h2>使い方</h2>
+  <ol class="steps">
+    <li><strong>調べる</strong>フォルダやディスクを選んで「調べる」を押します。</li>
+    <li><strong>確認する</strong>「残す・ゴミ箱へ・移す」の提案を見ます。消したくないものは、チェックを外すだけです。</li>
+    <li><strong>実行する</strong>確認した分を、ゴミ箱へ入れたり、移したりします。</li>
+  </ol>
+
+  <h3 id="finds">見つけるもの</h3>
 <ul>
   <li><strong>容量ランキング</strong>: どのフォルダが大きいか</li>
   <li><strong>重複</strong>: 中身がまったく同じファイル（サイズ → 先頭と末尾 → 全体のハッシュで確かめます）</li>
@@ -45,7 +147,7 @@
   <li><strong>ファイルの点検</strong>（1.3 から）: 開けない・最後まで読めないかもしれないファイル。下の「ファイルの点検」もご覧ください</li>
 </ul>
 
-<h3>フォルダの中を 1 つにまとめる</h3>
+  <h3 id="merge">フォルダの中を 1 つにまとめる</h3>
 <p>『書類』と『書類のコピー』のように分かれてしまったフォルダを、1 つに集めます（左下の緑のボタン「フォルダの中を 1 つにまとめる…」から）。まとめたいフォルダを 2 つ以上入れて「くらべる」を押すと、集め先に同じものがあるファイルはゴミ箱へ、集め先に無いものは集め先へ移す提案が出ます。同じ名前で中身が違うものは、両方残すか、どちらを残すかを選べます。</p>
 <ul>
   <li>別のディスクのフォルダどうしは、集め先へコピーして中身を確かめた分だけ、元をゴミ箱へ入れます</li>
@@ -53,7 +155,7 @@
   <li>この Mac と NAS をまたぐ組、別々の共有どうし、iCloud Drive の中のフォルダは、まだまとめられません（入れた時点で理由が出ます）</li>
 </ul>
 
-<h3>ファイルの点検（1.3 から）</h3>
+  <h3 id="check">ファイルの点検（1.3 から）</h3>
 <p>写真・PDF・音楽・動画・Office の書類（Word・Excel・PowerPoint の新しい形式。docx・xlsx・pptx）・zip などの中身を読んで、読めない所や、中身の食い違いが無いかを点検します。「何を調べるか」の「ファイルの点検」にチェックを入れて「調べる」を押すと、② に「ファイルの点検」のタブが出ます。最初はチェックが入っていません（中身を読むので、量によっては時間がかかります）。</p>
 <ul>
   <li>見つかったものは「中身に食い違い」（ファイルの中の確かめ用の値が合わないなど）と「最後まで読めなかった」に分けて出します。確かめられなかったものは、理由ごとの件数で出します（開くと、その場所も見られます。場所の一覧は全体で先頭 5,000 件までです）</li>
@@ -62,71 +164,104 @@
   <li>点検のあとに変わったと分かったファイルは、ゴミ箱へ入れずに飛ばします。NAS では、入れる直前にもう一度確かめます</li>
 </ul>
 
-<h3>必要な環境</h3>
-<p>macOS 14（Sonoma）以降。</p>
+  <h3>必要な環境</h3>
+  <p>macOS 14（Sonoma）以降。</p>
 
-<h3>2 つの版</h3>
+  <h3 id="price">料金と、2 つの版</h3>
+<div class="scroll">
 <table>
-  <tr><th></th><th>App Store 版</th><th>無料版（調べるだけ）</th></tr>
-  <tr><td>① 調べる・② 提案を見る</td><td>できる</td><td>できる</td></tr>
-  <tr><td>一覧を CSV で書き出す</td><td>できる</td><td>できる</td></tr>
-  <tr><td>元に戻す・履歴</td><td>できる</td><td>（実行しないので不要）</td></tr>
-  <tr><td>③ 実行する（ゴミ箱へ・移動）</td><td>合計 5GB まで無料、それ以上は買い切りの購入でできる</td><td>できない</td></tr>
+  <tr><td></td><th scope="col">App Store 版</th><th scope="col">無料版（調べるだけ）</th></tr>
+  <tr><th scope="row">① 調べる・② 提案を見る</th><td>できる</td><td>できる</td></tr>
+  <tr><th scope="row">一覧を CSV で書き出す</th><td>できる</td><td>できる</td></tr>
+  <tr><th scope="row">元に戻す・履歴</th><td>できる</td><td>（実行しないので不要）</td></tr>
+  <tr><th scope="row">③ 実行する（ゴミ箱へ・移動）</th><td>合計 5GB まで無料、それ以上は買い切りの購入でできる</td><td>できない</td></tr>
 </table>
+</div>
 <p>App Store 版は無料でダウンロードできます。調べる・提案を見る・CSV の書き出し・元に戻す・履歴は、ずっと無料です。ゴミ箱に入れる・移動する「実行」は、合計 5GB まで無料でお使いいただけます（元に戻した分は無料の枠に戻ります）。それを超えて実行するには、アプリ内で買い切り（1回のお支払い）をご購入ください。自動で料金がかかることはありません。購入の復元は、アプリのメニュー「スッキリポン！」＞「購入を復元」からできます。</p>
 <p>無料版は、お使いのディスクで何が見つかるかを先に確かめるためのものです。ファイルには一切手を触れません。</p>
+  <p><a class="btn" href="https://apps.apple.com/jp/app/id6823907437">Mac App Store で見る</a></p>
+</section>
 
-<h3>よくある質問</h3>
+<section id="contact" class="text">
+  <h2>お問い合わせ</h2>
+<div class="contact">
+  <strong>お問い合わせ・不具合の報告</strong><br>
+  GitHub の Issues にお書きください（GitHub アカウントが必要です）。<br>
+  <a href="https://github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues/new">github.com/Ryuuji-sakura/Ryuuji-sakura.github.io/issues</a><br>
+  書いていただきたいこと: お使いの Mac と macOS のバージョン、調べた場所（内蔵・外付け・ネットワーク）、何をしたときに何が起きたか。
+</div>
+</section>
 
-<p><strong>本当に消えてしまいませんか</strong><br>
-このアプリは、あなたのファイルを直接は削除しません。「ゴミ箱へ」はゴミ箱に入れるだけで、ゴミ箱を空にするまでは、条件が合えば元に戻せます。移動は同じディスクの中で行い（別のディスクへまとめるときは、コピーして中身を確かめてから元をゴミ箱へ入れます）、記録が残るので、条件が合えば元に戻せます。元の場所に別のものができたときなど、戻せないものは戻さずにお知らせします。</p>
+<section id="faq" class="text">
+  <h2>よくある質問</h2>
+<details id="faq-delete">
+<summary>本当に消えてしまいませんか</summary>
+<p>このアプリは、あなたのファイルを直接は削除しません。「ゴミ箱へ」はゴミ箱に入れるだけで、ゴミ箱を空にするまでは、条件が合えば元に戻せます。移動は同じディスクの中で行い（別のディスクへまとめるときは、コピーして中身を確かめてから元をゴミ箱へ入れます）、記録が残るので、条件が合えば元に戻せます。元の場所に別のものができたときなど、戻せないものは戻さずにお知らせします。</p>
+</details>
+<details id="faq-undo">
+<summary>間違えて実行してしまった</summary>
+<p>ウインドウ右上の「履歴」を開き、戻したい回の「元に戻す」を押してください。1 回で複数の機能を実行したときは、機能ごとに分けて戻すこともできます。ゴミ箱に入れたものは、ゴミ箱を空にした後は戻せません。</p>
+</details>
+<details id="faq-space">
+<summary>実行したのに空き容量が増えない</summary>
+<p>ゴミ箱に入れただけでは容量は空きません。確認して問題がなければ、Dock のゴミ箱を右クリックして「ゴミ箱を空にする」を選んでください。外付けディスクの分も同じ操作で空になります。</p>
+</details>
+<details id="faq-nas">
+<summary>ネットワーク上のディスク（NAS）ではどうなりますか</summary>
+<p>ネットワーク上の場所では Mac のゴミ箱を使えないため、ゴミ箱の代わりに「_スッキリポン ゴミ箱」というフォルダを作り、その中へ移します。作る場所は、ふだんは調べた場所の直下、「フォルダの中を 1 つにまとめる」では入れたフォルダの共通の親です（その回の日時のフォルダに入ります。許可がまだ無ければ、開くパネルで聞きます）。条件が合えば元に戻せます。不要と確認できたら、このフォルダをご自分で削除してください（削除したものは、アプリから元に戻せなくなります）。NAS によっては、NAS のごみ箱（@Recycle など）に入ることがあるので、そちらも空にしてください。</p>
+</details>
+<details id="faq-nas-merge">
+<summary>NAS のフォルダどうしをまとめるときの注意</summary>
+<p>同じかどうかは中身全体を読んで確かめるので、量によっては時間がかかります（分かるときは、読む量の最大とおよその時間を先に出します）。くらべ始めてから終わるまで、そのフォルダを変えないでください（ほかの Mac・NAS の同期やバックアップも含みます）。くらべたあとに変わったと分かったものは、動かさずに飛ばします。作ったり書き換えたりしてすぐのファイルは、NAS がしばらく移させないことがあります。移していないと確かめられたものは元の場所のまま残してお知らせし、ほかを続けます。動いたかどうか確かめられないときは、そこで止めてお知らせします。共有の設定によっては、まとめられないことがあります。</p>
+</details>
+<details id="faq-check">
+<summary>点検で「中身に食い違い」「最後まで読めなかった」と出た</summary>
+<p>このアプリで中身を読んだときに、ファイルの中の確かめ用の値が合わなかったり、途中で読めなくなったりするなどしたファイルです。ほかのアプリでは開けることもあるので、行の「見る」で中身をのぞき、ふだんのアプリで開けるかを確かめてください。要らないと確かめられたものだけにチェックを入れて、ゴミ箱へ入れてください。</p>
+</details>
+<details>
+<summary>点検で「確かめられなかった」と出た</summary>
+<p>鍵付きのもの・対応していない作りのもの・iCloud にだけあるもの・作ったり書き換えたりしてすぐ（10 分以内）のもの・大きすぎるものなど、このアプリでは中身を確かめられなかったファイルです。理由ごとの件数で出し、開くとその場所も見られます（場所の一覧は全体で先頭 5,000 件までです）。問題があるという意味ではありません。</p>
+</details>
+<details>
+<summary>iCloud Drive の中も点検できますか</summary>
+<p>点検のあいだは、iCloud からのダウンロードを抑える設定を使って読み、終わったら元の設定に戻すようにしています。その設定が使えないときは、iCloud の中のものを読みません（前の点検の結果がそのまま使えるものは、それを出します）。iCloud にだけあって、この Mac に中身が無いファイルは「確かめられなかった」に入れます。なお、行の「見る」で中身をのぞくと、iCloud にだけあるファイルはダウンロードが始まることがあります。</p>
+</details>
+<details>
+<summary>重複で、どちらを残すかを変えたい</summary>
+<p>② の画面で、残したいファイルの行を右クリックして「こちらを残す」を選んでください。「同じパス内のファイルを残す」を選ぶと、同じフォルダにある候補をすべてのグループでまとめて残す側にできます。「残す方の決め方…」で、パスの長さや日付などの基準も変えられます。</p>
+</details>
+<details>
+<summary>重複の中に、最初からチェックが外れているものがある</summary>
+<p>DLL ファイルのように、アプリごとに同じものを持つのが普通のファイルは、消すと動かなくなることがあるため、最初はチェックを外しています。中身を確かめてから、必要に応じてチェックしてください。</p>
+</details>
+<details id="faq-protect">
+<summary>バックアップやカーナビ用のフォルダを触ってほしくない</summary>
+<p>ウインドウ右上の「触らない場所…」（設定では「触らない場所（守るフォルダ）」）に追加してください。名前にその文字を含むフォルダの中は、丸ごと提案の対象から外れます。はじめは「カーナビ」が入っています。</p>
+</details>
+<details id="faq-hires">
+<summary>「ハイレゾ表記（中身は CD 相当）」とは</summary>
+<p>24bit/192kHz などの表記なのに、実際に測ると CD と同じくらいの高さまでしか音が入っていないファイルです。数字が大きいほど音がよいとは限りません。根拠のボタンから、測った結果のグラフを見られます。比べる相手がいない場合は「ハイレゾ表記（未確認）」となり、最初はチェックを外しています。</p>
+</details>
+<details>
+<summary>「権限がないため触れません」と出る</summary>
+<p>そのファイルやフォルダに書き込む権限がありません。Finder でその項目を選んで「情報を見る」を開き、「共有とアクセス権」でご自分に「読み／書き」があるか確認してください。</p>
+</details>
+<details>
+<summary>2 回目以降の「調べる」が早い</summary>
+<p>前回の結果を覚えていて、変わったファイルだけを調べ直すためです。ファイルの点検も、条件が合えば、変わっていないファイルを読み直しません（NAS など、一部の場所を除きます）。「もう一度すべて確かめる」を押すと、前の点検の結果を使わずに調べ直します（iCloud にだけあるものなど、そのときも確かめられないものはあります）。</p>
+</details>
+<details id="faq-scope">
+<summary>このアプリはどこまで見られますか</summary>
+<p>あなたが選んだフォルダやディスクの中だけです。App Sandbox に対応していて、それ以外の場所にはアクセスできません。</p>
+</details>
+<details id="faq-data">
+<summary>データはどこかに送信されますか</summary>
+<p>送信しません。このアプリは、開発者や外部のサーバーへ、ファイルの中身や使い方を送りません（アプリが自分で外部へつなぐこともありません）。NAS を使うときは、macOS がつないだ共有を通じてデータがやり取りされます。App 内課金の購入は Apple の仕組みで行われます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</details>
+</section>
 
-<p><strong>間違えて実行してしまった</strong><br>
-ウインドウ右上の「履歴」を開き、戻したい回の「元に戻す」を押してください。1 回で複数の機能を実行したときは、機能ごとに分けて戻すこともできます。ゴミ箱に入れたものは、ゴミ箱を空にした後は戻せません。</p>
-
-<p><strong>実行したのに空き容量が増えない</strong><br>
-ゴミ箱に入れただけでは容量は空きません。確認して問題がなければ、Dock のゴミ箱を右クリックして「ゴミ箱を空にする」を選んでください。外付けディスクの分も同じ操作で空になります。</p>
-
-<p><strong>ネットワーク上のディスク（NAS）ではどうなりますか</strong><br>
-ネットワーク上の場所では Mac のゴミ箱を使えないため、ゴミ箱の代わりに「_スッキリポン ゴミ箱」というフォルダを作り、その中へ移します。作る場所は、ふだんは調べた場所の直下、「フォルダの中を 1 つにまとめる」では入れたフォルダの共通の親です（その回の日時のフォルダに入ります。許可がまだ無ければ、開くパネルで聞きます）。条件が合えば元に戻せます。不要と確認できたら、このフォルダをご自分で削除してください（削除したものは、アプリから元に戻せなくなります）。NAS によっては、NAS のごみ箱（@Recycle など）に入ることがあるので、そちらも空にしてください。</p>
-
-<p><strong>NAS のフォルダどうしをまとめるときの注意</strong><br>
-同じかどうかは中身全体を読んで確かめるので、量によっては時間がかかります（分かるときは、読む量の最大とおよその時間を先に出します）。くらべ始めてから終わるまで、そのフォルダを変えないでください（ほかの Mac・NAS の同期やバックアップも含みます）。くらべたあとに変わったと分かったものは、動かさずに飛ばします。作ったり書き換えたりしてすぐのファイルは、NAS がしばらく移させないことがあります。移していないと確かめられたものは元の場所のまま残してお知らせし、ほかを続けます。動いたかどうか確かめられないときは、そこで止めてお知らせします。共有の設定によっては、まとめられないことがあります。</p>
-
-<p><strong>点検で「中身に食い違い」「最後まで読めなかった」と出た</strong><br>
-このアプリで中身を読んだときに、ファイルの中の確かめ用の値が合わなかったり、途中で読めなくなったりするなどしたファイルです。ほかのアプリでは開けることもあるので、行の「見る」で中身をのぞき、ふだんのアプリで開けるかを確かめてください。要らないと確かめられたものだけにチェックを入れて、ゴミ箱へ入れてください。</p>
-
-<p><strong>点検で「確かめられなかった」と出た</strong><br>
-鍵付きのもの・対応していない作りのもの・iCloud にだけあるもの・作ったり書き換えたりしてすぐ（10 分以内）のもの・大きすぎるものなど、このアプリでは中身を確かめられなかったファイルです。理由ごとの件数で出し、開くとその場所も見られます（場所の一覧は全体で先頭 5,000 件までです）。問題があるという意味ではありません。</p>
-
-<p><strong>iCloud Drive の中も点検できますか</strong><br>
-点検のあいだは、iCloud からのダウンロードを抑える設定を使って読み、終わったら元の設定に戻すようにしています。その設定が使えないときは、iCloud の中のものを読みません（前の点検の結果がそのまま使えるものは、それを出します）。iCloud にだけあって、この Mac に中身が無いファイルは「確かめられなかった」に入れます。なお、行の「見る」で中身をのぞくと、iCloud にだけあるファイルはダウンロードが始まることがあります。</p>
-
-<p><strong>重複で、どちらを残すかを変えたい</strong><br>
-② の画面で、残したいファイルの行を右クリックして「こちらを残す」を選んでください。「同じパス内のファイルを残す」を選ぶと、同じフォルダにある候補をすべてのグループでまとめて残す側にできます。「残す方の決め方…」で、パスの長さや日付などの基準も変えられます。</p>
-
-<p><strong>重複の中に、最初からチェックが外れているものがある</strong><br>
-DLL ファイルのように、アプリごとに同じものを持つのが普通のファイルは、消すと動かなくなることがあるため、最初はチェックを外しています。中身を確かめてから、必要に応じてチェックしてください。</p>
-
-<p><strong>バックアップやカーナビ用のフォルダを触ってほしくない</strong><br>
-ウインドウ右上の「触らない場所…」（設定では「触らない場所（守るフォルダ）」）に追加してください。名前にその文字を含むフォルダの中は、丸ごと提案の対象から外れます。はじめは「カーナビ」が入っています。</p>
-
-<p><strong>「ハイレゾ表記（中身は CD 相当）」とは</strong><br>
-24bit/192kHz などの表記なのに、実際に測ると CD と同じくらいの高さまでしか音が入っていないファイルです。数字が大きいほど音がよいとは限りません。根拠のボタンから、測った結果のグラフを見られます。比べる相手がいない場合は「ハイレゾ表記（未確認）」となり、最初はチェックを外しています。</p>
-
-<p><strong>「権限がないため触れません」と出る</strong><br>
-そのファイルやフォルダに書き込む権限がありません。Finder でその項目を選んで「情報を見る」を開き、「共有とアクセス権」でご自分に「読み／書き」があるか確認してください。</p>
-
-<p><strong>2 回目以降の「調べる」が早い</strong><br>
-前回の結果を覚えていて、変わったファイルだけを調べ直すためです。ファイルの点検も、条件が合えば、変わっていないファイルを読み直しません（NAS など、一部の場所を除きます）。「もう一度すべて確かめる」を押すと、前の点検の結果を使わずに調べ直します（iCloud にだけあるものなど、そのときも確かめられないものはあります）。</p>
-
-<p><strong>このアプリはどこまで見られますか</strong><br>
-あなたが選んだフォルダやディスクの中だけです。App Sandbox に対応していて、それ以外の場所にはアクセスできません。</p>
-
-<p><strong>データはどこかに送信されますか</strong><br>
-送信しません。このアプリは、開発者や外部のサーバーへ、ファイルの中身や使い方を送りません（アプリが自分で外部へつなぐこともありません）。NAS を使うときは、macOS がつないだ共有を通じてデータがやり取りされます。App 内課金の購入は Apple の仕組みで行われます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
-
-<h2 id="en">Sukkiripon! Support</h2>
+<section id="en" class="text" lang="en">
+<h2>Sukkiripon! Support</h2>
 
 <div class="contact">
   <strong>Contact / bug reports</strong><br>
@@ -171,13 +306,15 @@ DLL ファイルのように、アプリごとに同じものを持つのが普�
 <p>macOS 14 (Sonoma) or later.</p>
 
 <h3>Two editions</h3>
+<div class="scroll">
 <table>
-  <tr><th></th><th>App Store edition</th><th>Free edition (inspect only)</th></tr>
-  <tr><td>Scan and review proposals</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Export the list as CSV</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Undo and history</td><td>Yes</td><td>(not needed — it never runs)</td></tr>
-  <tr><td>Run (move to Trash / move)</td><td>Free up to 5 GB in total; beyond that, with the one-time purchase</td><td>No</td></tr>
+  <tr><td></td><th scope="col">App Store edition</th><th scope="col">Free edition (inspect only)</th></tr>
+  <tr><th scope="row">Scan and review proposals</th><td>Yes</td><td>Yes</td></tr>
+  <tr><th scope="row">Export the list as CSV</th><td>Yes</td><td>Yes</td></tr>
+  <tr><th scope="row">Undo and history</th><td>Yes</td><td>(not needed — it never runs)</td></tr>
+  <tr><th scope="row">Run (move to Trash / move)</th><td>Free up to 5 GB in total; beyond that, with the one-time purchase</td><td>No</td></tr>
 </table>
+</div>
 <p>The App Store edition is a free download. Scanning, reviewing proposals, CSV export, undo and history are always free. Running (moving to the Trash or moving files) is free up to 5 GB in total (anything you undo is credited back). To go beyond that, buy the one-time unlock in the app. You will never be charged automatically. To restore a purchase, choose Sukkiripon! &gt; Restore Purchases (スッキリポン！ &gt; 購入を復元).</p>
 <p>The free edition lets you see what the app would find on your disk first. It never touches your files.</p>
 
@@ -230,7 +367,18 @@ Only the folders and disks you choose. The app runs in the App Sandbox and canno
 
 <p><strong>Is any data sent anywhere?</strong><br>
 No. The app does not send your files or usage information to the developer or any outside server, and it never opens network connections of its own. When you use a NAS, data travels through the share that macOS has connected. In-app purchases are handled by Apple. See the <a href="privacy.html#en">Privacy Policy</a>.</p>
+</section>
+</main>
 
 <footer>© 2026 半歩舎</footer>
+<script>
+  // よくある質問へのリンクを押したとき、その質問を開く
+  function openTarget() {
+    var el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }
+  addEventListener("hashchange", openTarget);
+  openTarget();
+</script>
 </body>
 </html>
