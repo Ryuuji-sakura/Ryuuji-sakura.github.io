@@ -29,7 +29,7 @@
 </div>
 
 <h3>きたみちとは</h3>
-<p>移動した道筋と、とどまった場所を、iPhone の中に自動で記録して、あとから地図で見返すアプリです。道筋を移動のスピードや心拍数で色分けし、行った市区町村を地図に塗ります。写真を、撮った場所と一緒に残せます。記録は、この iPhone の中だけに保存します。</p>
+<p>移動した道筋と、とどまった場所を、iPhone の中に自動で記録して、あとから地図で見返すアプリです。道筋を移動のスピードや心拍数で色分けし、行った市区町村（日本国内）と、行った国・地域を地図に塗ります。月ごと・年ごとのまとめも見られます。写真を、撮った場所と一緒に残せます。記録は、この iPhone の中に保存し、開発者には届きません。画面は21言語に対応していて、端末の言語に合わせて表示します。</p>
 
 <h3>よくある質問</h3>
 
@@ -37,32 +37,50 @@
 アプリを閉じている間も、移動を記録するためです。初めて記録をオンにするとき（と、「常に」が許可されていないとき）は、先に理由の説明が出ます。許可の画面で「Appの使用中は許可」を選ぶと、しばらくして「常に許可に変更」が出るので、そちらを選んでください。設定アプリの「きたみち」→「位置情報」でも変えられます。「正確な位置情報」もオンにしてください。</p>
 
 <p><strong>電池はどれくらい減りますか？</strong><br>
-移動している間だけ GPS を使い、とどまっている間は止めます。さらに、設定の「記録の細かさ」を「細かい」「標準」「節約」「滞在だけ」から選べます。右へ行くほど電池の減りが少なくなり、道筋は大まかになります。「滞在だけ」は、移動中の位置を取らず、滞在した場所と行った市区町村だけを残します。減り方は、使い方や環境で変わります。</p>
+移動している間だけ GPS を使い、とどまっている間は止めます。さらに、設定の「記録の細かさ」を「細かい」「標準」「節約」「滞在だけ」から選べます。この順に電池の減りが少なくなり、道筋は大まかになります。「滞在だけ」は、移動中の位置を保存せず（道筋は残りません）、滞在した場所と、行った市区町村・国や地域だけを残します。減り方は、使い方や環境で変わります。</p>
 
 <p><strong>道筋が途切れる・出発直後が欠けるのはなぜですか？</strong><br>
 滞在中は電池を節約するため GPS を止めていて、出発したことに気づくまでに、数百メートルほど進むことがあります。その間は実際の道が分からないので、地図では滞在の場所と記録の始まりを、点線と「出発」「到着」の文字でつないでいます。</p>
 
 <p><strong>信号待ちが滞在になってしまいます。</strong><br>
-設定の「車に乗っている間」で、滞在とみなすまでの時間を15分か30分にできます。車に乗っているかの判定（iOS の動きの推定を使います。電車やバスでは、判定できないことがあります）には、「モーションとフィットネス」の許可が要ります。</p>
+ふだんは、5分ほど同じ所にとどまると、滞在として記録します。車に乗っていると判定できたときは、設定の「車に乗っている間」で選んだ時間（15分か30分）まで待ちます。待ち時間がそれより長いと、滞在になります。「記録の細かさ」が「滞在だけ」のときは、この時間を使わず、iOS が知らせる訪問の情報で記録します（知らせが遅れて届くことや、車に乗っていると判定した訪問を記録しないことがあります）。車に乗っているかの判定（iOS の動きの推定を使います。電車やバスでは、判定できないことがあります）には、「モーションとフィットネス」の許可が要ります。</p>
+
+<p><strong>少しの間だけ、記録を止められますか？</strong><br>
+設定の「記録を一時停止」で、30分・1時間・3時間・今日の終わりまでから選べます。その間は、道筋も滞在も記録しません。時刻を過ぎると、次に動いたときか、アプリを開いたときに記録を再開します。設定の「記録を再開する」で、早めに戻すこともできます。ずっと止めたいときは、「常に記録する」をオフにしてください。</p>
+
+<p><strong>自宅など、記録したくない場所があります。</strong><br>
+その場所にいるときに、設定の「記録しない場所」→「いまいる場所を追加」を押してください。広さは半径100・200・300・500 m から選べます。円の中では、道筋も滞在も記録に残りません（滞在や出発を判定するために、最近いた所の位置を1か所分だけ、端末の中に一時的に保存します）。次の点にお気をつけください。円の外で記録した道筋の端から、おおよその場所が分かることがあります。登録する前の記録は消えません。アプリ内で撮った写真と、写真ライブラリから取り込んだ写真の位置は、円の中や一時停止中のものでも残ります。</p>
+
+<p><strong>滞在の名前を変えたい・前に行った場所を探したい</strong><br>
+記録の画面で滞在を押すと、名前とメモを書き換えられます。「この場所の名前を覚える」をオンにして保存すると、次からも、その近くの滞在に同じ名前が付きます（これまでの滞在の名前は変わりません）。覚えた名前は、設定の「覚えた場所」で変更・削除できます。記録の画面の虫めがねのボタンからは、名前やメモに入っている言葉で滞在を探せます。</p>
+
+<p><strong>月や年のまとめは、どこで見られますか？</strong><br>
+下の「まとめ」のタブで、移動した距離、行った市区町村・都道府県・国や地域の数、よく行った場所などを見られます。数字は、記録できた範囲のものです。右上のボタンから、塗った地図と数字を画像にして共有できます（全機能のアンロックが要ります）。画像に、道筋・場所の名前・写真は入りません。ただし、市区町村の単位で塗ると、住んでいる辺りが分かることがあるので、共有する相手に気をつけてください。「月が替わったら知らせる」をオンにすると、毎月1日の選んだ時刻に、先月のまとめができたことを通知で知らせます（通知の許可が要ります。3か月先までを予約し、アプリが動いたときに予約し直すので、長い間使わないと届かなくなります）。</p>
+
+<p><strong>海外でも使えますか？</strong><br>
+使えます。道筋と滞在を記録し、行った国・地域を世界地図に塗ります。市区町村の塗りは、日本国内だけです。</p>
 
 <p><strong>ヘルスケアの心拍数は、どう使われますか？</strong><br>
-設定の「ヘルスケア」をオンにして許可すると、アップルウォッチが測った心拍数と歩数を読み取り、記録の画面に並べて表示します。読み取るだけで、書き込みはしません。アプリの中には保存せず、広告や第三者への提供には使いません。</p>
+設定の「心拍数と歩数を表示」をオンにして許可すると（全機能のアンロックが要ります）、アップルウォッチが測った心拍数と、歩数を読み取り、記録の画面に並べて表示します。読み取るだけで、書き込みはしません。アプリの中には保存せず、広告や第三者への提供には使いません。</p>
 
 <p><strong>写真ライブラリの写真は、どうなりますか？</strong><br>
-設定の「写真ライブラリから取り込む」を押すと、場所と撮影時刻の付いた写真を、記録に加えます。写真の原本はコピーせず、撮影時刻・位置・識別子と、一覧用の小さな画像だけを保存して、大きく見るときにライブラリから読みます。写真が iCloud 写真にあって端末にないときは、取り込み・閲覧のときに iCloud から取得することがあります。写真の変更や削除はしません。</p>
+設定の「写真ライブラリからすべて取り込む」か「写真を選んで取り込む」で、場所と撮影時刻の付いた写真を、記録に加えます（全機能のアンロックが要ります）。「新しい写真を自動で取り込む」をオンにすると、アプリを開いたときに、新しい写真を加えます（調べるのは1時間に1回まで）。写真の原本はコピーせず、撮影時刻・位置・識別子と、一覧用の小さな画像だけを保存して、大きく見るときにライブラリから読みます。写真が iCloud 写真にあって端末にないときは、取り込み・閲覧のときに iCloud から取得することがあります。写真の変更や削除はしません。</p>
 
 <p><strong>無料で使えるのは、どこまでですか？</strong><br>
-記録（全期間）、地図、今日を含む直近7日の見返し、直近7日に行った市区町村、信号待ちを滞在にしにくくする動作、アプリ内で撮る写真は無料です。買い切りの「全機能をアンロック」で、全期間の見返し、全期間の行った市区町村、心拍数と歩数、写真ライブラリの取り込み、書き出しが使えます。月額料金はありません。購入は、設定の先頭の行から開けます。別の端末では、「購入を復元」で戻せます。記録は、購入しなくても、全期間そのまま残ります。</p>
+記録（全期間）、地図、今日を含む直近7日の見返しと滞在の検索、直近7日に行った市区町村と国・地域、今月と先月の月のまとめ、月が替わったときの知らせ、記録の一時停止、記録しない場所、場所の名前を覚える機能、信号待ちを滞在にしにくくする動作、アプリ内で撮る写真、控えからの復元は無料です。買い切りの「全機能をアンロック」で、全期間の見返しと滞在の検索、全期間の行った市区町村と国・地域、それより前の月のまとめと年のまとめ、まとめの画像の共有、心拍数と歩数、写真ライブラリの取り込み、控えの作成、書き出しが使えます。月額料金はありません。購入は、設定の先頭の行から開けます。別の端末では、「購入を復元」で戻せます。記録は、購入しなくても、全期間そのまま残ります。</p>
 
 <p><strong>ほかの端末に移したい・バックアップしたい</strong><br>
-本アプリは iCloud 同期をしません。設定の「書き出し」で、GPX（地図アプリ用）や CSV（表計算用）にして保存できます。iPhone 全体のバックアップ（iCloud バックアップや Mac へのバックアップ）を有効にしている場合、本アプリの記録も含まれることがあります。</p>
+設定の「控えと復元」で、道筋・滞在（名前とメモ）・アプリ内で撮った写真を1つのファイルに控え、新しい端末の「控えと復元」で戻せます。控えを作るには全機能のアンロックが要りますが、戻すのは無料です。戻すと、いまの記録に足されます（いまの記録は消えません。すでにある記録は飛ばし、その名前やメモも、控えの内容には置き換えません）。写真ライブラリから取り込んだ写真は、場所・撮影時刻・メモ・識別子と、一覧用の小さな画像だけが入り、原本は入りません。新しい端末の写真ライブラリに元の写真が無いと、大きくは見られません。設定と、「覚えた場所」「記録しない場所」の一覧は入らないので、新しい端末でもう一度設定してください。<br>
+控えのファイルは暗号化していません。位置の記録がそのまま入るので、置き場所に気をつけてください。<br>
+設定の「書き出し」では、GPX（地図アプリ用）や CSV（表計算用）にして保存できます（きたみちに戻すことはできません）。本アプリは iCloud 同期をしません。iPhone 全体のバックアップ（iCloud バックアップや Mac へのバックアップ）を有効にしている場合、本アプリの記録も含まれることがあります。</p>
 
 <p><strong>記録を消したい</strong><br>
 一覧の滞在や写真を左にスワイプして削除できます。アプリを削除すると、記録はすべて消えます。</p>
 
-<p><strong>市区町村の境界データの出典</strong><br>
-国土交通省 国土数値情報（行政区域データ・令和8年1月1日時点）を加工して作成しています（クリエイティブ・コモンズ 表示 4.0 国際）。アプリの設定の「出典・ライセンス」にも書いてあります。</p>
+<p><strong>地図の境界データの出典</strong><br>
+市区町村の境界は、国土交通省 国土数値情報（行政区域データ・令和8年1月1日時点）を加工して作成しています（クリエイティブ・コモンズ 表示 4.0 国際）。国・地域の境界は、Natural Earth のデータを加工して作成しています。アプリの設定の「出典・ライセンス」にも書いてあります。</p>
 
+<div lang="en">
 <h2 id="en">KITAMICHI Support</h2>
 
 <div class="contact">
@@ -73,29 +91,43 @@
 </div>
 
 <h3>What is KITAMICHI?</h3>
-<p>An iPhone app that automatically records the routes you travel and the places you stay, on your iPhone, and lets you look back on a map. It colors your route by speed or by heart rate, paints the municipalities you have visited, and keeps your photos with where they were taken. Records are stored only on this iPhone. The interface is in Japanese.</p>
+<p>An iPhone app that automatically records the routes you travel and the places you stay, on your iPhone, and lets you look back on a map. It colors your route by speed or by heart rate, paints the countries and regions you have visited (and, in Japan, the municipalities), shows monthly and yearly summaries, and keeps your photos with where they were taken. Records are stored on your iPhone and never reach the developer. The app is available in 21 languages and follows your device’s language.</p>
 
 <h3>FAQ</h3>
 <p><strong>Why “Always” location permission?</strong><br>
-To keep recording while the app is closed. An explanation appears the first time you turn recording on (and whenever “Always” is not yet allowed). Choose “Allow While Using App”, then choose “Change to Always Allow” when it appears. You can also change it in Settings → きたみち → Location, and turn on Precise Location.</p>
+To keep recording while the app is closed. An explanation appears the first time you turn recording on (and whenever “Always” is not yet allowed). Choose “Allow While Using App”, then choose “Change to Always Allow” when it appears. You can also change it in the iPhone’s Settings app → KITAMICHI → Location, and turn on Precise Location.</p>
 <p><strong>How much battery does it use?</strong><br>
-GPS is used only while you move and is stopped while you stay. In Settings, “Recording detail” offers four levels: Fine, Standard, Saver and Stays only. Battery use decreases toward the right, and the route becomes rougher. “Stays only” does not record positions while moving and keeps only the places you stayed and the municipalities visited. Actual battery use varies with how and where you use it.</p>
+GPS is used only while you move and is stopped while you stay. In Settings, “Recording detail” offers four levels: Fine, Standard, Saver and Stays only. In that order, battery use decreases and the route becomes rougher. “Stays only” does not save positions while you move (no route is kept); it keeps only the places you stayed and the countries, regions and municipalities visited. Actual battery use varies with how and where you use it.</p>
 <p><strong>Why is the start of a trip missing?</strong><br>
-GPS is stopped while you stay to save battery, and you may have moved a few hundred meters before the app notices you left. Because the actual road is unknown, the map connects the stay and the start of the record with a dotted line labeled “出発” (departure) or “到着” (arrival).</p>
+GPS is stopped while you stay to save battery, and you may have moved a few hundred meters before the app notices you left. Because the actual road is unknown, the map connects the stay and the start of the record with a dotted line labeled “Left” or “Arrived”.</p>
 <p><strong>A traffic light counts as a stay.</strong><br>
-In Settings, “While riding” lets you set the waiting time before a stay is recorded to 15 or 30 minutes. Detecting that you are in a car (it relies on iOS’s motion estimate and may not work on trains or buses) requires the Motion &amp; Fitness permission.</p>
+Normally, a stop is recorded as a stay after about 5 minutes in the same place. When the app detects that you are in a car, it waits for the time chosen under “While in a vehicle” in Settings (15 or 30 minutes). A longer wait still becomes a stay. With “Stays only”, these times are not used: stays come from the visit information provided by iOS, which may arrive late, and visits detected as being in a car may not be recorded. Detecting that you are in a car (it relies on iOS’s motion estimate and may not work on trains or buses) requires the Motion &amp; Fitness permission.</p>
+<p><strong>Can I stop recording for a while?</strong><br>
+Use “Pause Recording” in Settings and choose 30 minutes, 1 hour, 3 hours or until the end of the day. Neither routes nor stays are recorded during that time. After the time has passed, recording resumes the next time you move or open the app. You can also resume earlier with “Resume Recording”. To stop for good, turn off “Always Record”.</p>
+<p><strong>I don’t want my home to be recorded.</strong><br>
+While you are there, open Settings → “Places Not Recorded” and tap “Add Current Location”. You can choose a radius of 100, 200, 300 or 500 m. Neither routes nor stays inside the circle are kept in your records (to detect stays and departures, only the one place you were at most recently is stored temporarily on your device). Please note: the ends of routes recorded outside the circle may still suggest roughly where it is; earlier records are not deleted; and the locations of photos you take in the app or import from your library are kept, even inside the circle or while recording is paused.</p>
+<p><strong>Renaming and finding places</strong><br>
+Tap a stay on the Log screen to edit its name and note. If you turn on “Remember This Place’s Name” and save, later stays nearby get the same name (earlier stays keep their names). You can rename or remove remembered names in Settings → “Remembered Places”. The magnifying glass on the Log screen searches stays by words in their names and notes.</p>
+<p><strong>Where are the monthly and yearly summaries?</strong><br>
+The Summary tab shows the distance you moved, the numbers of countries and regions, municipalities and prefectures visited, the places you went most, and more. The figures cover only what was recorded. The button at the top right shares the painted map and figures as an image (requires the one-time purchase). The image contains no routes, place names or photos, but painting by municipality may suggest where you live, so please be careful who you share it with. With “Notify Me When a New Month Begins” on, a notification on the 1st of each month, at the hour you choose, tells you that last month’s summary is ready (notification permission is required; notifications are scheduled three months ahead and renewed when the app runs, so they stop if you do not use the app for a long time).</p>
+<p><strong>Does it work outside Japan?</strong><br>
+Yes. It records your routes and stays and paints the countries and regions you visit on a world map. Municipalities are painted only in Japan, and their names are shown in Japanese.</p>
 <p><strong>How is my heart rate used?</strong><br>
-If you turn on Health in Settings and allow it, the app reads the heart rate and step count measured by your Apple Watch and shows them next to your records. It only reads, never writes, does not store the values, and does not use them for advertising or share them with third parties.</p>
+If you turn on “Show Heart Rate &amp; Steps” in Settings and allow it (requires the one-time purchase), the app reads the heart rate measured by your Apple Watch and your step count, and shows them next to your records. It only reads, never writes, does not store the values, and does not use them for advertising or share them with third parties.</p>
 <p><strong>What happens to photos in my library?</strong><br>
-“Import from photo library” in Settings adds photos that have a location and time to your records. The app does not copy the originals: it stores only the time, location, an identifier and a small thumbnail, and reads the photo from the library when you view it in full size (photos in iCloud Photos that are not on the device may be downloaded from iCloud when you import or view them). It never changes or deletes your photos.</p>
+“Import All from Photo Library” and “Select Photos to Import” in Settings add photos that have a location and time to your records (requires the one-time purchase). With “Automatically Import New Photos” on, new photos are added when you open the app (checked at most once an hour). The app does not copy the originals: it stores only the time, location, an identifier and a small thumbnail, and reads the photo from the library when you view it in full size (photos in iCloud Photos that are not on the device may be downloaded from iCloud when you import or view them). It never changes or deletes your photos.</p>
 <p><strong>What is free?</strong><br>
-Recording (kept in full), the maps, the last 7 days of history including today, the municipalities visited in the last 7 days, the stay detection while riding, and photos taken in the app are free. The one-time purchase “全機能をアンロック” (Unlock all features) adds the full history, all visited municipalities, heart rate and steps, importing from the photo library, and export. There is no subscription. Open the purchase from the first row in Settings; on another device, use “購入を復元” (Restore Purchases). Your records are kept in full even without the purchase.</p>
+Free: recording (kept in full), the maps, the last 7 days of history and stay search (including today), the countries, regions and municipalities visited in the last 7 days, this month’s and last month’s summaries, the new-month notification, pausing recording, places not recorded, remembered place names, the longer wait before a stay while in a vehicle, photos taken in the app, and restoring from a backup. The one-time purchase “Unlock all features” adds the full history and stay search, all visited countries, regions and municipalities, earlier monthly summaries and all yearly summaries, sharing summary images, heart rate and steps, importing from the photo library, creating backups, and export. There is no subscription. Open the purchase from the first row in Settings; on another device, use “Restore Purchases”. Your records are kept in full even without the purchase.</p>
 <p><strong>Backup and moving to another device</strong><br>
-The app does not sync through iCloud. Export GPX (for map apps) or CSV (for spreadsheets) from Settings. If you have enabled device backups (iCloud Backup or a backup to a Mac), they may include the app’s records.</p>
+“Backup &amp; Restore” in Settings saves your routes, stays (with names and notes) and photos taken in the app to one file, which you can restore under “Backup &amp; Restore” on your new device. Creating a backup requires the one-time purchase; restoring is free. Restoring adds to your current records: nothing is deleted, and records you already have are skipped (their names and notes are not replaced by those in the backup). For photos imported from your library, only the location, time, note, identifiers and a small thumbnail are included, not the originals; if the original is not in the photo library on the new device, the photo cannot be viewed in full size. Settings, “Remembered Places” and “Places Not Recorded” are not included, so please set them up again on the new device.<br>
+The backup file is not encrypted and contains your location records as they are, so please be careful where you keep it.<br>
+You can also export GPX (for map apps) or CSV (for spreadsheets) from Settings; these files cannot be restored into KITAMICHI. The app does not sync through iCloud. If you have enabled device backups (iCloud Backup or a backup to a Mac), they may include the app’s records.</p>
 <p><strong>Deleting records</strong><br>
 Swipe a stay or photo to the left to delete it. Deleting the app removes all records.</p>
-<p><strong>Boundary data source</strong><br>
-Created by processing the National Land Numerical Information (Administrative Area Data, as of January 1, 2026) of the Ministry of Land, Infrastructure, Transport and Tourism, Japan (CC BY 4.0). See also “出典・ライセンス” (Sources and licenses) in the app’s Settings.</p>
+<p><strong>Boundary data sources</strong><br>
+Municipalities: created by processing the National Land Numerical Information (Administrative Area Data, as of January 1, 2026) of the Ministry of Land, Infrastructure, Transport and Tourism, Japan (CC BY 4.0). Countries and regions: created by processing Natural Earth data. See also “Sources &amp; licenses” in the app’s Settings.</p>
+
+</div>
 
 <footer>© 2026 半歩舎</footer>
 </body>
